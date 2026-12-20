@@ -48,7 +48,7 @@ cd ./pilot
 
 ## The run
 
-Map the export fields, then import:
+Map the export fields, then import. A wrong map imports zero rows and the command exits with an error. Fix the map before continuing.
 
 ```bash
 pord import logs.jsonl --map mapping.yaml
@@ -76,14 +76,35 @@ Record where the rows and labels came from:
 pord provenance --task support-intent --rows real --labels human --licence "startup export" --source "pilot logs"
 ```
 
-Import labels, write the eval checks, and split:
+Import labels, put the eval checks in the task folder, and split:
 
 ```bash
 pord labels --task support-intent --from labels.csv
+cp eval.yaml tasks/support-intent/eval.yaml
 pord split --task support-intent --seed 7
 ```
 
-`labels.csv` needs `trace_id` and `value`. If the export already marks a published split, use `pord split --task support-intent --from-tag split`. Keep conversations and near-duplicate inputs in one split. The split command checks that.
+`labels.csv` needs `trace_id` and `value`. Every held-out example needs a human label before scoring. If the labels change after a run, score the baseline and the candidates again before writing the report.
+
+If the export already marks a published split, use `pord split --task support-intent --from-tag split`. Keep conversations and near-duplicate inputs in one split. The split command checks that.
+
+`eval.yaml` names the allowed labels and the checks. A minimal classification suite looks like this:
+
+```yaml
+version: support-intent-v1
+tolerance: 0.02
+min_language_n: 20
+criteria:
+- id: allowed
+  type: allowed_values
+  values: [billing, refund, delivery, other]
+  must_pass: true
+  weight: 1
+- id: label
+  type: label_match
+  must_pass: true
+  weight: 3
+```
 
 Score the current model. If the export already contains its outputs:
 

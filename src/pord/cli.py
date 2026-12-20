@@ -73,6 +73,8 @@ def import_cmd(
     typer.echo(f"Imported {len(traces)} traces. Errors: {len(errors)}.")
     if errors:
         typer.echo(json.dumps(errors[:3], ensure_ascii=False, indent=2))
+    if not traces:
+        raise typer.Exit(code=1)
 
 
 @app.command()
@@ -195,8 +197,9 @@ def import_run(
         outputs[trace_id] = row
     traces = read_jsonl(folder / "traces.jsonl")
     split = read_json(folder / "split.json")
-    suite = read_yaml(folder / "eval.yaml")
-    labels = load_labels(read_jsonl(folder / "labels.jsonl"))
+    suite = _load_task_suite(folder)
+    labels = _load_task_labels(folder)
+    _require_labels_for_suite(suite, split["splits"]["heldout"], labels)
     prices = load_prices(root / "prices.yaml")
     try:
         run = evaluate_imported(
@@ -281,6 +284,8 @@ def report(
 ) -> None:
     """Write the comparison report and recommendation."""
     root = _project(project)
+    _require_heldout_labels(root, task_id)
+    _require_runs_match_labels(root, task_id)
     payload = _report_payload(root, task_id)
     folder = task_dir(root, task_id) / "reports"
     write_report(folder / "report.md", folder / "report.html", payload, include_examples)
@@ -642,8 +647,9 @@ def _run_candidate(root: Path, task_id: str, candidate: dict) -> dict:
         write_yaml(folder / "candidates.yaml", {"candidates": [*others, candidate]})
     traces = read_jsonl(folder / "traces.jsonl")
     split = read_json(folder / "split.json")
-    suite = read_yaml(folder / "eval.yaml")
-    labels = load_labels(read_jsonl(folder / "labels.jsonl"))
+    suite = _load_task_suite(folder)
+    labels = _load_task_labels(folder)
+    _require_labels_for_suite(suite, split["splits"]["heldout"], labels)
     prices = load_prices(root / "prices.yaml")
     offline = bool(load_config(root).get("offline"))
     run = evaluate_candidate(
@@ -658,6 +664,58 @@ def _run_candidate(root: Path, task_id: str, candidate: dict) -> dict:
     )
     write_json(folder / "runs" / f"{candidate['id']}.json", run)
     return run
+
+
+def _load_task_suite(folder: Path) -> dict:
+    path = folder / "eval.yaml"
+    if not path.exists():
+        raise typer.BadParameter(
+            f"Missing {path.name} in the task folder. Copy the eval checks there before scoring."
+        )
+    return read_yaml(path)
+
+
+def _load_task_labels(folder: Path) -> dict[str, str]:
+    path = folder / "labels.jsonl"
+    if not path.exists():
+        raise typer.BadParameter("Missing labels.jsonl. Import human labels before scoring.")
+    return load_labels(read_jsonl(path))
+
+
+def _suite_needs_labels(suite: dict) -> bool:
+    return any(item.get("type") == "label_match" for item in suite.get("criteria") or [])
+
+
+def _require_labels_for_suite(suite: dict, heldout_ids: list[str], labels: dict[str, str]) -> None:
+    if not _suite_needs_labels(suite):
+        return
+    missing = [trace_id for trace_id in heldout_ids if not labels.get(trace_id)]
+    if missing:
+        raise typer.BadParameter(
+            f"{len(missing)} held-out examples have no human label. First missing id: {missing[0]}. "
+            "Label the held-out set before scoring."
+        )
+
+
+def _require_heldout_labels(root: Path, task_id: str) -> None:
+    folder = task_dir(root, task_id)
+    suite = _load_task_suite(folder)
+    split = read_json(folder / "split.json")
+    labels = _load_task_labels(folder)
+    _require_labels_for_suite(suite, split["splits"]["heldout"], labels)
+
+
+def _require_runs_match_labels(root: Path, task_id: str) -> None:
+    folder = task_dir(root, task_id)
+    labels = _load_task_labels(folder)
+    for path in sorted((folder / "runs").glob("*.json")):
+        run = read_json(path)
+        for row in run.get("rows") or []:
+            current = labels.get(row["trace_id"])
+            if row.get("label") != current:
+                raise typer.BadParameter(
+                    f"Labels changed after {path.stem} was scored. Re-run the baseline and the candidates before the report."
+                )
 
 
 def _report_payload(root: Path, task_id: str) -> dict:

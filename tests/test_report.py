@@ -335,6 +335,19 @@ def test_failure_slice_and_cascade_fallback():
     assert proposal["cost_inr_per_thousand"] is not None
 
 
+def test_missing_heldout_labels_block_scoring(tmp_path: Path):
+    import pytest
+    import typer
+    from pord.cli import _load_task_suite, _require_labels_for_suite
+
+    suite = {"criteria": [{"id": "label", "type": "label_match"}]}
+    with pytest.raises(typer.BadParameter):
+        _require_labels_for_suite(suite, ["a", "b"], {"a": "billing"})
+    _require_labels_for_suite(suite, ["a"], {"a": "billing"})
+    with pytest.raises(typer.BadParameter):
+        _load_task_suite(tmp_path)
+
+
 def test_model_labels_and_restricted_licence_block_a_switch():
     from pord.licence import check_licence
     from pord.provenance import label_gate
