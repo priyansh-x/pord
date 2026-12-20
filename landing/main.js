@@ -6,8 +6,8 @@
 
   /* ---------- Nav colour follows the section under it ---------- */
   const nav = $('#nav');
-  const lightSections = $$('.flow, .get, .fit, .offer');
-  const darkSolid = $$('.problem, .story, .proof, .close');
+  const lightSections = $$('.proof, .get, .fit, .offer');
+  const darkSolid = $$('.problem, .story, .flow, .close');
   const navIO = new IntersectionObserver(() => {
     const y = 34;
     const under = (els) => els.some((el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
@@ -24,14 +24,9 @@
     setTimeout(() => { b.classList.remove('copied'); em.textContent = 'Copy'; }, 1600);
   }));
 
-  /* ---------- Dot drawings (wait for Geist so the wordmark is right) ---------- */
+  /* ---------- Animated scenes ---------- */
+  const heroScene = new HeroScene($('#hero-scene'), { src: $('#hs-src'), cloud: $('#hs-cloud'), chip: $('#hs-chip'), bill: $('#hs-bill'), share: $('#hs-share') });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
-    const heroEl = $('.hero');
-    const hero = new Stipple($('#hero-dots'), { count: 7000, ambient: .06 });
-    hero.set(S.heroWord, true);
-    const onScroll = () => { hero.scatter = Math.min(1, Math.max(0, window.scrollY / (heroEl.offsetHeight * .85))); };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
     const close = new Stipple($('#close-dots'), { count: 4200, ambient: .06 });
     close.set((g, w, h) => { g.save(); g.translate(w * (w < 700 ? 0 : .24), -h * .2); S.chip(g, w, h * .78); g.restore(); }, true);
   });
@@ -109,73 +104,36 @@
     stages[k].appendChild(box);
   });
 
-  /* ---------- How it works: five panels scrolled sideways ---------- */
-  const lang = (t, l, hz) => `<div class="logline"><span>${t}</span><span class="tag${hz ? ' hz' : ''}">${l}</span></div>`;
+  /* ---------- How it works: one pinned dot animation ---------- */
   const FLOW = [
-    { t: 'Capture', h: 'Import the logs you already have.', p: 'Point pord at a JSONL or CSV export. It maps your fields, labels each request by language and script, and prices every task in rupees.',
-      c: 'pord import logs.jsonl --map mapping.yaml',
-      v: `<p class="vt">logs.jsonl → 1,200 traces</p>
-        ${lang('"mera refund abhi tak nahi aaya, order 4471"', 'hinglish', 1)}
-        ${lang('"Card payment failed twice, please help"', 'en')}
-        ${lang('"मेरा पासवर्ड रीसेट नहीं हो रहा"', 'hi', 1)}
-        ${lang('"delivery kab tak hogi? bahut late hai"', 'hinglish', 1)}
-        <p class="vt" style="margin-top:auto">Traffic by language</p>
-        <div class="split"><div style="width:47%;background:var(--bone);color:var(--ink)">en 47%</div><div style="width:33%;background:var(--hazard);color:var(--ink)">hinglish 33%</div><div style="width:20%;background:var(--hz-soft);color:var(--ink)">hi 20%</div></div>` },
-    { t: 'Define good', h: 'Write down what a good answer is.', p: 'Your labels and your rules become a versioned eval suite. A held-out set is locked away so no candidate is ever tuned on it.',
-      c: 'pord labels --from labels.csv && pord split --seed 7',
-      v: `<p class="vt">eval suite v1 · ticket-classification</p>
-        <div class="crit"><i>✓</i>Label matches the human label<small>must pass</small></div>
-        <div class="crit"><i>✓</i>Label is one of 14 allowed intents<small>must pass</small></div>
-        <div class="crit"><i>✓</i>No language worse than baseline<small>tolerance 2 pts</small></div>
-        <div class="crit"><i>✓</i>1,197 human labels attached<small>labels.csv</small></div>
-        <p class="vt" style="margin-top:auto">Split, grouped by conversation</p>
-        <div class="split"><div style="width:70%;background:var(--ink-3)">train 70%</div><div style="width:15%;background:#2a2a2a">val 15%</div><div style="width:15%;background:var(--hazard);color:var(--ink)">held-out</div></div>` },
-    { t: 'Cheapest first', h: 'Try the cheap fixes before anything else.', p: 'pord scores your current model, then a better prompt, then open models you can host, including an Indian one. It stops at the first that passes.',
-      c: 'pord candidates --config candidates.yaml',
-      v: `<p class="vt">Candidates, cheapest effort first</p>
-        <div class="rung"><span>1</span><div><b>Prompt fix</b><small>cheaper hosted model · ₹12.40/1k</small></div><em>fails Hindi</em></div>
-        <div class="rung"><span>2</span><div><b>Open model, 9B</b><small>your GPU · ₹9.10/1k</small></div><em>fails Hinglish</em></div>
-        <div class="rung"><span>3</span><div><b>Indian open model</b><small>your GPU · ₹11.30/1k</small></div><em>fails English</em></div>
-        <div class="rung-end">Nothing cheap passed in every language. Training is worth it for this task.</div>` },
-    { t: 'Train if needed', h: 'Train a small model on your own work.', p: 'A LoRA adapter on a small open model, trained on your labels. pord records where every example came from and warns before training on frontier-model outputs.',
-      c: 'pord train --base Qwen3.5-4B --method lora',
-      v: `<p class="vt">Validation loss · held-out untouched</p>
-        <svg class="loss" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,8 30,40 60,62 90,76 120,86 150,92 180,97 210,100 240,102 270,103 300,104" fill="none" stroke="#FF5A1F" stroke-width="2" vector-effect="non-scaling-stroke"/><line x1="0" y1="119" x2="300" y2="119" stroke="rgba(245,241,234,.2)"/></svg>
-        <div class="warn"><p>41% of targets came from a frontier model's outputs.</p><p>✓ Trained on your 1,197 human labels instead.</p></div>
-        <div class="kv"><span>Adapter</span><span>38 MB</span><span>Base licence</span><span>Apache 2.0</span></div>` },
-    { t: 'Ship', h: 'Ship a model you own, and keep the undo.', p: 'You get a report, a bundle you can run anywhere, and a local proxy that moves traffic in stages a named person approves.',
-      c: 'pord rollout --stage shadow --by "you"',
-      v: `<p class="vt">bundle-ticket-classification-v1/</p>
-        <div class="tree"><b>manifest.json</b>   checksums, licences<br><b>model/</b>          adapter weights<br><b>prompt/  schema/  eval/</b><br><b>deploy/</b>         vLLM config<br><b>REPORT.md</b>       the recommendation</div>
-        <div class="pills"><span class="done">shadow</span><span class="done">5%</span><span class="now">25%</span><span>50%</span><span>100%</span></div>
-        <p class="vt">Undo: pord rollback --task ticket-classification</p>` },
+    ['Capture', 'Import the logs you already have. pord labels every request by language and prices each task in rupees.', 'pord import logs.jsonl --map mapping.yaml'],
+    ['Define good', 'Your labels become the test. A held-out set is locked away, so no candidate is ever tuned on it.', 'pord split --seed 7'],
+    ['Cheapest first', 'Cheaper options are scored on the held-out set, language by language. Any language that slips is a fail.', 'pord candidates --config candidates.yaml'],
+    ['Train if needed', 'When nothing cheap passes, pord trains a small model on your own labels, and checks it on data it never saw.', 'pord train --base Qwen3.5-4B --method lora'],
+    ['Ship with rollback', 'Traffic moves to your model in stages a person approves, with fallback on any error and a one-command undo.', 'pord rollout --stage shadow --by "you"'],
   ];
-  const track = $('#flow-track');
-  track.innerHTML = FLOW.map((f, i) => `<article class="panel"><div class="panel-t"><p class="pn">${i + 1}</p><h3>${f.h}</h3><p>${f.p}</p><code><b>$</b> ${f.c}</code></div><div class="viz">${f.v}<p class="illus">Illustrative</p></div></article>`).join('');
-  const rail = $('#flow-rail');
-  rail.innerHTML = FLOW.map((f, i) => `<li><button data-i="${i}"><span>${i + 1}</span>${f.t}<i></i></button></li>`).join('');
-  const flow = $('.flow'), rBtns = $$('button', rail), panels = $$('.panel', track);
-  const wide = window.matchMedia('(min-width: 1001px)');
-  function flowFrame() {
-    if (!wide.matches) { track.style.transform = ''; return; }
-    const range = flow.offsetHeight - innerHeight;
-    const p = Math.min(1, Math.max(0, (window.scrollY - flow.offsetTop) / range));
-    const maxX = track.scrollWidth - innerWidth;
-    track.style.transform = `translate3d(${-p * maxX}px,0,0)`;
-    const f = p * (FLOW.length - 1), k = Math.round(f);
-    rBtns.forEach((b, j) => {
-      b.classList.toggle('on', j === k);
-      $('i', b).style.width = j < k ? 'calc(100% - 24px)' : j === k ? `calc((100% - 24px) * ${Math.min(1, Math.max(.15, 1 - Math.abs(f - k) * 2))})` : '0';
-    });
-    panels.forEach((pa, j) => { pa.style.opacity = Math.abs(j - f) > 1.2 ? .35 : 1; });
+  const fl = $('#flow-steps');
+  fl.innerHTML = FLOW.map(([t, d, c], i) => `<li><button data-i="${i}"><span class="n">${i + 1}</span><strong>${t}</strong><span class="more"><div><p>${d}</p><code><b>$</b> ${c}</code></div></span></button></li>`).join('');
+  const fBtns = $$('button', fl);
+  const flowEl = $('.flow');
+  const scene = new FlowScene($('#flow-scene'));
+  let fk = -1;
+  function flowScroll() {
+    const range = flowEl.offsetHeight - innerHeight;
+    const p = (window.scrollY - flowEl.offsetTop) / range;
+    const k = Math.min(FLOW.length - 1, Math.max(0, Math.floor(p * FLOW.length)));
+    if (k !== fk && p > -0.35) {
+      fk = k; scene.go(k);
+      fBtns.forEach((b, j) => b.classList.toggle('on', j === k));
+    }
   }
-  addEventListener('scroll', flowFrame, { passive: true });
-  addEventListener('resize', flowFrame);
-  rBtns.forEach((b, i) => b.addEventListener('click', () => {
-    const range = flow.offsetHeight - innerHeight;
-    window.scrollTo({ top: flow.offsetTop + range * i / (FLOW.length - 1) + 2, behavior: reduce ? 'auto' : 'smooth' });
+  addEventListener('scroll', flowScroll, { passive: true });
+  fBtns.forEach((b, i) => b.addEventListener('click', () => {
+    const range = flowEl.offsetHeight - innerHeight;
+    window.scrollTo({ top: flowEl.offsetTop + range * (i + .5) / FLOW.length, behavior: reduce ? 'auto' : 'smooth' });
   }));
-  flowFrame();
+  fBtns[0].classList.add('on');
+  flowScroll();
 
   /* ---------- Proof: figures from examples/hinglish-support/results/report.md ---------- */
   const REP = [

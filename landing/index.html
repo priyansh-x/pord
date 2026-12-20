@@ -13,6 +13,7 @@
 <body>
 
 <header class="nav" id="nav">
+  <div class="nav-in">
   <a class="logo" href="#top" aria-label="pord home">pord<i></i></a>
   <nav aria-label="Primary">
     <a href="#problem">Problem</a>
@@ -21,17 +22,26 @@
     <a href="#start">Get started</a>
   </nav>
   <a class="btn btn-light" href="#start">Run it on your logs</a>
+  </div>
 </header>
 
 <main id="top">
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-  <canvas id="hero-dots" aria-hidden="true"></canvas>
-  <div class="hero-in">
-    <h1>Own your intelligence.<span>Stop renting it.</span></h1>
-    <a class="btn btn-hazard" href="#problem">See why</a>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Own your intelligence.<span>Stop renting it.</span></h1>
+      <a class="btn btn-hazard" href="#problem">See why</a>
+    </div>
+    <figure class="hero-scene">
+      <canvas id="hero-scene" aria-hidden="true"></canvas>
+      <figcaption>
+        <p class="hs-l" id="hs-src"><b>Your product</b></p>
+        <p class="hs-l" id="hs-cloud"><b>Rented frontier API</b><span><em id="hs-bill">₹4,18,000</em> a month</span></p>
+        <p class="hs-l hz" id="hs-chip"><b>A model you own</b><span><em id="hs-share">0%</em> of your traffic</span></p>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
@@ -142,11 +152,17 @@
 <!-- ============ THE LOOP ============ -->
 <section class="flow" id="loop">
   <div class="flow-pin">
-    <div class="flow-head wrap">
-      <h2>How pord works</h2>
-      <ol class="flow-rail" id="flow-rail"></ol>
+    <div class="wrap flow-grid">
+      <div class="flow-text">
+        <h2>How pord works</h2>
+        <p class="flow-sub">Each dot is one request from your logs.</p>
+        <ol class="flow-steps" id="flow-steps"></ol>
+      </div>
+      <div class="flow-stage">
+        <canvas id="flow-scene" aria-hidden="true"></canvas>
+        <p class="illus">Illustrative</p>
+      </div>
     </div>
-    <div class="flow-track" id="flow-track"></div>
   </div>
 </section>
 
@@ -244,6 +260,7 @@
 </footer>
 
 <script src="dots.js"></script>
+<script src="scenes.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
