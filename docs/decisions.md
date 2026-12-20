@@ -38,4 +38,8 @@ Working defaults for the first build. Each one can be reopened.
 
 ## D8. Example prices
 
-**Decision:** Reports use the editable table in `prices/default.yaml`. The numbers are defaults for the tool, and a real decision needs the startup's own prices. A self-hosted decision cost uses that table unless the run sets `cost_basis: measured` and the latency was measured on the serving hardware. Sequential latency is also shown as a note, with the GPU hourly price that would match the baseline.
+**Decision:** Reports use the editable table in `prices/default.yaml`. The numbers are defaults for the tool, and a real decision needs the startup's own prices. A self-hosted decision cost uses that table unless the run sets `cost_basis: measured` and the latency was measured on the serving hardware, or the operator records a serving quote with `pord serving-cost`. Sequential latency is also shown as a note, with the GPU hourly price that would match the baseline.
+
+## D9. Switch gates
+
+**Decision:** A commercial switch requires a licence that allows commercial use. If task labels came from a model, a switch waits until a human sample of at least 20 labels agrees at least 90 percent. Synthetic rows are reported as a practice set.

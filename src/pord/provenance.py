@@ -1,4 +1,4 @@
-"""Training-data provenance checks. This is a warning system, not legal advice."""
+"""Provenance checks for training data and for the task labels. This is not legal advice."""
 
 from __future__ import annotations
 
@@ -40,3 +40,45 @@ def training_gate(summary: dict, policy: str, confirmed: bool) -> tuple[bool, st
     if not confirmed:
         return False, message + " Re-run with --confirm-frontier-training to proceed under the warn policy."
     return True, message + " Confirmed by the operator."
+
+
+def label_gate(provenance: dict | None, min_sample: int = 20, min_agreement: float = 0.9) -> dict:
+    """A switch waits when labels came from a model and no human sample agrees."""
+    if not provenance:
+        return {
+            "recorded": False,
+            "switch_allowed": True,
+            "warnings": ["Task provenance was not recorded. Record whether the rows and labels are real, synthetic, or model-written."],
+        }
+    warnings = []
+    rows = str(provenance.get("rows") or "unknown")
+    labels = str(provenance.get("labels") or "unknown")
+    if rows in {"synthetic", "unknown", "mixed"}:
+        warnings.append(f"Rows are recorded as {rows}. This comparison is not a startup export.")
+    if not provenance.get("licence"):
+        warnings.append("Dataset licence was not recorded.")
+    switch_allowed = True
+    reason = "Labels are recorded as human labels."
+    if labels in {"model", "unknown", "mixed"}:
+        checked = int(provenance.get("human_checked") or 0)
+        agreed = int(provenance.get("human_agreed") or 0)
+        agreement = (agreed / checked) if checked else 0.0
+        if checked < min_sample or agreement + 1e-9 < min_agreement:
+            switch_allowed = False
+            reason = (
+                f"Labels are recorded as {labels}. A switch waits until a human sample of at least "
+                f"{min_sample} labels agrees at least {min_agreement:.0%}."
+            )
+        else:
+            reason = f"Model labels were checked on {checked} examples, agreement {agreement:.3f}."
+        warnings.append(reason)
+    return {
+        "recorded": True,
+        "rows": rows,
+        "labels": labels,
+        "licence": provenance.get("licence"),
+        "source": provenance.get("source"),
+        "switch_allowed": switch_allowed,
+        "reason": reason,
+        "warnings": warnings,
+    }

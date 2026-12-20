@@ -9,6 +9,10 @@ from pathlib import Path
 import typer
 
 from pord.cost import load_prices
+from pord.licence import check_licence
+from pord.provenance import label_gate
+from pord.serving import apply_serving_quote
+from pord.slices import failure_slice, propose_cascade
 from pord.evals import load_labels
 from pord.importer import import_logs, load_mapping
 from pord.judge import agreement_report, judge_output
@@ -211,6 +215,62 @@ def import_run(
     others = [item for item in existing.get("candidates", []) if item["id"] != candidate["id"]]
     write_yaml(folder / "candidates.yaml", {"candidates": [*others, candidate]})
     typer.echo(f"{candidate['id']}: quality {run['quality']['mean']:.3f} on {run['n']} held-out examples")
+
+
+@app.command("serving-cost")
+def serving_cost(
+    task_id: str = typer.Option(..., "--task"),
+    hourly_inr: float = typer.Option(..., "--hourly-inr"),
+    requests_per_second: float = typer.Option(..., "--requests-per-second"),
+    utilisation: float = typer.Option(0.5, "--utilisation"),
+    note: str = typer.Option("", "--note"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Record the GPU quote used for the serving-cost decision."""
+    root = _project(project)
+    folder = task_dir(root, task_id)
+    write_yaml(
+        folder / "serving.yaml",
+        {
+            "hourly_inr": hourly_inr,
+            "requests_per_second": requests_per_second,
+            "utilisation": utilisation,
+            "note": note,
+        },
+    )
+    typer.echo(f"Saved serving quote for {task_id}. Re-run pord report to apply it.")
+
+
+@app.command()
+def provenance(
+    task_id: str = typer.Option(..., "--task"),
+    rows: str = typer.Option(..., "--rows"),
+    labels: str = typer.Option(..., "--labels"),
+    licence: str = typer.Option("", "--licence"),
+    source: str = typer.Option("", "--source"),
+    human_checked: int = typer.Option(0, "--human-checked"),
+    human_agreed: int = typer.Option(0, "--human-agreed"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Record whether task rows and labels are real, synthetic, or model-written."""
+    if rows not in {"real", "synthetic", "mixed", "unknown"}:
+        raise typer.BadParameter("--rows must be real, synthetic, mixed, or unknown")
+    if labels not in {"human", "model", "mixed", "unknown"}:
+        raise typer.BadParameter("--labels must be human, model, mixed, or unknown")
+    root = _project(project)
+    write_yaml(
+        task_dir(root, task_id) / "provenance.yaml",
+        {
+            "rows": rows,
+            "labels": labels,
+            "licence": licence,
+            "source": source,
+            "human_checked": human_checked,
+            "human_agreed": human_agreed,
+        },
+    )
+    gate = label_gate(read_yaml(task_dir(root, task_id) / "provenance.yaml"))
+    typer.echo(gate.get("reason") or "Provenance recorded.")
 
 
 @app.command()
@@ -621,12 +681,36 @@ def _report_payload(root: Path, task_id: str) -> dict:
     baseline_cost = (baseline.get("cost_inr_per_thousand") or {}).get("primary")
     for run in runs:
         run["cost_inr_per_thousand"] = annotate_serving_cost(run, prices, baseline_cost)
+    quote = read_yaml(folder / "serving.yaml") if (folder / "serving.yaml").exists() else None
+    if quote:
+        for run in runs:
+            run["cost_inr_per_thousand"] = apply_serving_quote(run, quote)
+        baseline_cost = (baseline.get("cost_inr_per_thousand") or {}).get("primary")
+    config = load_config(root)
+    intended_use = str(config.get("intended_use") or "commercial")
+    saved_candidates = {}
+    if (folder / "candidates.yaml").exists():
+        saved_candidates = {item["id"]: item for item in read_yaml(folder / "candidates.yaml").get("candidates") or []}
+    cascade_proposals = []
+    for run in runs:
+        if run["candidate_id"] == "baseline":
+            continue
+        saved = saved_candidates.get(run["candidate_id"]) or {}
+        run["licence"] = run.get("licence") or saved.get("licence")
+        run["commercial_use"] = run.get("commercial_use") or saved.get("commercial_use")
+        run["licence_check"] = check_licence(run, intended_use)
+        if run.get("rows") and baseline.get("rows"):
+            run["failure_slice"] = failure_slice(baseline, run)
+            cascade_proposals.append(propose_cascade(baseline, run, suite))
+    provenance_path = folder / "provenance.yaml"
+    provenance_gate = label_gate(read_yaml(provenance_path) if provenance_path.exists() else None)
     recommendation = recommend(
         baseline,
         runs,
         float(suite.get("tolerance", 0.02)),
         int(suite.get("min_language_n", 20)),
         suite.get("max_latency_p95_ms"),
+        provenance_gate,
     )
     disagreements = []
     winner = recommendation.get("candidate_id")
@@ -656,7 +740,10 @@ def _report_payload(root: Path, task_id: str) -> dict:
         "usd_inr": prices.get("usd_inr"),
         "runs": public_runs,
         "recommendation": recommendation,
-        "warnings": split.get("warnings") or [],
+        "warnings": [*(split.get("warnings") or []), *(provenance_gate.get("warnings") or [])],
+        "provenance": provenance_gate,
+        "cascade_proposals": cascade_proposals,
+        "serving_quote": quote,
         "disagreements": disagreements[:20],
     }
 

@@ -33,6 +33,8 @@ Price table date: 2026-12-20. USD/INR: 92.23.
   - hi: 0.000 on 60 examples (0.000 to 0.000)
   - hinglish: 0.003 on 98 examples (0.000 to 0.008)
   - paired quality difference versus baseline: -0.918 (-0.942 to -0.892) on 300 examples
+  - licence: allowed. Licence allows the stated use.
+  - labels where the candidate loses to the baseline: billing_dispute (0.000 vs 0.650, n=20); cancel_order (0.000 vs 1.000, n=40); feedback_or_other (0.000 vs 1.000, n=20); kyc_verification (0.000 vs 0.925, n=40); login_issue (0.000 vs 0.725, n=40); network_or_recharge_issue (0.000 vs 0.975, n=40); order_delay (0.000 vs 0.950, n=20); payment_failed (0.200 vs 1.000, n=20)
   - classification accuracy 0.013 on 300 labelled examples
     - billing_dispute: precision 0.000, recall 0.000, support 20
     - cancel_order: precision 0.000, recall 0.000, support 40
@@ -53,6 +55,8 @@ Price table date: 2026-12-20. USD/INR: 92.23.
   - hi: 0.362 on 60 examples (0.300 to 0.438)
   - hinglish: 0.671 on 98 examples (0.587 to 0.740)
   - paired quality difference versus baseline: -0.328 (-0.372 to -0.287) on 300 examples
+  - licence: unknown. Licence is missing or unclear, so this candidate cannot be recommended for a commercial switch.
+  - labels where the candidate loses to the baseline: billing_dispute (0.000 vs 0.650, n=20); cancel_order (0.525 vs 1.000, n=40); feedback_or_other (0.850 vs 1.000, n=20); kyc_verification (0.600 vs 0.925, n=40); login_issue (0.475 vs 0.725, n=40); network_or_recharge_issue (0.375 vs 0.975, n=40); order_delay (0.600 vs 0.950, n=20); payment_failed (0.550 vs 1.000, n=20)
   - classification accuracy 0.483 on 300 labelled examples
     - billing_dispute: precision 0.000, recall 0.000, support 20
     - cancel_order: precision 0.955, recall 0.525, support 40
@@ -75,6 +79,8 @@ Price table date: 2026-12-20. USD/INR: 92.23.
   - hi: 0.388 on 60 examples (0.312 to 0.463)
   - hinglish: 0.546 on 98 examples (0.467 to 0.617)
   - paired quality difference versus baseline: -0.412 (-0.457 to -0.372) on 300 examples
+  - licence: allowed. Licence allows the stated use.
+  - labels where the candidate loses to the baseline: billing_dispute (0.050 vs 0.650, n=20); cancel_order (0.475 vs 1.000, n=40); feedback_or_other (0.200 vs 1.000, n=20); kyc_verification (0.350 vs 0.925, n=40); login_issue (0.300 vs 0.725, n=40); network_or_recharge_issue (0.100 vs 0.975, n=40); order_delay (0.050 vs 0.950, n=20); payment_failed (0.450 vs 1.000, n=20)
   - classification accuracy 0.373 on 300 labelled examples
     - billing_dispute: precision 0.500, recall 0.050, support 20
     - cancel_order: precision 0.905, recall 0.475, support 40
@@ -98,6 +104,9 @@ Price table date: 2026-12-20. USD/INR: 92.23.
   - hi: 0.600 on 60 examples (0.487 to 0.700)
   - hinglish: 0.847 on 98 examples (0.778 to 0.901)
   - paired quality difference versus baseline: -0.172 (-0.213 to -0.126) on 300 examples
+  - licence: allowed. Licence allows the stated use.
+  - labels where the candidate loses to the baseline: billing_dispute (0.050 vs 0.650, n=20); cancel_order (0.700 vs 1.000, n=40); feedback_or_other (0.300 vs 1.000, n=20); kyc_verification (0.600 vs 0.925, n=40); network_or_recharge_issue (0.625 vs 0.975, n=40); order_delay (0.800 vs 0.950, n=20); payment_failed (0.850 vs 1.000, n=20); refund_status (0.800 vs 0.950, n=20)
+  - labels where the candidate beats the baseline: login_issue (0.875 vs 0.725, n=40)
   - classification accuracy 0.693 on 300 labelled examples
     - billing_dispute: precision 0.143, recall 0.050, support 20
     - cancel_order: precision 1.000, recall 0.700, support 40
@@ -119,6 +128,8 @@ Price table date: 2026-12-20. USD/INR: 92.23.
   - hi: 0.713 on 60 examples (0.613 to 0.800)
   - hinglish: 0.862 on 98 examples (0.801 to 0.916)
   - paired quality difference versus baseline: -0.120 (-0.158 to -0.087) on 300 examples
+  - licence: allowed. Licence allows the stated use.
+  - labels where the candidate loses to the baseline: billing_dispute (0.300 vs 0.650, n=20); cancel_order (0.650 vs 1.000, n=40); feedback_or_other (0.800 vs 1.000, n=20); kyc_verification (0.775 vs 0.925, n=40); login_issue (0.475 vs 0.725, n=40); network_or_recharge_issue (0.875 vs 0.975, n=40); order_delay (0.900 vs 0.950, n=20); payment_failed (0.900 vs 1.000, n=20)
   - classification accuracy 0.760 on 300 labelled examples
     - billing_dispute: precision 0.750, recall 0.300, support 20
     - cancel_order: precision 0.963, recall 0.650, support 40
@@ -139,6 +150,9 @@ Price table date: 2026-12-20. USD/INR: 92.23.
   - hi: 0.812 on 60 examples (0.738 to 0.900)
   - hinglish: 0.870 on 98 examples (0.816 to 0.923)
   - paired quality difference versus baseline: -0.098 (-0.135 to -0.062) on 300 examples
+  - licence: allowed. Licence allows the stated use.
+  - labels where the candidate loses to the baseline: billing_dispute (0.400 vs 0.650, n=20); cancel_order (0.625 vs 1.000, n=40); feedback_or_other (0.950 vs 1.000, n=20); kyc_verification (0.900 vs 0.925, n=40); login_issue (0.450 vs 0.725, n=40); network_or_recharge_issue (0.875 vs 0.975, n=40); payment_failed (0.900 vs 1.000, n=20); wrong_or_damaged_item (0.975 vs 1.000, n=40)
+  - labels where the candidate beats the baseline: order_delay (1.000 vs 0.950, n=20)
   - classification accuracy 0.790 on 300 labelled examples
     - billing_dispute: precision 0.800, recall 0.400, support 20
     - cancel_order: precision 1.000, recall 0.625, support 40
@@ -159,6 +173,9 @@ Price table date: 2026-12-20. USD/INR: 92.23.
   - hi: 0.950 on 60 examples (0.887 to 0.988)
   - hinglish: 0.969 on 98 examples (0.931 to 0.992)
   - paired quality difference versus baseline: 0.022 (0.003 to 0.045) on 300 examples
+  - licence: allowed. Licence allows the stated use.
+  - labels where the candidate loses to the baseline: network_or_recharge_issue (0.825 vs 0.975, n=40)
+  - labels where the candidate beats the baseline: billing_dispute (0.850 vs 0.650, n=20); kyc_verification (1.000 vs 0.925, n=40); login_issue (0.900 vs 0.725, n=40); order_delay (1.000 vs 0.950, n=20)
   - classification accuracy 0.950 on 300 labelled examples
     - billing_dispute: precision 0.895, recall 0.850, support 20
     - cancel_order: precision 0.976, recall 1.000, support 40
@@ -181,6 +198,8 @@ Price table date: 2026-12-20. USD/INR: 92.23.
   - hi: 0.429 on 60 examples (0.342 to 0.533)
   - hinglish: 0.449 on 98 examples (0.372 to 0.536)
   - paired quality difference versus baseline: -0.499 (-0.551 to -0.453) on 300 examples
+  - licence: restricted. Licence restricts commercial use, so this candidate cannot be recommended for a commercial switch.
+  - labels where the candidate loses to the baseline: billing_dispute (0.000 vs 0.650, n=20); cancel_order (0.950 vs 1.000, n=40); feedback_or_other (0.000 vs 1.000, n=20); kyc_verification (0.075 vs 0.925, n=40); login_issue (0.175 vs 0.725, n=40); network_or_recharge_issue (0.100 vs 0.975, n=40); order_delay (0.000 vs 0.950, n=20); refund_status (0.650 vs 0.950, n=20)
   - classification accuracy 0.317 on 300 labelled examples
     - billing_dispute: precision 0.000, recall 0.000, support 20
     - cancel_order: precision 0.372, recall 0.950, support 40
@@ -204,6 +223,8 @@ Price table date: 2026-12-20. USD/INR: 92.23.
   - hi: 0.008 on 60 examples (0.000 to 0.021)
   - hinglish: 0.018 on 98 examples (0.003 to 0.043)
   - paired quality difference versus baseline: -0.923 (-0.948 to -0.895) on 300 examples
+  - licence: unknown. Licence is missing or unclear, so this candidate cannot be recommended for a commercial switch.
+  - labels where the candidate loses to the baseline: billing_dispute (0.000 vs 0.650, n=20); cancel_order (0.025 vs 1.000, n=40); feedback_or_other (0.000 vs 1.000, n=20); kyc_verification (0.000 vs 0.925, n=40); login_issue (0.025 vs 0.725, n=40); network_or_recharge_issue (0.000 vs 0.975, n=40); order_delay (0.000 vs 0.950, n=20); payment_failed (0.050 vs 1.000, n=20)
   - classification accuracy 0.010 on 300 labelled examples
     - billing_dispute: precision 0.000, recall 0.000, support 20
     - cancel_order: precision 1.000, recall 0.025, support 40
@@ -227,6 +248,8 @@ Price table date: 2026-12-20. USD/INR: 92.23.
   - hi: 0.058 on 60 examples (0.033 to 0.083)
   - hinglish: 0.043 on 98 examples (0.013 to 0.077)
   - paired quality difference versus baseline: -0.908 (-0.934 to -0.880) on 300 examples
+  - licence: unknown. Licence is missing or unclear, so this candidate cannot be recommended for a commercial switch.
+  - labels where the candidate loses to the baseline: billing_dispute (0.000 vs 0.650, n=20); cancel_order (0.025 vs 1.000, n=40); feedback_or_other (0.000 vs 1.000, n=20); kyc_verification (0.000 vs 0.925, n=40); login_issue (0.000 vs 0.725, n=40); network_or_recharge_issue (0.000 vs 0.975, n=40); order_delay (0.000 vs 0.950, n=20); payment_failed (0.150 vs 1.000, n=20)
   - classification accuracy 0.013 on 300 labelled examples
     - billing_dispute: precision 0.000, recall 0.000, support 20
     - cancel_order: precision 1.000, recall 0.025, support 40
@@ -243,18 +266,36 @@ Price table date: 2026-12-20. USD/INR: 92.23.
     - hi confusion: billing_dispute->payment_failed 2, billing_dispute->(invalid) 3, cancel_order->payment_failed 2, cancel_order->(invalid) 6, feedback_or_other->payment_failed 2, feedback_or_other->(invalid) 3, kyc_verification->payment_failed 1, kyc_verification->(invalid) 5
     - hinglish confusion: billing_dispute->(invalid) 5, cancel_order->(invalid) 12, feedback_or_other->(invalid) 1, kyc_verification->payment_failed 3, kyc_verification->(invalid) 14, login_issue->kyc_verification 1, login_issue->payment_failed 1, login_issue->(invalid) 15
 
+## Provenance
+
+Rows: synthetic. Labels: human. Licence: CC-BY-4.0.
+- Rows are recorded as synthetic. This comparison is not a startup export.
+
+## Cascade proposals
+
+- bharat-tiny-v2: fall back when the candidate predicts (invalid), payment_failed. Fallback rate 1.0, quality 0.94, cost INR 3.4215/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
+- keyword-rules: fall back when the candidate predicts cancel_order, feedback_or_other, kyc_verification, order_delay, payment_failed, refund_status. Fallback rate 0.85, quality 0.9475, cost INR 2.9083/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
+- qwen-0.5b: fall back when the candidate predicts (invalid), billing_dispute, cancel_order, feedback_or_other, order_delay, refund_status, wrong_or_damaged_item. Fallback rate 0.8633, quality 0.94, cost INR 7.8132/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
+- qwen-1.5b: fall back when the candidate predicts (invalid), billing_dispute, feedback_or_other, login_issue, network_or_recharge_issue, order_delay, payment_failed, refund_status, and 1 more. Fallback rate 0.8233, quality 0.94, cost INR 9.0985/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
+- qwen3-4b: fall back when the candidate predicts billing_dispute, cancel_order, feedback_or_other, kyc_verification, network_or_recharge_issue, order_delay, payment_failed, wrong_or_damaged_item. Fallback rate 0.87, quality 0.945, cost INR 7.5989/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
+- qwen3-8b-4bit: fall back when the candidate predicts billing_dispute, feedback_or_other, kyc_verification, network_or_recharge_issue, order_delay, refund_status, wrong_or_damaged_item. Fallback rate 0.7533, quality 0.9325, cost INR 11.3479/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
+- qwen3-8b-lora: fall back when the candidate predicts billing_dispute, cancel_order, feedback_or_other, login_issue, network_or_recharge_issue. Fallback rate 0.5067, quality 0.9375, cost INR 19.2743/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
+- sarvam-1: fall back when the candidate predicts (invalid), cancel_order, feedback_or_other, payment_failed, refund_status, wrong_or_damaged_item. Fallback rate 0.9533, quality 0.9425, cost INR 4.9211/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
+- smollm-local: fall back when the candidate predicts (invalid), payment_failed. Fallback rate 0.9933, quality 0.9425, cost INR 3.6357/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
+- smollm-lora: fall back when the candidate predicts (invalid), kyc_verification, payment_failed. Fallback rate 0.9967, quality 0.94, cost INR 3.5286/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
+
 ## Why
 
 - bharat-tiny-v2 did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
-- keyword-rules did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance
+- keyword-rules did not pass: Licence is missing or unclear, so this candidate cannot be recommended for a commercial switch.; must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance
 - qwen-0.5b did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - qwen-1.5b did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - qwen3-4b did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - qwen3-8b-4bit did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - qwen3-8b-lora did not pass: cost per 1,000 requests is not lower than the baseline
-- sarvam-1 did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
-- smollm-local did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
-- smollm-lora did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
+- sarvam-1 did not pass: Licence restricts commercial use, so this candidate cannot be recommended for a commercial switch.; must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
+- smollm-local did not pass: Licence is missing or unclear, so this candidate cannot be recommended for a commercial switch.; must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
+- smollm-lora did not pass: Licence is missing or unclear, so this candidate cannot be recommended for a commercial switch.; must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 
 ## Warnings
 
@@ -265,6 +306,7 @@ Price table date: 2026-12-20. USD/INR: 92.23.
 - Qwen2.5-0.5B-Instruct and Bharat-Tiny-LLM-v2 were scored on CPU. Bharat-Tiny-LLM-v2 often replied with free text instead of one allowed label.
 - Qwen2.5-1.5B-Instruct was also scored on CPU.
 - sarvamai/sarvam-1 was scored on CPU. Check its licence before any deployment.
+- Rows are recorded as synthetic. This comparison is not a startup export.
 
 ## Rollout plan
 
