@@ -90,6 +90,17 @@ def evaluate_candidate(
                     for item in suite.get("criteria") or []
                     if item.get("type") == "judge"
                 }
+        fallback = False
+        if candidate.get("type") == "cascade" and not _allowed_output(generated["output"], suite):
+            generated = {
+                "output": trace["output"],
+                "latency_ms": trace.get("latency_ms"),
+                "data_location": "baseline fallback",
+                "input_tokens": trace.get("input_tokens"),
+                "output_tokens": trace.get("output_tokens"),
+            }
+            fallback = True
+            judge_verdicts = None
         scored = score_output(generated["output"], trace, suite, labels, judge_verdicts)
         rows.append(
             {
@@ -104,6 +115,7 @@ def evaluate_candidate(
                 "input_tokens": generated.get("input_tokens"),
                 "output_tokens": generated.get("output_tokens"),
                 "label": labels.get(trace_id),
+                "fallback": fallback,
             }
         )
     summary = summarise_run(candidate, rows, prices)
@@ -139,6 +151,7 @@ def summarise_run(candidate: dict[str, Any], rows: list[dict[str, Any]], prices:
         },
         "cost_inr_per_thousand": cost,
         "data_locations": sorted({str(row.get("data_location")) for row in rows}),
+        "fallback_rate": mean([1.0 if row.get("fallback") else 0.0 for row in rows]),
         "rows": rows,
     }
 
@@ -220,7 +233,12 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
             f"(95% interval {quality['low']:.3f} to {quality['high']:.3f}), "
             f"n={run['n']}, cost INR {run['cost_inr_per_thousand'].get('primary')}/1k, "
             f"latency p50 {run['latency_ms']['p50']} ms"
+            + (f", fallback rate {run.get('fallback_rate', 0):.2f}" if run.get("fallback_rate") else "")
         )
+        utilisation = (run.get("cost_inr_per_thousand") or {}).get("by_utilisation")
+        if utilisation:
+            shown = ", ".join(f"{level}: INR {cost}" for level, cost in utilisation.items())
+            lines.append(f"  - self-hosted cost by utilisation: {shown}")
         for language, stats in run["quality_by_language"].items():
             lines.append(
                 f"  - {language}: {stats['mean']:.3f} on {stats['n']} examples "
@@ -238,7 +256,7 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
             "",
             "## Rollout plan",
             "",
-            "Version 0 does not move live traffic. If a person approves a switch:",
+            "A person approves each stage. The local proxy can then:",
             "1. Keep the current model as the fallback.",
             "2. Shadow the new bundle on a copy of live requests.",
             "3. Send about 5 percent of traffic, then 25, then 50, then 100, recording who approved each step.",
@@ -257,7 +275,16 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
             )
     path_md.parent.mkdir(parents=True, exist_ok=True)
     path_md.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    html = "<html><body><pre>" + _escape(path_md.read_text(encoding="utf-8")) + "</pre></body></html>\n"
+    body = _escape(path_md.read_text(encoding="utf-8"))
+    html = (
+        "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+        f"<title>Pord report: {_escape(str(payload['task_id']))}</title>"
+        "<style>body{font-family:sans-serif;max-width:800px;margin:1.5rem auto;padding:0 1rem;line-height:1.45}"
+        "pre{white-space:pre-wrap}</style></head><body><pre>"
+        + body
+        + "</pre></body></html>\n"
+    )
     path_html.write_text(html, encoding="utf-8")
 
 
@@ -285,6 +312,11 @@ def smoke_bundle(bundle_dir: Path, samples: list[dict[str, Any]]) -> dict[str, A
     for sample in samples:
         generated = complete(candidate, sample["input_messages"], offline=True)
         results.append({"id": sample.get("id"), "output": generated["output"]})
+    suite_path = bundle_dir / "eval" / "suite.yaml"
+    allowed = _allowed_values(read_yaml(suite_path)) if suite_path.exists() else set()
+    invalid = [item for item in results if allowed and str(item["output"]).strip() not in allowed]
+    if invalid:
+        raise ValueError(f"Smoke test produced outputs outside the allowed set: {invalid[:3]}")
     return {"ok": True, "results": results, "candidate_id": manifest.get("candidate_id")}
 
 
@@ -328,6 +360,21 @@ def _percentile(values: list[float], q: float) -> float | None:
 
 def _escape(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _allowed_values(suite: dict[str, Any]) -> set[str]:
+    allowed: set[str] = set()
+    for criterion in suite.get("criteria") or []:
+        if criterion.get("type") == "allowed_values":
+            allowed.update(str(item) for item in criterion.get("values") or [])
+    return allowed
+
+
+def _allowed_output(output: str, suite: dict[str, Any]) -> bool:
+    allowed = _allowed_values(suite)
+    if not allowed:
+        return bool(str(output).strip())
+    return str(output).strip() in allowed
 
 
 def _output_type(output: str) -> str:

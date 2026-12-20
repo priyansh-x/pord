@@ -84,6 +84,19 @@ def serve_proxy(project: Path, task_id: str, host: str = "127.0.0.1", port: int 
             rows = read_jsonl(log_path) if log_path.exists() else []
             rows.append(record)
             write_jsonl(log_path, rows)
+            trace_path = folder / "captured.jsonl"
+            captured = read_jsonl(trace_path) if trace_path.exists() else []
+            captured.append(
+                {
+                    "id": f"proxy-{len(captured) + 1}",
+                    "input_messages": messages,
+                    "output": served.get("output", ""),
+                    "model": routes["candidate"].get("model") if record["served"] == "candidate" else routes["baseline"].get("model"),
+                    "source": "local-proxy",
+                    "stage": record["stage"],
+                }
+            )
+            write_jsonl(trace_path, captured)
             body = json.dumps(
                 {
                     "choices": [{"message": {"role": "assistant", "content": served.get("output", "")}}],

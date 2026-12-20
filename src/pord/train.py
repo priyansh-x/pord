@@ -38,7 +38,7 @@ def run_lora(base_model: str, train_rows: list[dict], validation_rows: list[dict
         import torch
         from datasets import Dataset
         from peft import LoraConfig, get_peft_model
-        from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments
+        from transformers import AutoModelForCausalLM, AutoTokenizer, DataCollatorForLanguageModeling, Trainer, TrainingArguments
     except ImportError as exc:
         raise RuntimeError(
             "LoRA training needs the optional packages. Install with `pip install 'pord[train]'` on a machine with enough memory."
@@ -55,10 +55,11 @@ def run_lora(base_model: str, train_rows: list[dict], validation_rows: list[dict
 
     def render(row: dict) -> dict:
         messages = list(row["input_messages"]) + [{"role": "assistant", "content": row["target"]}]
-        text = tokenizer.apply_chat_template(messages, tokenize=False)
-        encoded = tokenizer(text, truncation=True, max_length=512)
-        encoded["labels"] = list(encoded["input_ids"])
-        return encoded
+        if getattr(tokenizer, "chat_template", None):
+            text = tokenizer.apply_chat_template(messages, tokenize=False)
+        else:
+            text = "\n".join(str(message.get("content", "")) for message in messages)
+        return tokenizer(text, truncation=True, max_length=256)
 
     train_ds = Dataset.from_list(train_rows).map(render)
     eval_ds = Dataset.from_list(validation_rows).map(render) if validation_rows else None
@@ -74,8 +75,15 @@ def run_lora(base_model: str, train_rows: list[dict], validation_rows: list[dict
         report_to=[],
         fp16=False,
         bf16=bool(torch.cuda.is_available()),
+        dataloader_pin_memory=False,
     )
-    trainer = Trainer(model=model, args=args, train_dataset=train_ds, eval_dataset=eval_ds)
+    trainer = Trainer(
+        model=model,
+        args=args,
+        train_dataset=train_ds,
+        eval_dataset=eval_ds,
+        data_collator=DataCollatorForLanguageModeling(tokenizer, mlm=False),
+    )
     trainer.train()
     adapter_dir = output_dir / "adapter"
     model.save_pretrained(adapter_dir)

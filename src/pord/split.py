@@ -24,8 +24,15 @@ def make_split(
     validation_ratio: float = 0.2,
     min_language_n: int = 20,
 ) -> dict[str, Any]:
+    challenge_groups = {
+        group_key(trace)
+        for trace in traces
+        if str((trace.get("tags") or {}).get("challenge", "")).lower() in {"1", "true", "yes"}
+    }
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for trace in traces:
+        if group_key(trace) in challenge_groups:
+            continue
         groups[group_key(trace)].append(trace)
 
     by_language: dict[str, list[str]] = defaultdict(list)
@@ -55,9 +62,13 @@ def make_split(
             else:
                 assignment[key] = "heldout"
 
-    splits = {"train": [], "validation": [], "heldout": []}
+    splits = {"train": [], "validation": [], "heldout": [], "challenge": []}
     for trace in traces:
-        splits[assignment[group_key(trace)]].append(trace["id"])
+        key = group_key(trace)
+        if key in challenge_groups:
+            splits["challenge"].append(trace["id"])
+        else:
+            splits[assignment[key]].append(trace["id"])
 
     warnings = _warnings(traces, splits, min_language_n)
     return {

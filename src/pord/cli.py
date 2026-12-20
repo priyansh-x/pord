@@ -12,6 +12,8 @@ from pord.cost import load_prices
 from pord.evals import load_labels
 from pord.importer import import_logs, load_mapping
 from pord.project import ProjectError, find_project, init_project, load_config, task_dir
+from pord.secrets import load_secrets
+from pord.suggest import suggest_evals, suggest_tasks
 from pord.provenance import summarise
 from pord.redact import redact_trace
 from pord.rollout import approve_stage, rollback
@@ -27,7 +29,9 @@ app.add_typer(bundle_app, name="bundle")
 
 
 def _project(project: Path | None) -> Path:
-    return project.resolve() if project else find_project()
+    root = project.resolve() if project else find_project()
+    load_secrets(root)
+    return root
 
 
 @app.command()
@@ -229,10 +233,22 @@ def bundle_export(
         },
         {
             "candidate.yaml": _yaml_text(candidate),
+            "prompt/template.txt": str(candidate.get("system_prompt") or ""),
+            "schema/output.json": json.dumps({"allowed_values": sorted(_allowed_from_suite(suite))}, indent=2) + "\n",
+            "model/reference.json": json.dumps(
+                {
+                    "model": candidate.get("model"),
+                    "adapter": candidate.get("adapter"),
+                    "base_model": candidate.get("base_model"),
+                },
+                indent=2,
+            )
+            + "\n",
             "eval/suite.yaml": _yaml_text(suite),
             "provenance.json": json.dumps(provenance, indent=2) + "\n",
             "REPORT.md": report_text,
             "deploy/README.md": _deploy_readme(candidate),
+            "deploy/vllm.md": _vllm_readme(candidate),
         },
     )
     typer.echo(f"Wrote {bundle_dir}")
@@ -326,6 +342,35 @@ def proxy(
     if not routes.exists():
         raise typer.BadParameter(f"Missing {routes}. Add baseline and candidate routes first.")
     serve_proxy(root, task_id, port=port)
+
+
+@app.command("suggest-tasks")
+def suggest_tasks_cmd(project: Path | None = typer.Option(None, "--project")) -> None:
+    """Suggest task groups from routes or system prompts. Confirm them before use."""
+    root = _project(project)
+    traces = read_jsonl(root / "traces" / "normalized.jsonl")
+    typer.echo(json.dumps(suggest_tasks(traces), ensure_ascii=False, indent=2))
+
+
+@app.command("suggest-evals")
+def suggest_evals_cmd(task_id: str = typer.Option(..., "--task"), project: Path | None = typer.Option(None, "--project")) -> None:
+    """Suggest an eval suite from sampled outputs. Confirm it before scoring."""
+    root = _project(project)
+    traces = read_jsonl(task_dir(root, task_id) / "traces.jsonl")
+    suggestion = suggest_evals(traces)
+    write_yaml(task_dir(root, task_id) / "eval.suggested.yaml", suggestion)
+    typer.echo(json.dumps(suggestion, ensure_ascii=False, indent=2))
+
+
+@app.command("shadow-compare")
+def shadow_compare(task_id: str = typer.Option(..., "--task"), project: Path | None = typer.Option(None, "--project")) -> None:
+    """Compare logged shadow outputs with the baseline using the eval suite."""
+    from pord.shadow import compare_shadow
+
+    root = _project(project)
+    result = compare_shadow(task_dir(root, task_id))
+    write_json(task_dir(root, task_id) / "reports" / "shadow.json", result)
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 @app.command()
@@ -435,6 +480,34 @@ def _yaml_text(data: dict) -> str:
     import yaml
 
     return yaml.safe_dump(data, sort_keys=False, allow_unicode=True)
+
+
+def _allowed_from_suite(suite: dict) -> set[str]:
+    values: set[str] = set()
+    for criterion in suite.get("criteria") or []:
+        if criterion.get("type") == "allowed_values":
+            values.update(str(item) for item in criterion.get("values") or [])
+    return values
+
+
+def _vllm_readme(candidate: dict) -> str:
+    model = candidate.get("base_model") or candidate.get("model") or "MODEL_ID"
+    adapter = candidate.get("adapter")
+    lines = [
+        "# Serve with vLLM",
+        "",
+        "This is one serving target. Check the model licence before deployment.",
+        "",
+        "```bash",
+        f"vllm serve {model} \\",
+    ]
+    if adapter:
+        lines.append("  --enable-lora \\")
+        lines.append(f"  --lora-modules {candidate.get('id', 'adapter')}={adapter}")
+    else:
+        lines[-1] = lines[-1].rstrip(" \\")
+    lines.extend(["```", "", "Point the application at the server's OpenAI-compatible `/v1` endpoint.", ""])
+    return "\n".join(lines)
 
 
 def _deploy_readme(candidate: dict) -> str:

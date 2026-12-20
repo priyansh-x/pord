@@ -39,6 +39,8 @@ pord split --task ticket-classification --seed 7
 pord baseline --task ticket-classification
 pord candidates --task ticket-classification --config candidates.yaml
 pord report --task ticket-classification
+pord suggest-tasks
+pord suggest-evals --task ticket-classification
 ```
 
 `mapping.yaml` maps your log fields onto the trace schema. `labels.csv` needs `trace_id` and `value`. `candidates.yaml` lists the cheaper options. A candidate can be a local rule set, or an OpenAI-compatible endpoint:
@@ -64,6 +66,8 @@ pord train --task ticket-classification --base Qwen/Qwen3-4B --prepare-only
 ```
 
 If the training split contains frontier-model outputs, pord warns and stops. Continue only with `--confirm-frontier-training`, and only after you have checked the provider terms. Pord does not provide legal advice.
+
+A short CPU smoke train on `HuggingFaceTB/SmolLM2-135M-Instruct` completed two steps and saved an adapter. That checks the training path. It is not a quality result. A real task needs a chosen base model, more steps, and a GPU the startup controls.
 
 ## What a report contains
 

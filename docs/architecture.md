@@ -16,6 +16,8 @@ Pord is a local command-line tool. A project is a folder. The important files ar
 10. `pord train` checks provenance first. LoRA runs only when the optional training packages are installed.
 11. `pord review` serves a local label screen. `pord redact` writes a redacted copy for sharing.
 12. `pord rollout` records who approved a stage. `pord proxy` sends local traffic through shadow, a traffic share, fallback, or rollback.
+13. `pord suggest-tasks` and `pord suggest-evals` propose groupings and checks for a person to confirm.
+14. `pord shadow-compare` scores the proxy log against the eval suite.
 
 ## Invariants
 
