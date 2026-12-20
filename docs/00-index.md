@@ -1,0 +1,7 @@
+# Pord documents
+
+- [01-thesis-and-problem.md](01-thesis-and-problem.md): problem, market, and validation.
+- [02-product.md](02-product.md): product scope and requirements.
+- [architecture.md](architecture.md): how version 0 is put together.
+- [decisions.md](decisions.md): working defaults for this build.
+- [benchmark.md](benchmark.md): the first public benchmark design.

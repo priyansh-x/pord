@@ -1,0 +1,17 @@
+version: ticket-classification-v1
+tolerance: 0.02
+min_language_n: 20
+criteria:
+- id: allowed
+  type: allowed_values
+  values:
+  - billing
+  - refund
+  - delivery
+  - other
+  must_pass: true
+  weight: 1
+- id: label
+  type: label_match
+  must_pass: true
+  weight: 3

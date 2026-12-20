@@ -1,0 +1,382 @@
+"""Command-line interface for the local pord loop."""
+
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+import typer
+
+from pord.cost import load_prices
+from pord.evals import load_labels
+from pord.importer import import_logs, load_mapping
+from pord.project import ProjectError, find_project, init_project, load_config, task_dir
+from pord.provenance import summarise
+from pord.split import assert_no_leakage, make_split
+from pord.store import read_json, read_jsonl, read_yaml, write_json, write_jsonl, write_yaml
+from pord.tasks import assign_task
+from pord.train import prepare_training, run_lora
+from pord.workflow import evaluate_candidate, export_bundle, profile_traces, recommend, smoke_bundle, write_report
+
+app = typer.Typer(no_args_is_help=True, add_completion=False, help="Prove whether a cheaper model can take over one AI task.")
+bundle_app = typer.Typer(no_args_is_help=True)
+app.add_typer(bundle_app, name="bundle")
+
+
+def _project(project: Path | None) -> Path:
+    return project.resolve() if project else find_project()
+
+
+@app.command()
+def init(path: Path = typer.Argument(Path(".")), name: str = typer.Option("pord-project", "--name")) -> None:
+    """Create a local project folder."""
+    created = init_project(path, name)
+    typer.echo(f"Created project at {created}")
+
+
+@app.command("import")
+def import_cmd(
+    source: Path,
+    mapping: Path | None = typer.Option(None, "--map"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Import a JSONL or CSV log and keep the original rows."""
+    root = _project(project)
+    traces, errors = import_logs(source, load_mapping(mapping))
+    write_jsonl(root / "traces" / "normalized.jsonl", traces)
+    write_json(root / "traces" / "import-errors.json", {"errors": errors, "imported": len(traces)})
+    typer.echo(f"Imported {len(traces)} traces. Errors: {len(errors)}.")
+    if errors:
+        typer.echo(json.dumps(errors[:3], ensure_ascii=False, indent=2))
+
+
+@app.command()
+def profile(task: str | None = typer.Option(None, "--task"), project: Path | None = typer.Option(None, "--project")) -> None:
+    """Show volume, languages, and cost."""
+    root = _project(project)
+    traces = _task_traces(root, task)
+    prices = load_prices(root / "prices.yaml")
+    result = profile_traces(traces, prices)
+    write_json(root / "reports" / "profile.json", result)
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+@app.command()
+def task(
+    task_id: str = typer.Option(..., "--id"),
+    tag: str | None = typer.Option(None, "--tag"),
+    prompt_prefix: str | None = typer.Option(None, "--prompt-prefix"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Assign traces to a task."""
+    root = _project(project)
+    traces = read_jsonl(root / "traces" / "normalized.jsonl")
+    rules = {key: value for key, value in {"tag": tag, "prompt_prefix": prompt_prefix}.items() if value}
+    selected = assign_task(traces, rules)
+    folder = task_dir(root, task_id)
+    write_yaml(folder / "task.yaml", {"id": task_id, "rules": rules, "output_type": "label"})
+    write_jsonl(folder / "traces.jsonl", selected)
+    typer.echo(f"Task {task_id}: {len(selected)} traces")
+
+
+@app.command()
+def labels(task_id: str = typer.Option(..., "--task"), source: Path = typer.Option(..., "--from"), project: Path | None = typer.Option(None, "--project")) -> None:
+    """Import human labels from CSV with trace_id and value."""
+    root = _project(project)
+    with source.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    write_jsonl(task_dir(root, task_id) / "labels.jsonl", rows)
+    typer.echo(f"Imported {len(rows)} labels")
+
+
+@app.command()
+def split(
+    task_id: str = typer.Option(..., "--task"),
+    seed: int = typer.Option(7, "--seed"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Create train, validation, and held-out splits."""
+    root = _project(project)
+    folder = task_dir(root, task_id)
+    traces = read_jsonl(folder / "traces.jsonl")
+    result = make_split(traces, seed=seed)
+    assert_no_leakage(traces, result)
+    write_json(folder / "split.json", result)
+    typer.echo(json.dumps({"counts": result["counts"], "warnings": result["warnings"]}, indent=2))
+
+
+@app.command()
+def baseline(task_id: str = typer.Option(..., "--task"), project: Path | None = typer.Option(None, "--project")) -> None:
+    """Score the recorded current-model outputs on the held-out set."""
+    root = _project(project)
+    candidate = {
+        "id": "baseline",
+        "type": "baseline",
+        "provider": "recorded",
+        "model": _majority_model(read_jsonl(task_dir(root, task_id) / "traces.jsonl")),
+        "price_model": _majority_model(read_jsonl(task_dir(root, task_id) / "traces.jsonl")),
+    }
+    run = _run_candidate(root, task_id, candidate)
+    typer.echo(f"Baseline quality {run['quality']['mean']:.3f} on {run['n']} held-out examples")
+
+
+@app.command("candidates")
+def candidates_run(
+    task_id: str = typer.Option(..., "--task"),
+    config: Path = typer.Option(..., "--config"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Evaluate cheaper candidates on the same held-out set."""
+    root = _project(project)
+    config_data = read_yaml(config)
+    for candidate in config_data.get("candidates") or []:
+        run = _run_candidate(root, task_id, candidate)
+        typer.echo(f"{candidate['id']}: quality {run['quality']['mean']:.3f}")
+
+
+@app.command()
+def report(
+    task_id: str = typer.Option(..., "--task"),
+    include_examples: bool = typer.Option(True, "--examples/--no-examples"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Write the comparison report and recommendation."""
+    root = _project(project)
+    payload = _report_payload(root, task_id)
+    folder = task_dir(root, task_id) / "reports"
+    write_report(folder / "report.md", folder / "report.html", payload, include_examples)
+    write_json(folder / "recommendation.json", payload["recommendation"])
+    typer.echo(payload["recommendation"]["summary"])
+    typer.echo(str(folder / "report.md"))
+
+
+@app.command()
+def train(
+    task_id: str = typer.Option(..., "--task"),
+    base_model: str = typer.Option(..., "--base"),
+    confirm_frontier_training: bool = typer.Option(False, "--confirm-frontier-training"),
+    max_steps: int = typer.Option(20, "--max-steps"),
+    prepare_only: bool = typer.Option(False, "--prepare-only"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Check provenance and, when libraries are installed, train a LoRA adapter."""
+    root = _project(project)
+    config = load_config(root)
+    folder = task_dir(root, task_id)
+    traces = read_jsonl(folder / "traces.jsonl")
+    split = read_json(folder / "split.json")
+    labels = load_labels(read_jsonl(folder / "labels.jsonl"))
+    output_dir = folder / "training"
+    try:
+        gate = prepare_training(
+            traces,
+            split["splits"]["train"],
+            split["splits"]["validation"],
+            split["splits"]["heldout"],
+            str(config.get("training_policy", "warn")),
+            confirm_frontier_training,
+            output_dir,
+        )
+    except PermissionError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=2) from exc
+    typer.echo(gate["message"])
+    if prepare_only:
+        typer.echo(f"Training data prepared in {output_dir}")
+        return
+    by_id = {trace["id"]: trace for trace in traces}
+    train_rows = [_train_row(by_id[trace_id], labels) for trace_id in split["splits"]["train"]]
+    validation_rows = [_train_row(by_id[trace_id], labels) for trace_id in split["splits"]["validation"]]
+    try:
+        result = run_lora(base_model, train_rows, validation_rows, output_dir, max_steps=max_steps)
+    except RuntimeError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=3) from exc
+    typer.echo(json.dumps(result, indent=2))
+
+
+@bundle_app.command("export")
+def bundle_export(
+    task_id: str = typer.Option(..., "--task"),
+    candidate_id: str = typer.Option(..., "--candidate"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Export an approved candidate as a local bundle."""
+    root = _project(project)
+    folder = task_dir(root, task_id)
+    recommendation = read_json(folder / "reports" / "recommendation.json")
+    if recommendation.get("candidate_id") != candidate_id:
+        raise typer.BadParameter("Export requires the candidate named in the recommendation.")
+    config = read_yaml(folder / "candidates.yaml")
+    candidate = next(item for item in config["candidates"] if item["id"] == candidate_id)
+    suite = read_yaml(folder / "eval.yaml")
+    split = read_json(folder / "split.json")
+    traces = read_jsonl(folder / "traces.jsonl")
+    provenance = summarise(traces, split["splits"]["train"])
+    bundle_dir = root / "bundles" / f"{task_id}-{candidate_id}"
+    report_text = (folder / "reports" / "report.md").read_text(encoding="utf-8")
+    manifest = export_bundle(
+        bundle_dir,
+        {
+            "task_id": task_id,
+            "candidate_id": candidate_id,
+            "eval_version": suite.get("version"),
+            "licence_notes": candidate.get("licence", "Record the base model licence before deployment."),
+            "contains_customer_examples": False,
+        },
+        {
+            "candidate.yaml": _yaml_text(candidate),
+            "eval/suite.yaml": _yaml_text(suite),
+            "provenance.json": json.dumps(provenance, indent=2) + "\n",
+            "REPORT.md": report_text,
+            "deploy/README.md": _deploy_readme(candidate),
+        },
+    )
+    typer.echo(f"Wrote {bundle_dir}")
+    typer.echo(f"Checksums: {len(manifest['checksums'])}")
+
+
+@bundle_app.command("smoke")
+def bundle_smoke(
+    bundle: Path = typer.Option(..., "--bundle"),
+    task_id: str = typer.Option(..., "--task"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Check bundle checksums and run a few sample inputs."""
+    root = _project(project)
+    traces = read_jsonl(task_dir(root, task_id) / "traces.jsonl")[:3]
+    result = smoke_bundle(bundle, traces)
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+@app.command()
+def demo(path: Path = typer.Option(Path("examples/ticket-classification/.pord-demo"), "--path")) -> None:
+    """Run the offline example loop on synthetic ticket logs."""
+    from pord.demo import run_demo
+
+    report_path = run_demo(path)
+    typer.echo(f"Demo report: {report_path}")
+
+
+def _run_candidate(root: Path, task_id: str, candidate: dict) -> dict:
+    folder = task_dir(root, task_id)
+    if candidate.get("provider") != "recorded":
+        existing = read_yaml(folder / "candidates.yaml") if (folder / "candidates.yaml").exists() else {"candidates": []}
+        others = [item for item in existing.get("candidates", []) if item["id"] != candidate["id"]]
+        write_yaml(folder / "candidates.yaml", {"candidates": [*others, candidate]})
+    traces = read_jsonl(folder / "traces.jsonl")
+    split = read_json(folder / "split.json")
+    suite = read_yaml(folder / "eval.yaml")
+    labels = load_labels(read_jsonl(folder / "labels.jsonl"))
+    prices = load_prices(root / "prices.yaml")
+    offline = bool(load_config(root).get("offline"))
+    run = evaluate_candidate(
+        traces,
+        split["splits"]["heldout"],
+        candidate,
+        suite,
+        labels,
+        prices,
+        offline,
+        folder / "cache",
+    )
+    write_json(folder / "runs" / f"{candidate['id']}.json", run)
+    return run
+
+
+def _report_payload(root: Path, task_id: str) -> dict:
+    folder = task_dir(root, task_id)
+    runs = []
+    for path in sorted((folder / "runs").glob("*.json")):
+        runs.append(read_json(path))
+    baseline = next(run for run in runs if run["candidate_id"] == "baseline")
+    suite = read_yaml(folder / "eval.yaml")
+    prices = load_prices(root / "prices.yaml")
+    split = read_json(folder / "split.json")
+    recommendation = recommend(
+        baseline,
+        runs,
+        float(suite.get("tolerance", 0.02)),
+        int(suite.get("min_language_n", 20)),
+    )
+    disagreements = []
+    winner = recommendation.get("candidate_id")
+    compare = next((run for run in runs if run["candidate_id"] == winner), None)
+    if compare is None:
+        compare = next((run for run in runs if run["candidate_id"] != "baseline"), None)
+    if compare:
+        base_rows = {row["trace_id"]: row for row in baseline["rows"]}
+        for row in compare["rows"]:
+            base = base_rows[row["trace_id"]]
+            if base["output"] != row["output"]:
+                disagreements.append(
+                    {
+                        "trace_id": row["trace_id"],
+                        "language": row["language"],
+                        "baseline": base["output"],
+                        "candidate": row["output"],
+                        "label": row["label"],
+                    }
+                )
+    public_runs = [{key: value for key, value in run.items() if key != "rows"} for run in runs]
+    return {
+        "task_id": task_id,
+        "eval_version": suite.get("version"),
+        "heldout_n": len(split["splits"]["heldout"]),
+        "price_table_as_of": prices.get("as_of"),
+        "usd_inr": prices.get("usd_inr"),
+        "runs": public_runs,
+        "recommendation": recommendation,
+        "warnings": split.get("warnings") or [],
+        "disagreements": disagreements[:20],
+    }
+
+
+def _task_traces(root: Path, task_id: str | None) -> list[dict]:
+    if task_id:
+        return read_jsonl(task_dir(root, task_id) / "traces.jsonl")
+    return read_jsonl(root / "traces" / "normalized.jsonl")
+
+
+def _majority_model(traces: list[dict]) -> str:
+    counts: dict[str, int] = {}
+    for trace in traces:
+        counts[str(trace.get("model"))] = counts.get(str(trace.get("model")), 0) + 1
+    return sorted(counts, key=lambda key: (-counts[key], key))[0]
+
+
+def _train_row(trace: dict, labels: dict[str, str]) -> dict:
+    target = labels.get(trace["id"])
+    if not target:
+        raise typer.BadParameter(f"Missing label for {trace['id']}")
+    return {"input_messages": trace["input_messages"], "target": target}
+
+
+def _yaml_text(data: dict) -> str:
+    import yaml
+
+    return yaml.safe_dump(data, sort_keys=False, allow_unicode=True)
+
+
+def _deploy_readme(candidate: dict) -> str:
+    return (
+        "# Deploy this bundle\n\n"
+        "Version 0 exports the candidate definition, eval suite, provenance summary, and report.\n"
+        "Serve the chosen model behind an OpenAI-compatible endpoint, then point the application at that endpoint.\n"
+        "Keep the previous model available as fallback.\n\n"
+        f"Candidate provider: {candidate.get('provider')}\n"
+        f"Model: {candidate.get('model', 'local')}\n"
+    )
+
+
+def main() -> None:
+    try:
+        app()
+    except ProjectError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+
+
+if __name__ == "__main__":
+    main()

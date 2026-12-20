@@ -1,0 +1,70 @@
+candidates:
+- id: prompt-variant
+  type: prompt_variant
+  provider: local_rules
+  model: local-rules
+  licence: example rules, not a model
+  default_label: other
+  rules:
+    billing:
+    - charged
+    - invoice
+    - bill
+    - शुल्क
+    - बिल
+    - charge
+    refund:
+    - refund
+    - वापस
+    - paisa
+    delivery:
+    - package
+    - tracking
+    - delivery
+    - डिलीवर
+    - ऑर्डर
+    - order
+    - late
+- id: small-open-sim
+  type: existing_model
+  provider: local_rules
+  model: local-rules
+  licence: example rules standing in for a small open model
+  default_label: other
+  rules:
+    billing:
+    - charged
+    - invoice
+    - subscription
+    refund:
+    - refund
+    - payment
+    delivery:
+    - package
+    - tracking
+- id: indic-open-sim
+  type: existing_model
+  provider: local_rules
+  model: local-rules
+  licence: example rules standing in for an Indian open model
+  default_label: other
+  rules:
+    billing:
+    - charged
+    - invoice
+    - bill
+    - शुल्क
+    - बिल
+    - charge
+    refund:
+    - refund
+    - वापस
+    - paisa
+    delivery:
+    - package
+    - tracking
+    - delivery
+    - डिलीवर
+    - ऑर्डर
+    - order
+    - late

@@ -1,0 +1,12 @@
+fields:
+  id: ticket_id
+  timestamp: created_at
+  input_messages: messages
+  output: completion
+  input_tokens: prompt_tokens
+  output_tokens: completion_tokens
+defaults:
+  output_source: frontier_output
+  currency: USD
+tags:
+  route: route
