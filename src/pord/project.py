@@ -35,6 +35,7 @@ def init_project(path: Path, name: str) -> Path:
             "training_policy": "warn",
             "price_table": "prices.yaml",
             "usd_inr": None,
+            "intended_use": "commercial",
         },
     )
     for folder in ("traces", "tasks", "reports", "bundles"):

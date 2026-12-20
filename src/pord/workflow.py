@@ -247,6 +247,8 @@ def summarise_run(candidate: dict[str, Any], rows: list[dict[str, Any]], prices:
         "data_locations": sorted({str(row.get("data_location")) for row in rows}),
         "fallback_rate": mean([1.0 if row.get("fallback") else 0.0 for row in rows]),
         "classification": classification_report(rows),
+        "licence": candidate.get("licence"),
+        "commercial_use": candidate.get("commercial_use"),
         "rows": rows,
     }
 
@@ -292,6 +294,7 @@ def recommend(
     tolerance: float,
     min_language_n: int,
     max_latency_p95_ms: float | None = None,
+    provenance_gate: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     decisions = []
     winner = None
@@ -300,6 +303,13 @@ def recommend(
             continue
         reasons = []
         passed = True
+        licence = candidate.get("licence_check") or {}
+        if licence and not licence.get("eligible", True):
+            passed = False
+            reasons.append(str(licence.get("reason") or "licence does not allow the stated use"))
+        if provenance_gate and not provenance_gate.get("switch_allowed", True):
+            passed = False
+            reasons.append(str(provenance_gate.get("reason") or "label provenance does not allow a switch"))
         if candidate["must_pass_rate"] + 1e-9 < baseline["must_pass_rate"] - tolerance:
             passed = False
             reasons.append("must-pass rate is worse than the baseline beyond tolerance")
@@ -415,6 +425,23 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
                 f"  - paired quality difference versus baseline: {paired['mean']:.3f} "
                 f"({paired['low']:.3f} to {paired['high']:.3f}) on {paired['n']} examples"
             )
+        if cost.get("method") == "serving_quote":
+            quote = cost.get("serving_quote") or {}
+            lines.append(
+                f"  - serving quote: INR {quote.get('hourly_inr')}/hour, "
+                f"{quote.get('requests_per_second')} requests/second, utilisation {quote.get('utilisation')}. "
+                f"The price-table cost was INR {cost.get('table_primary')}/1k."
+            )
+        licence = run.get("licence_check")
+        if licence:
+            lines.append(f"  - licence: {licence.get('status')}. {licence.get('reason')}")
+        slice_ = run.get("failure_slice") or {}
+        losses = _slice_lines(slice_.get("by_label") or {}, worse=True)
+        wins = _slice_lines(slice_.get("by_label") or {}, worse=False)
+        if losses:
+            lines.append(f"  - labels where the candidate loses to the baseline: {losses}")
+        if wins:
+            lines.append(f"  - labels where the candidate beats the baseline: {wins}")
         if cost.get("method") == "cascade_blend":
             lines.append(
                 f"  - cascade cost blends candidate cost INR {cost.get('candidate_only')}/1k "
@@ -435,6 +462,28 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
                 mistakes = _confusion_mistakes(scores.get("confusion") or {})
                 if mistakes:
                     lines.append(f"    - {language} confusion: {mistakes}")
+    provenance = payload.get("provenance")
+    if provenance:
+        lines.extend(["", "## Provenance", ""])
+        if provenance.get("recorded"):
+            lines.append(
+                f"Rows: {provenance.get('rows')}. Labels: {provenance.get('labels')}. "
+                f"Licence: {provenance.get('licence') or 'not recorded'}."
+            )
+        lines.extend(f"- {warning}" for warning in provenance.get("warnings") or [])
+    proposals = [proposal for proposal in payload.get("cascade_proposals") or [] if proposal.get("weak_predicted_labels")]
+    if proposals:
+        lines.extend(["", "## Cascade proposals", ""])
+        for proposal in proposals:
+            weak_labels = proposal.get("weak_predicted_labels") or []
+            weak = ", ".join(weak_labels[:8]) or "none"
+            if len(weak_labels) > 8:
+                weak += f", and {len(weak_labels) - 8} more"
+            lines.append(
+                f"- {proposal.get('candidate_id')}: fall back when the candidate predicts {weak}. "
+                f"Fallback rate {proposal.get('fallback_rate')}, quality {proposal.get('quality')}, "
+                f"cost INR {proposal.get('cost_inr_per_thousand')}/1k. {proposal.get('note')}"
+            )
     lines.extend(["", "## Why", ""])
     for item in payload["recommendation"]["candidates"]:
         verdict = "passed" if item["passed"] else "did not pass"
@@ -547,6 +596,19 @@ def _percentile(values: list[float], q: float) -> float | None:
         return None
     index = min(len(values) - 1, max(0, int(round(q * (len(values) - 1)))))
     return round(values[index], 2)
+
+
+def _slice_lines(by_label: dict[str, Any], worse: bool) -> str:
+    parts = []
+    for label, stats in by_label.items():
+        delta = stats["candidate_accuracy"] - stats["baseline_accuracy"]
+        if worse and stats["losses"] > stats["wins"]:
+            parts.append(f"{label} ({stats['candidate_accuracy']:.3f} vs {stats['baseline_accuracy']:.3f}, n={stats['n']})")
+        elif not worse and stats["wins"] > stats["losses"]:
+            parts.append(f"{label} ({stats['candidate_accuracy']:.3f} vs {stats['baseline_accuracy']:.3f}, n={stats['n']})")
+        elif worse and delta < 0 and stats["losses"] == stats["wins"]:
+            parts.append(f"{label} ({stats['candidate_accuracy']:.3f} vs {stats['baseline_accuracy']:.3f}, n={stats['n']})")
+    return "; ".join(parts[:8])
 
 
 def _confusion_mistakes(confusion: dict[str, dict[str, int]]) -> str:

@@ -255,3 +255,98 @@ def test_imported_outputs_must_cover_the_held_out_set():
         assert "no imported output" in str(exc)
     else:
         raise AssertionError("expected a missing held-out output to fail")
+
+
+def test_serving_quote_replaces_the_table_cost():
+    from pord.serving import apply_serving_quote, worksheet_cost_per_thousand
+
+    assert round(worksheet_cost_per_thousand(36, 0.5, 2), 4) == 10.0
+    run = {
+        "candidate_id": "local",
+        "cost_inr_per_thousand": {"primary": 35.5556, "method": "gpu"},
+    }
+    updated = apply_serving_quote(
+        run,
+        {"hourly_inr": 36, "utilisation": 0.5, "requests_per_second": 2, "note": "quoted GPU"},
+    )
+    assert updated["method"] == "serving_quote"
+    assert updated["primary"] == 10.0
+    assert updated["table_primary"] == 35.5556
+
+
+def test_failure_slice_and_cascade_fallback():
+    from pord.slices import failure_slice, propose_cascade
+
+    baseline = {
+        "rows": [
+            {"trace_id": "a", "language": "en", "label": "refund", "output": "refund"},
+            {"trace_id": "b", "language": "hi", "label": "billing", "output": "billing"},
+            {"trace_id": "c", "language": "en", "label": "billing", "output": "refund"},
+        ]
+    }
+    candidate = {
+        "candidate_id": "small",
+        "cost_inr_per_thousand": {"primary": 2.0},
+        "rows": [
+            {"trace_id": "a", "language": "en", "label": "refund", "output": "refund"},
+            {"trace_id": "b", "language": "hi", "label": "billing", "output": "refund"},
+            {"trace_id": "c", "language": "en", "label": "billing", "output": "refund"},
+        ],
+    }
+    baseline["cost_inr_per_thousand"] = {"primary": 10.0}
+    sliced = failure_slice(baseline, candidate)
+    assert sliced["by_label"]["billing"]["losses"] == 1
+    assert sliced["by_label"]["billing"]["wins"] == 0
+    assert sliced["by_label"]["refund"]["candidate_accuracy"] == 1
+    suite = {
+        "criteria": [
+            {"id": "allowed", "type": "allowed_values", "values": ["billing", "refund"], "must_pass": True, "weight": 1},
+            {"id": "label", "type": "label_match", "must_pass": True, "weight": 3},
+        ]
+    }
+    proposal = propose_cascade(baseline, candidate, suite)
+    assert "refund" in proposal["weak_predicted_labels"]
+    assert proposal["fallback_rate"] > 0
+    assert proposal["cost_inr_per_thousand"] is not None
+
+
+def test_model_labels_and_restricted_licence_block_a_switch():
+    from pord.licence import check_licence
+    from pord.provenance import label_gate
+
+    gate = label_gate({"rows": "real", "labels": "model", "licence": "CC-BY-4.0"})
+    assert gate["switch_allowed"] is False
+    checked = label_gate(
+        {"rows": "real", "labels": "model", "licence": "CC-BY-4.0", "human_checked": 20, "human_agreed": 19}
+    )
+    assert checked["switch_allowed"] is True
+    restricted = check_licence(
+        {"licence": "Sarvam AI Research License. Commercial use needs written permission from Sarvam AI."},
+        "commercial",
+    )
+    assert restricted["eligible"] is False
+    allowed = check_licence({"licence": "Apache-2.0"}, "commercial")
+    assert allowed["eligible"] is True
+    baseline = {
+        "candidate_id": "baseline",
+        "must_pass_rate": 0.9,
+        "quality": {"mean": 0.9},
+        "quality_by_language": {"en": {"n": 20, "mean": 0.9}},
+        "cost_inr_per_thousand": {"primary": 10.0},
+    }
+    candidate = {
+        "candidate_id": "open",
+        "candidate_type": "existing_model",
+        "must_pass_rate": 0.95,
+        "quality": {"mean": 0.95},
+        "quality_by_language": {"en": {"n": 20, "mean": 0.95}},
+        "cost_inr_per_thousand": {"primary": 2.0},
+        "licence_check": restricted,
+    }
+    decision = recommend(baseline, [baseline, candidate], 0.02, 20)
+    assert decision["decision"] == "do_not_switch"
+    candidate["licence_check"] = allowed
+    blocked = recommend(baseline, [baseline, candidate], 0.02, 20, provenance_gate=gate)
+    assert blocked["decision"] == "do_not_switch"
+    passed = recommend(baseline, [baseline, candidate], 0.02, 20, provenance_gate=checked)
+    assert passed["decision"] == "switch"

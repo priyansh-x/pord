@@ -19,6 +19,7 @@
       "candidate_id": "keyword-rules",
       "passed": false,
       "reasons": [
+        "Licence is missing or unclear, so this candidate cannot be recommended for a commercial switch.",
         "must-pass rate is worse than the baseline beyond tolerance",
         "overall quality is worse than the baseline beyond tolerance",
         "en quality is worse than the baseline beyond tolerance",
@@ -85,6 +86,7 @@
       "candidate_id": "sarvam-1",
       "passed": false,
       "reasons": [
+        "Licence restricts commercial use, so this candidate cannot be recommended for a commercial switch.",
         "must-pass rate is worse than the baseline beyond tolerance",
         "overall quality is worse than the baseline beyond tolerance",
         "en quality is worse than the baseline beyond tolerance",
@@ -97,6 +99,7 @@
       "candidate_id": "smollm-local",
       "passed": false,
       "reasons": [
+        "Licence is missing or unclear, so this candidate cannot be recommended for a commercial switch.",
         "must-pass rate is worse than the baseline beyond tolerance",
         "overall quality is worse than the baseline beyond tolerance",
         "en quality is worse than the baseline beyond tolerance",
@@ -109,6 +112,7 @@
       "candidate_id": "smollm-lora",
       "passed": false,
       "reasons": [
+        "Licence is missing or unclear, so this candidate cannot be recommended for a commercial switch.",
         "must-pass rate is worse than the baseline beyond tolerance",
         "overall quality is worse than the baseline beyond tolerance",
         "en quality is worse than the baseline beyond tolerance",
