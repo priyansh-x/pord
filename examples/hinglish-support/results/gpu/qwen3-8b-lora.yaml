@@ -1,0 +1,11 @@
+id: qwen3-8b-lora
+type: trained
+provider: imported
+model: Qwen/Qwen3-8B
+hosting: self_hosted
+utilisation: 0.5
+cost_basis: table
+serving_hardware: Tesla T4
+licence: Apache-2.0 base model, QLoRA adapter trained on the public synthetic labels
+loaded_in_4bit: true
+adapter: QLoRA r=8, alpha=16

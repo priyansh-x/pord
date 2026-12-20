@@ -1,0 +1,58 @@
+{
+  "gpu_name": "Tesla T4",
+  "hosted_where": "Google Colab GPU runtime, not run locally and not a hosted inference API",
+  "dataset": "Sachin-099/hinglish-support-intents-india, published test split (public, synthetic)",
+  "files": {
+    "qwen3-4b.jsonl": {
+      "source": "original saved predictions",
+      "source_file": "/workspace/pord-open-model/saved-outputs/qwen3-4b_outputs.jsonl",
+      "source_md5": "5787cc252d9f432cbd7ee2b6c820ffb0",
+      "model_id": "Qwen/Qwen3-4B",
+      "loaded_in_4bit": false,
+      "adapter": null,
+      "row_count": 300,
+      "missing_trace_ids": [],
+      "train_or_validation_ids_present": [],
+      "duplicate_trace_ids": [],
+      "original_generation": "batched, 16 held-out requests per batch, greedy (do_sample false), thinking disabled, max_new_tokens 16",
+      "latency_ms": "not recorded per request in the original run; field omitted rather than estimated",
+      "input_tokens": "not recorded by the original run; omitted",
+      "output_tokens": "not recorded by the original run; omitted",
+      "raw_output_note": "the original run saved the decoded reply after stripping surrounding whitespace; no separate unstripped text was saved"
+    },
+    "qwen3-8b-4bit.jsonl": {
+      "source": "original saved predictions",
+      "source_file": "/workspace/pord-open-model/saved-outputs/qwen3-8b_outputs.jsonl",
+      "source_md5": "33008afbea3e0353884ee2cf92c04755",
+      "model_id": "Qwen/Qwen3-8B",
+      "loaded_in_4bit": true,
+      "adapter": null,
+      "row_count": 300,
+      "missing_trace_ids": [],
+      "train_or_validation_ids_present": [],
+      "duplicate_trace_ids": [],
+      "original_generation": "batched, 16 held-out requests per batch, greedy (do_sample false), thinking disabled, max_new_tokens 16",
+      "latency_ms": "not recorded per request in the original run; field omitted rather than estimated",
+      "input_tokens": "not recorded by the original run; omitted",
+      "output_tokens": "not recorded by the original run; omitted",
+      "raw_output_note": "the original run saved the decoded reply after stripping surrounding whitespace; no separate unstripped text was saved"
+    },
+    "qwen3-8b-lora.jsonl": {
+      "source": "original saved predictions",
+      "source_file": "/workspace/pord-open-model/saved-outputs/qwen3-8b-lora_outputs.jsonl",
+      "source_md5": "221d1ac3dc869d88a05a9f4bb71ff026",
+      "model_id": "Qwen/Qwen3-8B",
+      "loaded_in_4bit": true,
+      "adapter": "/workspace/pord-open-model/saved-outputs/adapter/adapter.zip (adapter/adapter_model.safetensors, adapter/adapter_config.json; QLoRA r=8, alpha=16)",
+      "row_count": 300,
+      "missing_trace_ids": [],
+      "train_or_validation_ids_present": [],
+      "duplicate_trace_ids": [],
+      "original_generation": "batched, 16 held-out requests per batch, greedy (do_sample false), thinking disabled, max_new_tokens 16",
+      "latency_ms": "not recorded per request in the original run; field omitted rather than estimated",
+      "input_tokens": "not recorded by the original run; omitted",
+      "output_tokens": "not recorded by the original run; omitted",
+      "raw_output_note": "the original run saved the decoded reply after stripping surrounding whitespace; no separate unstripped text was saved"
+    }
+  }
+}

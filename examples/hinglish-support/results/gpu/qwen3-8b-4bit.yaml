@@ -1,0 +1,10 @@
+id: qwen3-8b-4bit
+type: existing_model
+provider: imported
+model: Qwen/Qwen3-8B
+hosting: self_hosted
+utilisation: 0.5
+cost_basis: table
+serving_hardware: Tesla T4
+licence: Apache-2.0
+loaded_in_4bit: true

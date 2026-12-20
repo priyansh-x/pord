@@ -113,6 +113,66 @@ Price table date: 2026-12-20. USD/INR: 92.23.
     - en confusion: billing_dispute->payment_failed 7, billing_dispute->refund_status 2, cancel_order->order_delay 3, feedback_or_other->network_or_recharge_issue 1, feedback_or_other->order_delay 3, feedback_or_other->wrong_or_damaged_item 4, feedback_or_other->(invalid) 2, kyc_verification->login_issue 2
     - hi confusion: billing_dispute->login_issue 1, billing_dispute->payment_failed 4, cancel_order->order_delay 1, cancel_order->refund_status 4, cancel_order->wrong_or_damaged_item 1, feedback_or_other->billing_dispute 1, feedback_or_other->order_delay 1, feedback_or_other->payment_failed 1
     - hinglish confusion: billing_dispute->payment_failed 5, cancel_order->order_delay 2, cancel_order->wrong_or_damaged_item 1, feedback_or_other->order_delay 1, kyc_verification->feedback_or_other 1, kyc_verification->login_issue 1, kyc_verification->payment_failed 3, login_issue->kyc_verification 1
+- qwen3-4b: quality 0.820 (95% interval 0.780 to 0.855), n=300, must-pass 0.760, cost INR 35.5556/1k, latency not recorded
+  - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - en: 0.836 on 142 examples (0.778 to 0.884)
+  - hi: 0.713 on 60 examples (0.613 to 0.800)
+  - hinglish: 0.862 on 98 examples (0.801 to 0.916)
+  - paired quality difference versus baseline: -0.120 (-0.158 to -0.087) on 300 examples
+  - classification accuracy 0.760 on 300 labelled examples
+    - billing_dispute: precision 0.750, recall 0.300, support 20
+    - cancel_order: precision 0.963, recall 0.650, support 40
+    - feedback_or_other: precision 0.889, recall 0.800, support 20
+    - kyc_verification: precision 0.756, recall 0.775, support 40
+    - login_issue: precision 1.000, recall 0.475, support 40
+    - network_or_recharge_issue: precision 0.761, recall 0.875, support 40
+    - order_delay: precision 0.562, recall 0.900, support 20
+    - payment_failed: precision 0.462, recall 0.900, support 20
+    - refund_status: precision 0.950, recall 0.950, support 20
+    - wrong_or_damaged_item: precision 0.800, recall 1.000, support 40
+    - en confusion: billing_dispute->cancel_order 1, billing_dispute->payment_failed 5, billing_dispute->refund_status 1, cancel_order->order_delay 3, cancel_order->wrong_or_damaged_item 1, feedback_or_other->order_delay 1, feedback_or_other->wrong_or_damaged_item 2, kyc_verification->payment_failed 1
+    - hi confusion: billing_dispute->payment_failed 5, cancel_order->order_delay 4, cancel_order->wrong_or_damaged_item 1, feedback_or_other->order_delay 1, kyc_verification->feedback_or_other 1, kyc_verification->payment_failed 4, login_issue->kyc_verification 3, login_issue->network_or_recharge_issue 2
+    - hinglish confusion: billing_dispute->kyc_verification 1, billing_dispute->payment_failed 1, cancel_order->order_delay 2, cancel_order->wrong_or_damaged_item 3, kyc_verification->feedback_or_other 1, kyc_verification->payment_failed 2, login_issue->kyc_verification 3, login_issue->network_or_recharge_issue 1
+- qwen3-8b-4bit: quality 0.843 (95% interval 0.802 to 0.875), n=300, must-pass 0.790, cost INR 35.5556/1k, latency not recorded
+  - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - en: 0.836 on 142 examples (0.783 to 0.884)
+  - hi: 0.812 on 60 examples (0.738 to 0.900)
+  - hinglish: 0.870 on 98 examples (0.816 to 0.923)
+  - paired quality difference versus baseline: -0.098 (-0.135 to -0.062) on 300 examples
+  - classification accuracy 0.790 on 300 labelled examples
+    - billing_dispute: precision 0.800, recall 0.400, support 20
+    - cancel_order: precision 1.000, recall 0.625, support 40
+    - feedback_or_other: precision 0.613, recall 0.950, support 20
+    - kyc_verification: precision 0.818, recall 0.900, support 40
+    - login_issue: precision 1.000, recall 0.450, support 40
+    - network_or_recharge_issue: precision 0.686, recall 0.875, support 40
+    - order_delay: precision 0.741, recall 1.000, support 20
+    - payment_failed: precision 0.581, recall 0.900, support 20
+    - refund_status: precision 0.905, recall 0.950, support 20
+    - wrong_or_damaged_item: precision 0.929, recall 0.975, support 40
+    - en confusion: billing_dispute->feedback_or_other 1, billing_dispute->payment_failed 5, billing_dispute->refund_status 1, cancel_order->feedback_or_other 4, cancel_order->order_delay 3, feedback_or_other->wrong_or_damaged_item 1, kyc_verification->payment_failed 1, login_issue->kyc_verification 3
+    - hi confusion: billing_dispute->payment_failed 3, billing_dispute->refund_status 1, cancel_order->feedback_or_other 2, kyc_verification->payment_failed 1, login_issue->kyc_verification 4, login_issue->network_or_recharge_issue 2, login_issue->payment_failed 1, network_or_recharge_issue->feedback_or_other 1
+    - hinglish confusion: billing_dispute->network_or_recharge_issue 1, cancel_order->feedback_or_other 3, cancel_order->order_delay 1, cancel_order->payment_failed 1, cancel_order->wrong_or_damaged_item 1, kyc_verification->network_or_recharge_issue 1, kyc_verification->payment_failed 1, login_issue->kyc_verification 1
+- qwen3-8b-lora: quality 0.963 (95% interval 0.945 to 0.980), n=300, must-pass 0.950, cost INR 35.5556/1k, latency not recorded
+  - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - en: 0.963 on 142 examples (0.937 to 0.989)
+  - hi: 0.950 on 60 examples (0.887 to 0.988)
+  - hinglish: 0.969 on 98 examples (0.931 to 0.992)
+  - paired quality difference versus baseline: 0.022 (0.003 to 0.045) on 300 examples
+  - classification accuracy 0.950 on 300 labelled examples
+    - billing_dispute: precision 0.895, recall 0.850, support 20
+    - cancel_order: precision 0.976, recall 1.000, support 40
+    - feedback_or_other: precision 0.952, recall 1.000, support 20
+    - kyc_verification: precision 0.930, recall 1.000, support 40
+    - login_issue: precision 0.973, recall 0.900, support 40
+    - network_or_recharge_issue: precision 0.971, recall 0.825, support 40
+    - order_delay: precision 1.000, recall 1.000, support 20
+    - payment_failed: precision 0.769, recall 1.000, support 20
+    - refund_status: precision 1.000, recall 0.950, support 20
+    - wrong_or_damaged_item: precision 1.000, recall 1.000, support 40
+    - en confusion: billing_dispute->payment_failed 1, login_issue->kyc_verification 1, login_issue->network_or_recharge_issue 1, network_or_recharge_issue->payment_failed 3, refund_status->billing_dispute 1
+    - hi confusion: billing_dispute->cancel_order 1, login_issue->kyc_verification 1, network_or_recharge_issue->feedback_or_other 1, network_or_recharge_issue->payment_failed 1
+    - hinglish confusion: billing_dispute->login_issue 1, login_issue->kyc_verification 1, network_or_recharge_issue->billing_dispute 1, network_or_recharge_issue->payment_failed 1
 - sarvam-1: quality 0.441 (95% interval 0.397 to 0.482), n=300, must-pass 0.317, cost INR 35.5556/1k, latency p50 2771.16 ms
   - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
   - sequential latency on Linux-6.12.120+-x86_64-with-glibc2.39 implies INR 123.1627/1k at the stated utilisation. The decision cost above still uses the default GPU table.
@@ -189,6 +249,9 @@ Price table date: 2026-12-20. USD/INR: 92.23.
 - keyword-rules did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance
 - qwen-0.5b did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - qwen-1.5b did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
+- qwen3-4b did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
+- qwen3-8b-4bit did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
+- qwen3-8b-lora did not pass: cost per 1,000 requests is not lower than the baseline
 - sarvam-1 did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - smollm-local did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - smollm-lora did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline

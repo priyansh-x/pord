@@ -377,7 +377,11 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
             f"(95% interval {quality['low']:.3f} to {quality['high']:.3f}), "
             f"n={run['n']}, must-pass {float(run.get('must_pass_rate') or 0):.3f}, "
             f"cost INR {run['cost_inr_per_thousand'].get('primary')}/1k, "
-            f"latency p50 {run['latency_ms']['p50']} ms"
+            + (
+                f"latency p50 {run['latency_ms']['p50']} ms"
+                if run["latency_ms"].get("p50") is not None
+                else "latency not recorded"
+            )
             + (f", fallback rate {run.get('fallback_rate', 0):.2f}" if run.get("fallback_rate") else "")
         )
         cost = run.get("cost_inr_per_thousand") or {}
