@@ -107,6 +107,27 @@ Price table date: 2026-12-20. USD/INR: 92.23.
     - en confusion: billing_dispute->payment_failed 7, billing_dispute->refund_status 2, cancel_order->order_delay 3, feedback_or_other->network_or_recharge_issue 1, feedback_or_other->order_delay 3, feedback_or_other->wrong_or_damaged_item 4, feedback_or_other->(invalid) 2, kyc_verification->login_issue 2
     - hi confusion: billing_dispute->login_issue 1, billing_dispute->payment_failed 4, cancel_order->order_delay 1, cancel_order->refund_status 4, cancel_order->wrong_or_damaged_item 1, feedback_or_other->billing_dispute 1, feedback_or_other->order_delay 1, feedback_or_other->payment_failed 1
     - hinglish confusion: billing_dispute->payment_failed 5, cancel_order->order_delay 2, cancel_order->wrong_or_damaged_item 1, feedback_or_other->order_delay 1, kyc_verification->feedback_or_other 1, kyc_verification->login_issue 1, kyc_verification->payment_failed 3, login_issue->kyc_verification 1
+- sarvam-1: quality 0.441 (95% interval 0.397 to 0.482), n=300, cost INR 35.5556/1k, latency p50 2771.16 ms
+  - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - en: 0.440 on 142 examples (0.366 to 0.500)
+  - hi: 0.429 on 60 examples (0.342 to 0.533)
+  - hinglish: 0.449 on 98 examples (0.372 to 0.536)
+  - paired quality difference versus baseline: -0.499 (-0.551 to -0.453) on 300 examples
+  - classification accuracy 0.317 on 300 labelled examples
+    - billing_dispute: precision 0.000, recall 0.000, support 20
+    - cancel_order: precision 0.372, recall 0.950, support 40
+    - feedback_or_other: precision 0.000, recall 0.000, support 20
+    - kyc_verification: precision 1.000, recall 0.075, support 40
+    - login_issue: precision 1.000, recall 0.175, support 40
+    - network_or_recharge_issue: precision 1.000, recall 0.100, support 40
+    - order_delay: precision 0.000, recall 0.000, support 20
+    - payment_failed: precision 0.210, recall 1.000, support 20
+    - refund_status: precision 0.684, recall 0.650, support 20
+    - wrong_or_damaged_item: precision 0.769, recall 0.250, support 40
+    - (invalid): precision 0.000, recall 0.000, support 0
+    - en confusion: billing_dispute->cancel_order 1, billing_dispute->payment_failed 5, billing_dispute->refund_status 1, billing_dispute->(invalid) 3, feedback_or_other->cancel_order 3, feedback_or_other->payment_failed 1, feedback_or_other->(invalid) 10, kyc_verification->cancel_order 1
+    - hi confusion: billing_dispute->payment_failed 5, cancel_order->(invalid) 1, feedback_or_other->payment_failed 1, feedback_or_other->refund_status 1, feedback_or_other->(invalid) 3, kyc_verification->payment_failed 6, login_issue->cancel_order 3, login_issue->payment_failed 5
+    - hinglish confusion: billing_dispute->payment_failed 2, billing_dispute->(invalid) 3, cancel_order->payment_failed 1, feedback_or_other->(invalid) 1, kyc_verification->cancel_order 2, kyc_verification->payment_failed 8, kyc_verification->wrong_or_damaged_item 2, kyc_verification->(invalid) 5
 - smollm-local: quality 0.017 (95% interval 0.006 to 0.031), n=300, cost INR 35.5556/1k, latency p50 325.71 ms
   - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
   - en: 0.019 on 142 examples (0.004 to 0.044)
@@ -156,6 +177,7 @@ Price table date: 2026-12-20. USD/INR: 92.23.
 - keyword-rules did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance
 - qwen-0.5b did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - qwen-1.5b did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
+- sarvam-1 did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - smollm-local did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - smollm-lora did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 
@@ -167,6 +189,7 @@ Price table date: 2026-12-20. USD/INR: 92.23.
 - Language labels are heuristic-v0. Self-hosted costs use the default GPU price table, not a measured bill.
 - Qwen2.5-0.5B-Instruct and Bharat-Tiny-LLM-v2 were scored on CPU. Bharat-Tiny-LLM-v2 often replied with free text instead of one allowed label.
 - Qwen2.5-1.5B-Instruct was also scored on CPU.
+- sarvamai/sarvam-1 was scored on CPU. Check its licence before any deployment.
 
 ## Rollout plan
 

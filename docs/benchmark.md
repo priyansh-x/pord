@@ -45,6 +45,7 @@ This is a practice run on `Sachin-099/hinglish-support-intents-india`, not a sta
 | keyword rules | 0.613 | Cheaper, and worse on every language. |
 | Qwen2.5-0.5B-Instruct | 0.527 | CPU. Hindi 0.388. Often predicted `wrong_or_damaged_item`. |
 | Qwen2.5-1.5B-Instruct | 0.768 | CPU. English 0.785, Hindi 0.600, Hinglish 0.847. Still outside the pass rule. |
+| sarvamai/sarvam-1 | 0.441 | CPU. Hindi 0.429. Often predicted `cancel_order` or `payment_failed`. The model licence is the Sarvam AI Research License, not Apache-2.0. |
 | Bharat-Tiny-LLM-v2 | 0.022 | CPU. Usually did not emit one allowed label. Hindi 0.000. |
 | SmolLM2-135M-Instruct | 0.017 | CPU. |
 | Same SmolLM2 after 80 CPU LoRA steps | 0.032 | Not a GPU training result. |
