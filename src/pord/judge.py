@@ -77,3 +77,32 @@ def agreement(judge_passed: list[bool], human_passed: list[bool]) -> float | Non
         return None
     matches = sum(1 for judge, human in zip(judge_passed, human_passed) if judge == human)
     return matches / len(judge_passed)
+
+
+def agreement_report(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Compare judge pass/fail with the human label on the same examples."""
+    if not rows:
+        return {"available": False, "note": "No judged examples with human labels."}
+    overall = agreement([bool(row["judge_passed"]) for row in rows], [bool(row["human_passed"]) for row in rows])
+    by_language: dict[str, list[dict[str, Any]]] = {}
+    for row in rows:
+        by_language.setdefault(str(row.get("language") or "unknown"), []).append(row)
+    return {
+        "available": True,
+        "n": len(rows),
+        "agreement": None if overall is None else round(overall, 4),
+        "by_language": {
+            language: {
+                "n": len(group),
+                "agreement": round(
+                    agreement(
+                        [bool(item["judge_passed"]) for item in group],
+                        [bool(item["human_passed"]) for item in group],
+                    )
+                    or 0.0,
+                    4,
+                ),
+            }
+            for language, group in sorted(by_language.items())
+        },
+    }

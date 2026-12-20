@@ -11,10 +11,73 @@ from typing import Any
 def group_key(trace: dict[str, Any]) -> str:
     if trace.get("conversation_id"):
         return f"conversation:{trace['conversation_id']}"
-    text = " ".join(message.get("content", "") for message in trace.get("input_messages") or [])
-    normalised = " ".join(text.lower().split())
-    digest = hashlib.sha256(normalised.encode("utf-8")).hexdigest()[:16]
-    return f"input:{digest}"
+    if trace.get("session_id"):
+        return f"session:{trace['session_id']}"
+    if trace.get("user_id"):
+        return f"user:{trace['user_id']}"
+    return f"input:{_digest(_normalised(trace))}"
+
+
+def assign_groups(traces: list[dict[str, Any]], near_duplicate: float = 0.9) -> dict[str, str]:
+    """Keep a conversation together, and keep near-duplicate inputs in that same group."""
+    parent = {trace["id"]: trace["id"] for trace in traces}
+
+    def find(trace_id: str) -> str:
+        while parent[trace_id] != trace_id:
+            parent[trace_id] = parent[parent[trace_id]]
+            trace_id = parent[trace_id]
+        return trace_id
+
+    def union(left: str, right: str) -> None:
+        root_left, root_right = find(left), find(right)
+        if root_left != root_right:
+            parent[root_right] = root_left
+
+    by_key: dict[str, list[str]] = defaultdict(list)
+    for trace in traces:
+        by_key[group_key(trace)].append(trace["id"])
+    for members in by_key.values():
+        for other in members[1:]:
+            union(members[0], other)
+
+    representatives = []
+    seen_roots = set()
+    by_id = {trace["id"]: trace for trace in traces}
+    for trace in traces:
+        root = find(trace["id"])
+        if root in seen_roots:
+            continue
+        seen_roots.add(root)
+        representatives.append(trace["id"])
+    for index, left_id in enumerate(representatives):
+        left_tokens = set(_normalised(by_id[left_id]).split())
+        if not left_tokens:
+            continue
+        for right_id in representatives[index + 1 :]:
+            right_tokens = set(_normalised(by_id[right_id]).split())
+            if not right_tokens:
+                continue
+            overlap = len(left_tokens & right_tokens) / len(left_tokens | right_tokens)
+            if overlap >= near_duplicate:
+                union(left_id, right_id)
+
+    groups = {}
+    for trace in traces:
+        root = find(trace["id"])
+        groups[trace["id"]] = group_key(by_id[root])
+    return groups
+
+
+def _normalised(trace: dict[str, Any]) -> str:
+    messages = trace.get("input_messages") or []
+    user_messages = [message for message in messages if message.get("role") == "user"]
+    chosen = user_messages or messages
+    text = " ".join(message.get("content", "") for message in chosen)
+    return " ".join(text.lower().split())
+
+
+def _digest(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
 def make_split(
@@ -23,17 +86,19 @@ def make_split(
     train_ratio: float = 0.6,
     validation_ratio: float = 0.2,
     min_language_n: int = 20,
+    time_ordered: bool = False,
 ) -> dict[str, Any]:
+    assigned = assign_groups(traces)
     challenge_groups = {
-        group_key(trace)
+        assigned[trace["id"]]
         for trace in traces
         if str((trace.get("tags") or {}).get("challenge", "")).lower() in {"1", "true", "yes"}
     }
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for trace in traces:
-        if group_key(trace) in challenge_groups:
+        if assigned[trace["id"]] in challenge_groups:
             continue
-        groups[group_key(trace)].append(trace)
+        groups[assigned[trace["id"]]].append(trace)
 
     by_language: dict[str, list[str]] = defaultdict(list)
     for key, members in groups.items():
@@ -44,7 +109,10 @@ def make_split(
     assignment: dict[str, str] = {}
     for language, keys in by_language.items():
         keys = list(keys)
-        rng.shuffle(keys)
+        if time_ordered:
+            keys.sort(key=lambda key: (_group_time(groups[key]), key))
+        else:
+            rng.shuffle(keys)
         n = len(keys)
         n_train = int(n * train_ratio)
         n_val = int(n * validation_ratio)
@@ -55,7 +123,15 @@ def make_split(
                 n_val = 1
                 n_train = max(1, n - 2)
         for index, key in enumerate(keys):
-            if index < n_train:
+            if time_ordered:
+                # Later groups become the held-out set, so the comparison can show drift.
+                if index >= n_train + n_val:
+                    assignment[key] = "heldout"
+                elif index >= n_train:
+                    assignment[key] = "validation"
+                else:
+                    assignment[key] = "train"
+            elif index < n_train:
                 assignment[key] = "train"
             elif index < n_train + n_val:
                 assignment[key] = "validation"
@@ -64,18 +140,21 @@ def make_split(
 
     splits = {"train": [], "validation": [], "heldout": [], "challenge": []}
     for trace in traces:
-        key = group_key(trace)
+        key = assigned[trace["id"]]
         if key in challenge_groups:
             splits["challenge"].append(trace["id"])
         else:
             splits[assignment[key]].append(trace["id"])
 
     warnings = _warnings(traces, splits, min_language_n)
+    if time_ordered:
+        warnings.append("Held-out groups are the latest groups by timestamp, within each language.")
     return {
         "seed": seed,
         "train_ratio": train_ratio,
         "validation_ratio": validation_ratio,
-        "grouping": "conversation_id, otherwise normalised input text",
+        "time_ordered": time_ordered,
+        "grouping": "conversation, session, or user id, otherwise normalised input text, with near-duplicate inputs kept together",
         "splits": splits,
         "counts": {name: len(ids) for name, ids in splits.items()},
         "counts_by_language": _counts_by_language(traces, splits),
@@ -112,7 +191,7 @@ def split_from_tag(traces: list[dict[str, Any]], field: str, min_language_n: int
 
 
 def assert_no_leakage(traces: list[dict[str, Any]], split: dict[str, Any]) -> None:
-    id_to_group = {trace["id"]: group_key(trace) for trace in traces}
+    id_to_group = assign_groups(traces)
     seen: dict[str, str] = {}
     for split_name, ids in split["splits"].items():
         for trace_id in ids:
@@ -120,6 +199,11 @@ def assert_no_leakage(traces: list[dict[str, Any]], split: dict[str, Any]) -> No
             if key in seen and seen[key] != split_name:
                 raise ValueError(f"Group {key} leaked across {seen[key]} and {split_name}")
             seen[key] = split_name
+
+
+def _group_time(members: list[dict[str, Any]]) -> str:
+    stamps = [str(trace.get("timestamp") or "") for trace in members]
+    return max(stamps) if stamps else ""
 
 
 def _majority_language(members: list[dict[str, Any]]) -> str:
@@ -149,6 +233,20 @@ def _warnings(traces: list[dict[str, Any]], splits: dict[str, list[str]], min_la
             counts[str(trace.get("language") or "unknown")] += 1
     if len(heldout) < 30:
         warnings.append(f"Held-out set has {len(heldout)} examples. Treat the comparison as indicative.")
+    validation = set(splits.get("validation") or [])
+    if len(validation) < min_language_n:
+        warnings.append(
+            f"Validation set has {len(validation)} examples, below {min_language_n}. Checkpoint choice will be weak."
+        )
+    validation_languages: dict[str, int] = defaultdict(int)
+    for trace in traces:
+        if trace["id"] in validation:
+            validation_languages[str(trace.get("language") or "unknown")] += 1
+    for language, count in sorted(validation_languages.items()):
+        if count < min_language_n:
+            warnings.append(
+                f"Validation {language} has {count} examples, below {min_language_n}. Do not choose a checkpoint from that language alone."
+            )
     for language, count in sorted(counts.items()):
         if count < min_language_n:
             warnings.append(

@@ -55,7 +55,7 @@ def build_example_files(folder: Path) -> None:
             for label, text in by_label.items():
                 index += 1
                 trace_id = f"t{index:04d}"
-                conversation = f"c{index // 2:04d}"
+                conversation = f"c{index:04d}"
                 suffix = {"en": " Thanks.", "hi": " धन्यवाद।", "hinglish": " please."}[language]
                 noisy = text if n % 7 else text + suffix
                 baseline = label if not _baseline_miss(language, n) else "other"
@@ -163,7 +163,7 @@ def run_demo(path: Path) -> Path:
     profile(task="ticket-classification", project=path)
     labels(task_id="ticket-classification", source=path / "labels.csv", project=path)
     (path / "tasks" / "ticket-classification" / "eval.yaml").write_text((path / "eval.yaml").read_text(encoding="utf-8"), encoding="utf-8")
-    split(task_id="ticket-classification", seed=7, from_tag=None, project=path)
+    split(task_id="ticket-classification", seed=7, from_tag=None, time_ordered=False, project=path)
     baseline(task_id="ticket-classification", config=None, project=path)
     candidates_run(task_id="ticket-classification", config=path / "candidates.yaml", project=path)
     report(task_id="ticket-classification", include_examples=True, project=path)

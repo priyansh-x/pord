@@ -96,6 +96,8 @@ def _normalise(raw: dict[str, Any], mapping: dict[str, Any], source: Path, index
         "status": value("status", "ok"),
         "tags": _tags(raw, mapping, value("tags")),
         "conversation_id": value("conversation_id"),
+        "session_id": value("session_id"),
+        "user_id": value("user_id"),
         "feedback": value("feedback"),
         "output_source": value("output_source", defaults.get("output_source", "frontier_output")),
         "source_file": str(source),

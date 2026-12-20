@@ -44,6 +44,7 @@ pord task --id ticket-classification --tag route=classify-ticket
 pord profile --task ticket-classification
 pord labels --task ticket-classification --from labels.csv
 pord split --task ticket-classification --seed 7
+pord split --task ticket-classification --seed 7 --time-ordered
 pord baseline --task ticket-classification
 pord candidates --task ticket-classification --config candidates.yaml
 ```
@@ -86,7 +87,9 @@ A short CPU smoke train on `HuggingFaceTB/SmolLM2-135M-Instruct` completed two s
 ## What a report contains
 
 - Quality overall and by language, with sample sizes and a bootstrap interval
-- Cost per 1,000 requests in rupees
+- The paired quality difference against the baseline
+- Classification precision, recall, and confusion mistakes by language, when labels exist
+- Cost per 1,000 requests in rupees, including the blended cost of a cascade that falls back
 - Latency on the machine that ran the evaluation
 - A recommendation, including "do not switch"
 - A written rollout plan: shadow, staged traffic, fallback, and rollback
@@ -100,7 +103,11 @@ pord offline on
 pord rollout --task ticket-classification --stage shadow --by "your name"
 pord proxy --task ticket-classification
 pord rollback --task ticket-classification --by "your name"
+pord judge-check --task ticket-classification
+pord monitor --task ticket-classification --from new-logs.jsonl --map mapping.yaml
 ```
+
+`judge-check` needs judge criteria in `eval.yaml`. `monitor` scores the new file and compares it with the saved run. It does not change the live route. Set `max_latency_p95_ms` in `eval.yaml` when the task has a latency limit.
 
 The review screen listens on `127.0.0.1:8765`. The proxy listens on `127.0.0.1:8787` and needs `tasks/<task>/routes.yaml` with a `baseline` route and a `candidate` route. Each stage change is stored with the approver's name.
 

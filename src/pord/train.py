@@ -63,20 +63,33 @@ def run_lora(base_model: str, train_rows: list[dict], validation_rows: list[dict
 
     train_ds = Dataset.from_list(train_rows).map(render)
     eval_ds = Dataset.from_list(validation_rows).map(render) if validation_rows else None
-    args = TrainingArguments(
-        output_dir=str(output_dir / "checkpoints"),
-        per_device_train_batch_size=1,
-        max_steps=max_steps,
-        learning_rate=1e-4,
-        logging_steps=5,
-        eval_strategy="steps" if eval_ds is not None else "no",
-        eval_steps=10,
-        save_strategy="no",
-        report_to=[],
-        fp16=False,
-        bf16=bool(torch.cuda.is_available()),
-        dataloader_pin_memory=False,
-    )
+    eval_every = max(1, min(10, max_steps))
+    use_validation = eval_ds is not None
+    training_kwargs = {
+        "output_dir": str(output_dir / "checkpoints"),
+        "per_device_train_batch_size": 1,
+        "max_steps": max_steps,
+        "learning_rate": 1e-4,
+        "logging_steps": 5,
+        "eval_strategy": "steps" if use_validation else "no",
+        "save_strategy": "steps" if use_validation else "no",
+        "report_to": [],
+        "fp16": False,
+        "bf16": bool(torch.cuda.is_available()),
+        "dataloader_pin_memory": False,
+    }
+    if use_validation:
+        training_kwargs.update(
+            {
+                "eval_steps": eval_every,
+                "save_steps": eval_every,
+                "save_total_limit": 2,
+                "load_best_model_at_end": True,
+                "metric_for_best_model": "eval_loss",
+                "greater_is_better": False,
+            }
+        )
+    args = TrainingArguments(**training_kwargs)
     trainer = Trainer(
         model=model,
         args=args,
@@ -86,7 +99,8 @@ def run_lora(base_model: str, train_rows: list[dict], validation_rows: list[dict
     )
     trainer.train()
     adapter_dir = output_dir / "adapter"
-    model.save_pretrained(adapter_dir)
+    # load_best_model_at_end leaves the lowest validation-loss adapter on the model.
+    trainer.model.save_pretrained(adapter_dir)
     tokenizer.save_pretrained(adapter_dir)
     result = {
         "base_model": base_model,
@@ -96,6 +110,9 @@ def run_lora(base_model: str, train_rows: list[dict], validation_rows: list[dict
         "device": "cuda" if torch.cuda.is_available() else "cpu",
         "validation_examples": len(validation_rows),
         "heldout_used": False,
+        "checkpoint_selection": "best validation loss" if use_validation else "final step, no validation split",
+        "best_validation_loss": getattr(trainer.state, "best_metric", None),
+        "best_checkpoint": getattr(trainer.state, "best_model_checkpoint", None),
     }
     write_yaml(output_dir / "training.yaml", result)
     return result

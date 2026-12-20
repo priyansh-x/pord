@@ -11,7 +11,10 @@ import typer
 from pord.cost import load_prices
 from pord.evals import load_labels
 from pord.importer import import_logs, load_mapping
+from pord.judge import agreement_report, judge_output
+from pord.monitor import compare_to_report
 from pord.project import ProjectError, find_project, init_project, load_config, task_dir
+from pord.providers import ProviderError
 from pord.secrets import load_secrets
 from pord.suggest import suggest_evals, suggest_tasks
 from pord.provenance import summarise
@@ -21,7 +24,16 @@ from pord.split import assert_no_leakage, make_split, split_from_tag
 from pord.store import read_json, read_jsonl, read_yaml, write_json, write_jsonl, write_yaml
 from pord.tasks import assign_task
 from pord.train import prepare_training, run_lora
-from pord.workflow import evaluate_candidate, export_bundle, profile_traces, recommend, smoke_bundle, write_report
+from pord.workflow import (
+    blend_cascade_cost,
+    evaluate_candidate,
+    export_bundle,
+    paired_against_baseline,
+    profile_traces,
+    recommend,
+    smoke_bundle,
+    write_report,
+)
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, help="Prove whether a cheaper model can take over one AI task.")
 bundle_app = typer.Typer(no_args_is_help=True)
@@ -101,6 +113,7 @@ def split(
     task_id: str = typer.Option(..., "--task"),
     seed: int = typer.Option(7, "--seed"),
     from_tag: str | None = typer.Option(None, "--from-tag"),
+    time_ordered: bool = typer.Option(False, "--time-ordered"),
     project: Path | None = typer.Option(None, "--project"),
 ) -> None:
     """Create train, validation, and held-out splits."""
@@ -110,7 +123,7 @@ def split(
     if from_tag:
         result = split_from_tag(traces, from_tag)
     else:
-        result = make_split(traces, seed=seed)
+        result = make_split(traces, seed=seed, time_ordered=time_ordered)
     assert_no_leakage(traces, result)
     write_json(folder / "split.json", result)
     typer.echo(json.dumps({"counts": result["counts"], "warnings": result["warnings"]}, indent=2))
@@ -259,6 +272,7 @@ def bundle_export(
             )
             + "\n",
             "eval/suite.yaml": _yaml_text(suite),
+            "eval/heldout.json": json.dumps(_heldout_summary(folder, candidate_id), indent=2) + "\n",
             "provenance.json": json.dumps(provenance, indent=2) + "\n",
             "REPORT.md": report_text,
             "deploy/README.md": _deploy_readme(candidate),
@@ -387,6 +401,102 @@ def shadow_compare(task_id: str = typer.Option(..., "--task"), project: Path | N
     typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
 
 
+@app.command("judge-check")
+def judge_check(
+    task_id: str = typer.Option(..., "--task"),
+    limit: int = typer.Option(20, "--limit"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Check judge agreement with human labels on a held-out sample."""
+    root = _project(project)
+    folder = task_dir(root, task_id)
+    suite = read_yaml(folder / "eval.yaml")
+    if not any(item.get("type") == "judge" for item in suite.get("criteria") or []):
+        raise typer.BadParameter("This eval suite has no judge criteria.")
+    traces = {trace["id"]: trace for trace in read_jsonl(folder / "traces.jsonl")}
+    labels = load_labels(read_jsonl(folder / "labels.jsonl"))
+    split = read_json(folder / "split.json")
+    baseline = read_json(folder / "runs" / "baseline.json")
+    offline = bool(load_config(root).get("offline"))
+    rows = []
+    for row in baseline["rows"][:limit]:
+        trace = traces[row["trace_id"]]
+        expected = labels.get(row["trace_id"])
+        if expected is None:
+            continue
+        try:
+            verdicts = judge_output(suite, trace, row["output"], offline=offline)
+        except ProviderError as exc:
+            raise typer.BadParameter(str(exc)) from exc
+        judge_passed = all(item.get("passed") for item in verdicts.values()) if verdicts else False
+        rows.append(
+            {
+                "trace_id": row["trace_id"],
+                "language": row.get("language"),
+                "judge_passed": judge_passed,
+                "human_passed": str(row["output"]).strip() == expected,
+            }
+        )
+    result = agreement_report(rows)
+    write_json(folder / "reports" / "judge-agreement.json", result)
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+@app.command()
+def monitor(
+    task_id: str = typer.Option(..., "--task"),
+    source: Path = typer.Option(..., "--from"),
+    mapping: Path | None = typer.Option(None, "--map"),
+    labels_path: Path | None = typer.Option(None, "--labels"),
+    candidate_id: str = typer.Option("baseline", "--candidate"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Score new traces and flag quality or cost changes against the last run."""
+    root = _project(project)
+    folder = task_dir(root, task_id)
+    previous_path = folder / "runs" / f"{candidate_id}.json"
+    if not previous_path.exists():
+        raise typer.BadParameter(f"No saved run for {candidate_id}.")
+    traces, errors = import_logs(source, load_mapping(mapping))
+    if errors:
+        typer.echo(json.dumps(errors[:3], ensure_ascii=False, indent=2))
+    if labels_path:
+        with labels_path.open(encoding="utf-8", newline="") as handle:
+            labels = load_labels(list(csv.DictReader(handle)))
+    else:
+        labels = load_labels(read_jsonl(folder / "labels.jsonl"))
+    if candidate_id == "baseline":
+        candidate = {
+            "id": "baseline",
+            "type": "baseline",
+            "provider": "recorded",
+            "model": _majority_model(traces),
+            "price_model": _majority_model(traces),
+        }
+    else:
+        config = read_yaml(folder / "candidates.yaml")
+        candidate = next(item for item in config["candidates"] if item["id"] == candidate_id)
+    suite = read_yaml(folder / "eval.yaml")
+    prices = load_prices(root / "prices.yaml")
+    offline = bool(load_config(root).get("offline"))
+    current = evaluate_candidate(
+        traces,
+        [trace["id"] for trace in traces],
+        candidate,
+        suite,
+        labels,
+        prices,
+        offline,
+        folder / "cache",
+    )
+    previous = read_json(previous_path)
+    result = compare_to_report(previous, current, float(suite.get("tolerance", 0.02)))
+    result["import_errors"] = len(errors)
+    result["candidate_id"] = candidate_id
+    write_json(folder / "reports" / "monitor.json", result)
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+
+
 @app.command()
 def demo(path: Path = typer.Option(Path("examples/ticket-classification/.pord-demo"), "--path")) -> None:
     """Run the offline example loop on synthetic ticket logs."""
@@ -431,11 +541,17 @@ def _report_payload(root: Path, task_id: str) -> dict:
     suite = read_yaml(folder / "eval.yaml")
     prices = load_prices(root / "prices.yaml")
     split = read_json(folder / "split.json")
+    for run in runs:
+        if run["candidate_id"] == "baseline":
+            continue
+        run["paired_difference"] = paired_against_baseline(baseline, run)
+        run["cost_inr_per_thousand"] = blend_cascade_cost(baseline, run)
     recommendation = recommend(
         baseline,
         runs,
         float(suite.get("tolerance", 0.02)),
         int(suite.get("min_language_n", 20)),
+        suite.get("max_latency_p95_ms"),
     )
     disagreements = []
     winner = recommendation.get("candidate_id")
@@ -494,6 +610,21 @@ def _yaml_text(data: dict) -> str:
     import yaml
 
     return yaml.safe_dump(data, sort_keys=False, allow_unicode=True)
+
+
+def _heldout_summary(folder: Path, candidate_id: str) -> dict:
+    recommendation = read_json(folder / "reports" / "recommendation.json")
+    baseline = read_json(folder / "runs" / "baseline.json")
+    candidate = read_json(folder / "runs" / f"{candidate_id}.json")
+    return {
+        "candidate_id": candidate_id,
+        "recommendation": recommendation.get("decision"),
+        "baseline_quality": baseline["quality"]["mean"],
+        "candidate_quality": candidate["quality"]["mean"],
+        "heldout_n": candidate["n"],
+        "cost_inr_per_thousand": candidate["cost_inr_per_thousand"].get("primary"),
+        "contains_customer_examples": False,
+    }
 
 
 def _allowed_from_suite(suite: dict) -> set[str]:

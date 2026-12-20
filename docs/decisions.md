@@ -30,7 +30,7 @@ Working defaults for the first build. Each one can be reopened.
 
 ## D6. Pass rule defaults
 
-**Decision:** A candidate must stay within 2 percentage points of the baseline overall and for each language with at least 20 held-out examples, meet every must-pass check at least as well as the baseline within that tolerance, and cost less per 1,000 requests. These numbers are starting defaults, not measured standards.
+**Decision:** A candidate must stay within 2 percentage points of the baseline overall and for each language with at least 20 held-out examples, meet every must-pass check at least as well as the baseline within that tolerance, and cost less per 1,000 requests. If `eval.yaml` sets `max_latency_p95_ms`, p95 latency must also stay within that limit. These numbers are starting defaults, not measured standards.
 
 ## D7. Language detection
 

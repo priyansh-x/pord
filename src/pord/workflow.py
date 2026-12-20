@@ -12,6 +12,7 @@ from typing import Any
 from pord.cost import hosted_cost_per_thousand, load_prices, self_hosted_cost_per_thousand, to_inr, trace_cost_usd
 from pord.evals import load_labels, score_output
 from pord.judge import judge_output
+from pord.metrics import classification_report
 from pord.providers import ProviderError, complete
 from pord.stats import bootstrap_interval, mean, paired_difference
 from pord.store import read_json, read_jsonl, read_yaml, write_json, write_jsonl, write_yaml
@@ -152,11 +153,53 @@ def summarise_run(candidate: dict[str, Any], rows: list[dict[str, Any]], prices:
         "cost_inr_per_thousand": cost,
         "data_locations": sorted({str(row.get("data_location")) for row in rows}),
         "fallback_rate": mean([1.0 if row.get("fallback") else 0.0 for row in rows]),
+        "classification": classification_report(rows),
         "rows": rows,
     }
 
 
-def recommend(baseline: dict[str, Any], candidates: list[dict[str, Any]], tolerance: float, min_language_n: int) -> dict[str, Any]:
+def paired_against_baseline(baseline: dict[str, Any], candidate: dict[str, Any]) -> dict[str, Any]:
+    base_rows = {row["trace_id"]: float(row["quality"]) for row in baseline.get("rows") or []}
+    paired_candidate = []
+    paired_baseline = []
+    for row in candidate.get("rows") or []:
+        if row["trace_id"] not in base_rows:
+            continue
+        paired_candidate.append(float(row["quality"]))
+        paired_baseline.append(base_rows[row["trace_id"]])
+    interval = paired_difference(paired_candidate, paired_baseline)
+    return {
+        "n": len(paired_candidate),
+        "mean": round(interval["mean"], 4),
+        "low": round(interval["low"], 4),
+        "high": round(interval["high"], 4),
+    }
+
+
+def blend_cascade_cost(baseline: dict[str, Any], candidate: dict[str, Any]) -> dict[str, Any]:
+    cost = dict(candidate.get("cost_inr_per_thousand") or {})
+    if candidate.get("candidate_type") != "cascade":
+        return cost
+    rate = float(candidate.get("fallback_rate") or 0)
+    candidate_cost = cost.get("primary")
+    baseline_cost = (baseline.get("cost_inr_per_thousand") or {}).get("primary")
+    if candidate_cost is None or baseline_cost is None:
+        return cost
+    blended = (1 - rate) * float(candidate_cost) + rate * float(baseline_cost)
+    cost["candidate_only"] = candidate_cost
+    cost["primary"] = round(blended, 4)
+    cost["fallback_share"] = round(rate, 4)
+    cost["method"] = "cascade_blend"
+    return cost
+
+
+def recommend(
+    baseline: dict[str, Any],
+    candidates: list[dict[str, Any]],
+    tolerance: float,
+    min_language_n: int,
+    max_latency_p95_ms: float | None = None,
+) -> dict[str, Any]:
     decisions = []
     winner = None
     for candidate in candidates:
@@ -187,6 +230,14 @@ def recommend(baseline: dict[str, Any], candidates: list[dict[str, Any]], tolera
         elif cand_cost >= base_cost:
             passed = False
             reasons.append("cost per 1,000 requests is not lower than the baseline")
+        if max_latency_p95_ms is not None:
+            p95 = (candidate.get("latency_ms") or {}).get("p95")
+            if p95 is None:
+                passed = False
+                reasons.append("latency p95 was not recorded, so the task latency limit could not be checked")
+            elif float(p95) > float(max_latency_p95_ms):
+                passed = False
+                reasons.append(f"latency p95 {p95} ms is above the task limit of {max_latency_p95_ms} ms")
         if passed and not reasons:
             reasons.append("quality held within tolerance and cost is lower")
         elif passed:
@@ -244,6 +295,31 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
                 f"  - {language}: {stats['mean']:.3f} on {stats['n']} examples "
                 f"({stats['low']:.3f} to {stats['high']:.3f})"
             )
+        paired = run.get("paired_difference")
+        if paired:
+            lines.append(
+                f"  - paired quality difference versus baseline: {paired['mean']:.3f} "
+                f"({paired['low']:.3f} to {paired['high']:.3f}) on {paired['n']} examples"
+            )
+        cost = run.get("cost_inr_per_thousand") or {}
+        if cost.get("method") == "cascade_blend":
+            lines.append(
+                f"  - cascade cost blends candidate cost INR {cost.get('candidate_only')}/1k "
+                f"with baseline fallback on {cost.get('fallback_share')} of requests"
+            )
+        classification = run.get("classification") or {}
+        if classification.get("available"):
+            overall = classification["overall"]
+            lines.append(f"  - classification accuracy {overall['accuracy']:.3f} on {overall['n']} labelled examples")
+            for label, scores in overall["per_class"].items():
+                lines.append(
+                    f"    - {label}: precision {scores['precision']:.3f}, recall {scores['recall']:.3f}, "
+                    f"support {scores['support']}"
+                )
+            for language, scores in (classification.get("by_language") or {}).items():
+                mistakes = _confusion_mistakes(scores.get("confusion") or {})
+                if mistakes:
+                    lines.append(f"    - {language} confusion: {mistakes}")
     lines.extend(["", "## Why", ""])
     for item in payload["recommendation"]["candidates"]:
         verdict = "passed" if item["passed"] else "did not pass"
@@ -356,6 +432,15 @@ def _percentile(values: list[float], q: float) -> float | None:
         return None
     index = min(len(values) - 1, max(0, int(round(q * (len(values) - 1)))))
     return round(values[index], 2)
+
+
+def _confusion_mistakes(confusion: dict[str, dict[str, int]]) -> str:
+    parts = []
+    for expected, predicted_counts in confusion.items():
+        for predicted, count in predicted_counts.items():
+            if expected != predicted and count:
+                parts.append(f"{expected}->{predicted} {count}")
+    return ", ".join(parts[:8])
 
 
 def _escape(text: str) -> str:

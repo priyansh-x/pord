@@ -1,0 +1,162 @@
+from pathlib import Path
+
+from pord.evals import score_output
+from pord.judge import agreement_report
+from pord.metrics import classification_report
+from pord.monitor import compare_to_report
+from pord.redact import redact_text
+from pord.split import assert_no_leakage, assign_groups, make_split
+from pord.workflow import blend_cascade_cost, paired_against_baseline, recommend, write_report
+
+
+def test_near_duplicates_stay_in_one_split():
+    traces = []
+    for index in range(12):
+        text = "please refund the cancelled plan payment" if index < 2 else f"unique ticket text number {index} about delivery"
+        traces.append(
+            {
+                "id": f"t{index}",
+                "language": "en",
+                "timestamp": f"2026-11-{index + 1:02d}",
+                "input_messages": [{"role": "user", "content": text}],
+            }
+        )
+    groups = assign_groups(traces)
+    assert groups["t0"] == groups["t1"]
+    assert groups["t0"] != groups["t2"]
+    split = make_split(traces, seed=3)
+    assert_no_leakage(traces, split)
+    locations = {}
+    for name, ids in split["splits"].items():
+        for trace_id in ids:
+            locations[trace_id] = name
+    assert locations["t0"] == locations["t1"]
+
+
+def test_time_ordered_split_holds_out_later_groups():
+    traces = [
+        {
+            "id": f"t{index}",
+            "language": "en",
+            "timestamp": f"2026-11-{index + 1:02d}",
+            "input_messages": [{"role": "user", "content": f"ticket {index}"}],
+        }
+        for index in range(10)
+    ]
+    split = make_split(traces, seed=1, time_ordered=True)
+    assert "t9" in split["splits"]["heldout"]
+    assert "t0" in split["splits"]["train"]
+    assert_no_leakage(traces, split)
+
+
+def test_classification_report_and_paired_difference():
+    rows = [
+        {"trace_id": "a", "language": "en", "label": "refund", "output": "refund", "quality": 1.0},
+        {"trace_id": "b", "language": "hi", "label": "refund", "output": "other", "quality": 0.0},
+    ]
+    report = classification_report(rows)
+    assert report["available"] is True
+    assert report["overall"]["per_class"]["refund"]["recall"] == 0.5
+    assert report["by_language"]["hi"]["confusion"]["refund"]["other"] == 1
+    baseline = {"rows": [{"trace_id": "a", "quality": 1.0}, {"trace_id": "b", "quality": 1.0}]}
+    candidate = {"rows": rows}
+    paired = paired_against_baseline(baseline, candidate)
+    assert paired["n"] == 2
+    assert paired["mean"] == -0.5
+
+
+def test_latency_limit_and_cascade_cost():
+    baseline = {
+        "candidate_id": "baseline",
+        "must_pass_rate": 1.0,
+        "quality": {"mean": 0.9},
+        "quality_by_language": {"en": {"n": 20, "mean": 0.9}},
+        "cost_inr_per_thousand": {"primary": 10.0},
+        "latency_ms": {"p95": 100},
+    }
+    candidate = {
+        "candidate_id": "cascade",
+        "candidate_type": "cascade",
+        "must_pass_rate": 1.0,
+        "quality": {"mean": 0.9},
+        "quality_by_language": {"en": {"n": 20, "mean": 0.9}},
+        "cost_inr_per_thousand": {"primary": 2.0},
+        "latency_ms": {"p95": 800},
+        "fallback_rate": 0.5,
+    }
+    blended = blend_cascade_cost(baseline, candidate)
+    assert blended["primary"] == 6.0
+    candidate["cost_inr_per_thousand"] = blended
+    decision = recommend(baseline, [baseline, candidate], 0.02, 20, max_latency_p95_ms=500)
+    assert decision["decision"] == "do_not_switch"
+    assert any("latency" in reason for reason in decision["candidates"][0]["reasons"])
+
+
+def test_monitor_flags_a_quality_drop():
+    previous = {
+        "quality": {"mean": 0.9},
+        "cost_inr_per_thousand": {"primary": 4.0},
+        "fallback_rate": 0.0,
+        "quality_by_language": {"en": {"mean": 0.9, "n": 20}},
+        "n": 20,
+    }
+    current = {
+        "quality": {"mean": 0.7},
+        "cost_inr_per_thousand": {"primary": 4.0},
+        "fallback_rate": 0.0,
+        "quality_by_language": {"en": {"mean": 0.7, "n": 20}},
+        "n": 20,
+    }
+    result = compare_to_report(previous, current, 0.02)
+    assert result["status"] == "changed"
+    assert result["flags"]
+
+
+def test_judge_agreement_and_pan_redaction_and_json_fields():
+    report = agreement_report(
+        [
+            {"language": "en", "judge_passed": True, "human_passed": True},
+            {"language": "hi", "judge_passed": True, "human_passed": False},
+        ]
+    )
+    assert report["agreement"] == 0.5
+    assert report["by_language"]["hi"]["agreement"] == 0.0
+    assert "[id]" in redact_text("PAN ABCDE1234F on file")
+    scored = score_output(
+        '{"city":"Pune","pin":"411001"}',
+        {"id": "t1"},
+        {"criteria": [{"id": "fields", "type": "json_fields", "value": {"city": "Pune"}, "weight": 1}]},
+        {},
+    )
+    assert scored["quality"] == 1.0
+
+
+def test_report_includes_classification(tmp_path: Path):
+    payload = {
+        "task_id": "demo",
+        "eval_version": "v1",
+        "heldout_n": 2,
+        "price_table_as_of": "2026-12-20",
+        "usd_inr": 92,
+        "recommendation": {"summary": "Do not switch.", "candidates": []},
+        "runs": [
+            {
+                "candidate_id": "baseline",
+                "quality": {"mean": 0.5, "low": 0.4, "high": 0.6},
+                "n": 2,
+                "cost_inr_per_thousand": {"primary": 3},
+                "latency_ms": {"p50": 10},
+                "quality_by_language": {"en": {"mean": 0.5, "n": 2, "low": 0.4, "high": 0.6}},
+                "classification": classification_report(
+                    [
+                        {"language": "en", "label": "refund", "output": "refund"},
+                        {"language": "en", "label": "refund", "output": "other"},
+                    ]
+                ),
+            }
+        ],
+    }
+    write_report(tmp_path / "report.md", tmp_path / "report.html", payload, False)
+    text = (tmp_path / "report.md").read_text(encoding="utf-8")
+    assert "precision" in text
+    assert "recall" in text

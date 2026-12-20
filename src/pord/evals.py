@@ -68,6 +68,16 @@ def _check(
     if kind == "max_length":
         limit = int(criterion.get("value", 0))
         return len(text) <= limit, f"length={len(text)}"
+    if kind == "json_fields":
+        try:
+            parsed = json.loads(text)
+        except json.JSONDecodeError:
+            return False, "output is not JSON"
+        expected = criterion.get("value")
+        if not isinstance(parsed, dict) or not isinstance(expected, dict):
+            return False, "json_fields needs an object output and an expected object"
+        mismatched = [field for field, value in expected.items() if parsed.get(field) != value]
+        return not mismatched, f"mismatched={mismatched}"
     if kind == "json_schema":
         try:
             parsed = json.loads(text)
