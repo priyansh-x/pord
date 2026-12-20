@@ -11,7 +11,8 @@ from typing import Any
 
 from pord.cost import hosted_cost_per_thousand, load_prices, self_hosted_cost_per_thousand, to_inr, trace_cost_usd
 from pord.evals import load_labels, score_output
-from pord.providers import complete
+from pord.judge import judge_output
+from pord.providers import ProviderError, complete
 from pord.stats import bootstrap_interval, mean, paired_difference
 from pord.store import read_json, read_jsonl, read_yaml, write_json, write_jsonl, write_yaml
 
@@ -19,6 +20,7 @@ from pord.store import read_json, read_jsonl, read_yaml, write_json, write_jsonl
 def profile_traces(traces: list[dict[str, Any]], prices: dict[str, Any]) -> dict[str, Any]:
     languages = Counter(str(trace.get("language", "unknown")) for trace in traces)
     models = Counter(str(trace.get("model", "unknown")) for trace in traces)
+    output_types = Counter(_output_type(str(trace.get("output", ""))) for trace in traces)
     errors = sum(1 for trace in traces if trace.get("status") not in (None, "ok"))
     estimated = sum(1 for trace in traces if trace.get("tokens_estimated"))
     total_usd = 0.0
@@ -36,6 +38,7 @@ def profile_traces(traces: list[dict[str, Any]], prices: dict[str, Any]) -> dict
         "time_range": [min(timestamps), max(timestamps)] if timestamps else [],
         "models": dict(models),
         "languages": dict(languages),
+        "output_types": dict(output_types),
         "errors": errors,
         "tokens_estimated_traces": estimated,
         "cost_usd": round(total_usd, 6),
@@ -77,7 +80,17 @@ def evaluate_candidate(
         else:
             generated = complete(candidate, trace["input_messages"], offline=offline)
             _cache_put(cache_dir, candidate, trace, generated)
-        scored = score_output(generated["output"], trace, suite, labels)
+        judge_verdicts = None
+        if any(item.get("type") == "judge" for item in suite.get("criteria") or []):
+            try:
+                judge_verdicts = judge_output(suite, trace, generated["output"], offline=offline)
+            except ProviderError as exc:
+                judge_verdicts = {
+                    item["id"]: {"passed": False, "reason": str(exc)}
+                    for item in suite.get("criteria") or []
+                    if item.get("type") == "judge"
+                }
+        scored = score_output(generated["output"], trace, suite, labels, judge_verdicts)
         rows.append(
             {
                 "trace_id": trace_id,
@@ -93,7 +106,10 @@ def evaluate_candidate(
                 "label": labels.get(trace_id),
             }
         )
-    return summarise_run(candidate, rows, prices)
+    summary = summarise_run(candidate, rows, prices)
+    summary["eval_version"] = suite.get("version")
+    summary["judge_model"] = (suite.get("judge") or {}).get("model")
+    return summary
 
 
 def summarise_run(candidate: dict[str, Any], rows: list[dict[str, Any]], prices: dict[str, Any]) -> dict[str, Any]:
@@ -312,3 +328,18 @@ def _percentile(values: list[float], q: float) -> float | None:
 
 def _escape(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def _output_type(output: str) -> str:
+    text = output.strip()
+    if not text:
+        return "empty"
+    if text.startswith("{") or text.startswith("["):
+        try:
+            json.loads(text)
+            return "json"
+        except json.JSONDecodeError:
+            return "text"
+    if "\n" not in text and len(text) <= 40:
+        return "label"
+    return "text"

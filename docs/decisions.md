@@ -20,9 +20,9 @@ Working defaults for the first build. Each one can be reopened.
 
 ## D4. Rollout proxy
 
-**Decision:** Version 0 writes a rollout plan. It does not move live traffic.
+**Decision:** Version 0 includes a local proxy for shadow mode, staged traffic, fallback, and rollback. A person records approval before each stage. The proxy does not change a stage on its own.
 
-**Reopen when:** A real bundle has passed offline evaluation and a design partner wants shadow mode.
+**Why:** The offline loop can already export a bundle. The proxy lets a team try that bundle without a one-step cutover.
 
 ## D5. Training-data policy
 

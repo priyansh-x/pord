@@ -14,6 +14,8 @@ Pord is a local command-line tool. A project is a folder. The important files ar
 8. `pord report` compares quality, uncertainty, cost, and latency, and may say do not switch.
 9. `pord bundle export` writes the approved candidate, checksums, provenance, and a rollout note.
 10. `pord train` checks provenance first. LoRA runs only when the optional training packages are installed.
+11. `pord review` serves a local label screen. `pord redact` writes a redacted copy for sharing.
+12. `pord rollout` records who approved a stage. `pord proxy` sends local traffic through shadow, a traffic share, fallback, or rollback.
 
 ## Invariants
 
@@ -25,4 +27,4 @@ Pord is a local command-line tool. A project is a folder. The important files ar
 
 ## What version 0 does not do
 
-It does not upload logs, host models, or move live traffic. The report includes a written rollout plan: shadow, staged traffic, fallback, and rollback.
+It does not upload logs or host models. The local proxy can shadow or split traffic only after a person records approval.

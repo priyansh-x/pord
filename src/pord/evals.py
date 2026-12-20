@@ -7,13 +7,19 @@ import re
 from typing import Any
 
 
-def score_output(output: str, trace: dict[str, Any], suite: dict[str, Any], labels: dict[str, str]) -> dict[str, Any]:
+def score_output(
+    output: str,
+    trace: dict[str, Any],
+    suite: dict[str, Any],
+    labels: dict[str, str],
+    judge_verdicts: dict[str, dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     criterion_results = []
     must_pass_ok = True
     weighted_total = 0.0
     weight_sum = 0.0
     for criterion in suite.get("criteria") or []:
-        passed, detail = _check(criterion, output, trace, labels)
+        passed, detail = _check(criterion, output, trace, labels, judge_verdicts)
         criterion_results.append(
             {
                 "id": criterion["id"],
@@ -36,7 +42,13 @@ def score_output(output: str, trace: dict[str, Any], suite: dict[str, Any], labe
     }
 
 
-def _check(criterion: dict[str, Any], output: str, trace: dict[str, Any], labels: dict[str, str]) -> tuple[bool, str]:
+def _check(
+    criterion: dict[str, Any],
+    output: str,
+    trace: dict[str, Any],
+    labels: dict[str, str],
+    judge_verdicts: dict[str, dict[str, Any]] | None = None,
+) -> tuple[bool, str]:
     kind = criterion.get("type")
     text = (output or "").strip()
     if kind == "allowed_values":
@@ -64,8 +76,14 @@ def _check(criterion: dict[str, Any], output: str, trace: dict[str, Any], labels
         required = criterion.get("required") or []
         missing = [field for field in required if field not in parsed]
         return not missing, f"missing={missing}"
+    if kind == "min_length":
+        limit = int(criterion.get("value", 0))
+        return len(text) >= limit, f"length={len(text)}"
     if kind == "judge":
-        return False, "judge criteria need a configured judge run"
+        verdict = (judge_verdicts or {}).get(criterion["id"])
+        if verdict is None:
+            return False, "judge verdict missing"
+        return bool(verdict.get("passed")), str(verdict.get("reason", ""))
     return False, f"unknown criterion type {kind}"
 
 

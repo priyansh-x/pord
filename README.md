@@ -73,7 +73,18 @@ If the training split contains frontier-model outputs, pord warns and stops. Con
 - A recommendation, including "do not switch"
 - A written rollout plan: shadow, staged traffic, fallback, and rollback
 
-Version 0 does not move live traffic.
+## Review, redaction, and rollout
+
+```bash
+pord review --task ticket-classification
+pord redact --task ticket-classification
+pord offline on
+pord rollout --task ticket-classification --stage shadow --by "your name"
+pord proxy --task ticket-classification
+pord rollback --task ticket-classification --by "your name"
+```
+
+The review screen listens on `127.0.0.1:8765`. The proxy listens on `127.0.0.1:8787` and needs `tasks/<task>/routes.yaml` with a `baseline` route and a `candidate` route. Each stage change is stored with the approver's name.
 
 ## Tests
 

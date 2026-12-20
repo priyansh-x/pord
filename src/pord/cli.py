@@ -13,6 +13,8 @@ from pord.evals import load_labels
 from pord.importer import import_logs, load_mapping
 from pord.project import ProjectError, find_project, init_project, load_config, task_dir
 from pord.provenance import summarise
+from pord.redact import redact_trace
+from pord.rollout import approve_stage, rollback
 from pord.split import assert_no_leakage, make_split
 from pord.store import read_json, read_jsonl, read_yaml, write_json, write_jsonl, write_yaml
 from pord.tasks import assign_task
@@ -248,6 +250,82 @@ def bundle_smoke(
     traces = read_jsonl(task_dir(root, task_id) / "traces.jsonl")[:3]
     result = smoke_bundle(bundle, traces)
     typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+@app.command()
+def offline(mode: str = typer.Argument(...), project: Path | None = typer.Option(None, "--project")) -> None:
+    """Turn offline mode on or off. On refuses configured network calls."""
+    if mode not in {"on", "off"}:
+        raise typer.BadParameter("Use `pord offline on` or `pord offline off`.")
+    root = _project(project)
+    config = load_config(root)
+    config["offline"] = mode == "on"
+    write_yaml(root / "pord.yaml", config)
+    typer.echo(f"Offline mode is {mode}.")
+
+
+@app.command()
+def redact(task_id: str = typer.Option(..., "--task"), project: Path | None = typer.Option(None, "--project")) -> None:
+    """Write a redacted copy of task traces. Review it before sharing."""
+    root = _project(project)
+    folder = task_dir(root, task_id)
+    traces = read_jsonl(folder / "traces.jsonl")
+    write_jsonl(folder / "traces.redacted.jsonl", [redact_trace(trace) for trace in traces])
+    typer.echo(f"Wrote {folder / 'traces.redacted.jsonl'}. Automatic redaction is incomplete; review it before sharing.")
+
+
+@app.command()
+def review(
+    task_id: str = typer.Option(..., "--task"),
+    port: int = typer.Option(8765, "--port"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Open a local review screen for human labels."""
+    from pord.review import serve_review
+
+    serve_review(_project(project), task_id, port=port)
+
+
+@app.command("rollout")
+def rollout_cmd(
+    task_id: str = typer.Option(..., "--task"),
+    stage: str = typer.Option(..., "--stage"),
+    approved_by: str = typer.Option(..., "--by"),
+    evidence: str = typer.Option("held-out report", "--evidence"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Record approval for a rollout stage. This does not start the proxy."""
+    root = _project(project)
+    updated = approve_stage(task_dir(root, task_id) / "rollout.yaml", stage, approved_by, evidence)
+    typer.echo(json.dumps(updated, indent=2))
+
+
+@app.command("rollback")
+def rollback_cmd(
+    task_id: str = typer.Option(..., "--task"),
+    approved_by: str = typer.Option(..., "--by"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Return the task to the previous approved route."""
+    root = _project(project)
+    updated = rollback(task_dir(root, task_id) / "rollout.yaml", approved_by)
+    typer.echo(json.dumps(updated, indent=2))
+
+
+@app.command()
+def proxy(
+    task_id: str = typer.Option(..., "--task"),
+    port: int = typer.Option(8787, "--port"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Serve the local rollout proxy. It writes traces only to this project."""
+    from pord.proxy import serve_proxy
+
+    root = _project(project)
+    routes = task_dir(root, task_id) / "routes.yaml"
+    if not routes.exists():
+        raise typer.BadParameter(f"Missing {routes}. Add baseline and candidate routes first.")
+    serve_proxy(root, task_id, port=port)
 
 
 @app.command()

@@ -57,6 +57,10 @@ def _openai_compatible(candidate: dict[str, Any], messages: list[dict[str, str]]
         "messages": _with_prompt(candidate, messages),
         "temperature": candidate.get("temperature", 0),
     }
+    if candidate.get("response_format"):
+        payload["response_format"] = candidate["response_format"]
+    if candidate.get("max_tokens") is not None:
+        payload["max_tokens"] = candidate["max_tokens"]
     request = urllib.request.Request(
         base_url + "/chat/completions",
         data=json.dumps(payload).encode("utf-8"),
