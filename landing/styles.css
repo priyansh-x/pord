@@ -21,7 +21,7 @@
   --ease: cubic-bezier(.22,1,.36,1);
 }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; scroll-snap-type: y proximity; }
 body { margin: 0; background: var(--bone); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
 p { margin: 0; }
@@ -65,7 +65,7 @@ a { color: inherit; }
 /* Hero */
 .hero { background: var(--ink); color: var(--bone); min-height: 100vh; display: flex; align-items: center; padding: 108px 0 56px; }
 .hero-grid { width: 100%; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
-.hero h1 { font-size: clamp(44px, 5.6vw, 88px); letter-spacing: -.05em; }
+.hero h1 { font-size: clamp(44px, 5vw, 78px); letter-spacing: -.05em; }
 .hero h1 span { display: block; color: var(--b40); }
 .hero-copy .btn { margin-top: 44px; }
 .hero-scene { position: relative; margin: 0; aspect-ratio: 1.05; width: 100%; }
@@ -84,7 +84,6 @@ a { color: inherit; }
 .pains svg { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .pains h3 { font-size: 24px; letter-spacing: -.02em; margin-top: 18px; }
 .pains p { margin-top: 10px; font-size: 16px; color: rgba(10,10,10,.74); }
-.src { margin-top: 48px; font-size: 13px; color: rgba(10,10,10,.6); }
 .dissolve { height: 120px; margin-top: 90px; background-image: radial-gradient(circle, var(--ink) 2.2px, transparent 2.6px); background-size: 12px 12px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000); mask-image: linear-gradient(to bottom, transparent, #000); }
 
 /* Story */
@@ -159,7 +158,7 @@ a { color: inherit; }
 .stage-tabs button[aria-selected="true"] { color: var(--bone); border-color: var(--hazard); }
 
 /* Flow: one pinned dot animation for the five steps */
-.flow { background: var(--ink); color: var(--bone); height: 600vh; position: relative; border-top: 1px solid var(--b06); }
+.flow { background: var(--ink); color: var(--bone); height: 500vh; position: relative; border-top: 1px solid var(--b06); }
 .flow-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding-top: 68px; }
 .flow-grid { width: 100%; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 48px; align-items: center; }
 .flow-text h2 { font-size: clamp(32px, 3.4vw, 50px); }
@@ -179,7 +178,16 @@ a { color: inherit; }
 .flow-steps button.on .more { grid-template-rows: 1fr; }
 .flow-stage { position: relative; aspect-ratio: 1.25; width: 100%; background: var(--ink-2); border: 1px solid var(--b12); border-radius: 8px; }
 .flow-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.flow-stage .illus { right: 16px; bottom: 12px; }
+.stage-cap { position: absolute; left: 22px; top: 18px; display: flex; align-items: baseline; gap: 12px; margin: 0; pointer-events: none; }
+.stage-cap span { font: 400 13px var(--mono); color: var(--hazard); }
+.stage-cap b { font-weight: 500; font-size: 17px; letter-spacing: -.01em; color: var(--bone); }
+.stage-hint { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); margin: 0; font: 400 12px var(--mono); color: var(--b40); transition: opacity .4s; pointer-events: none; }
+.stage-hint::after { content: ''; display: block; width: 1px; height: 14px; margin: 6px auto 0; background: var(--b40); animation: hint 1.6s var(--ease) infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { opacity: 0; } }
+.stage-hint.gone { opacity: 0; }
+.flow-steps .prog { display: block; height: 2px; margin: 14px 0 2px; background: var(--b12); border-radius: 2px; overflow: hidden; }
+.flow-steps .prog i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--hazard); }
+.flow-snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
 
 /* Proof */
 .proof { padding: clamp(96px, 12vw, 160px) 0; }
@@ -201,7 +209,6 @@ a { color: inherit; }
 .rci { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: rgba(255,255,255,.9); transition: left .8s var(--ease), width .8s var(--ease); }
 .rval { text-align: right; font: 400 12px var(--mono); color: var(--i50); }
 .rval b { display: block; font: 500 16px var(--mono); color: var(--ink); }
-.r-foot { margin-top: 18px; font: 400 12px var(--mono); color: var(--i50); }
 
 /* Get */
 .get { padding-bottom: clamp(96px, 12vw, 160px); }
@@ -223,12 +230,10 @@ a { color: inherit; }
 
 /* Offer */
 .offer { padding: clamp(96px, 12vw, 160px) 0; }
-.offer-grid { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 64px; align-items: end; }
 .offer h2 { font-size: clamp(38px, 4.8vw, 68px); }
-.offer-grid > div > p { margin-top: 24px; font-size: 19px; color: var(--i70); max-width: 32em; }
-.offer-side { padding: 28px; border: 1px solid var(--i12); background: #fff; border-radius: 6px; }
-.os-t { font-weight: 500; font-size: 18px; letter-spacing: -.01em; }
-.offer-side > p:not(.os-t) { margin: 8px 0 20px; font-size: 15px; color: var(--i70); }
+.offer h2 { max-width: 14em; }
+.offer-p { margin-top: 24px; font-size: 19px; color: var(--i70); max-width: 34em; }
+.offer-actions { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 
 /* Close */
 .close { background: var(--ink); color: var(--bone); position: relative; overflow: hidden; min-height: 92vh; display: flex; align-items: flex-end; }
@@ -260,9 +265,10 @@ a { color: inherit; }
   .flow-steps li:not(:has(.on)) { display: none; }
   .flow-steps li { border: 0; }
   .flow-stage { aspect-ratio: auto; height: 52vh; }
-  .flow-stage .illus { top: 12px; bottom: auto; }
+  .stage-cap { left: 16px; top: 14px; }
+  .stage-cap b { font-size: 15px; }
   .flow-text { order: 2; }
-  .proof-grid, .offer-grid, .fit-grid { grid-template-columns: minmax(0,1fr); gap: 40px; }
+  .proof-grid, .fit-grid { grid-template-columns: minmax(0,1fr); gap: 40px; }
   .get-grid { grid-template-columns: minmax(0,1fr); }
   .get-grid article, .get-grid article:not(:nth-child(3n+1)) { padding: 26px 0; border-left: 0; }
 }

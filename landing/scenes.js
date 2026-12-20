@@ -66,28 +66,41 @@
   class HeroScene {
     constructor(canvas, ui) {
       this.c = canvas; this.ui = ui; this.req = []; this.sh = 0; this.last = 0; this.acc = 0;
+      this.mx = this.my = -9999;
+      const host = canvas.closest('section') || canvas.parentElement;
+      host.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); this.mx = e.clientX - r.left; this.my = e.clientY - r.top; });
+      host.addEventListener('pointerleave', () => { this.mx = this.my = -9999; });
       loop(this);
     }
     layout() {
       const { w, h, g } = fit(this.c); this.w = w; this.h = h; this.g = g;
       const narrow = w < 560, s = Math.min(w, h);
-      this.src = { x: w * (narrow ? .12 : .1), y: h * .52 };
-      this.cloud = { x: w * .68, y: h * .25 };
-      this.chip = { x: w * .68, y: h * .74 };
-      const cr = s * (narrow ? .1 : .085), cb = s * (narrow ? .17 : .15), sb = s * (narrow ? .1 : .085);
-      this.cloudPts = sample(w, h, narrow ? 1100 : 2000, (q) => { q.fillStyle = '#000'; cloudPath(q, this.cloud.x, this.cloud.y, cr); q.fill(); });
-      this.chipPts = sample(w, h, narrow ? 650 : 1100, (q) => chipPath(q, this.chip.x, this.chip.y, cb, true));
-      this.srcPts = sample(w, h, narrow ? 260 : 420, (q) => {
-        q.fillStyle = '#000'; const x = this.src.x - sb / 2, y = this.src.y - sb / 2;
-        q.fillRect(x, y, sb, sb); q.clearRect(x + sb * .12, y + sb * .12, sb * .76, sb * .76);
-        for (let i = 0; i < 3; i++) q.fillRect(x + sb * .25, y + sb * (.3 + i * .17), sb * (.5 - i * .1), sb * .07);
+      // Three shapes of the same visual size (about 0.24 of the short side).
+      const U = s * (narrow ? .27 : .24);
+      this.src = { x: w * (narrow ? .17 : .16), y: h * .5 };
+      this.cloud = { x: w * .72, y: h * .24 };
+      this.chip = { x: w * .72, y: h * .74 };
+      const cr = U / 3.4, cb = U / 1.45, sb = U * .82;
+      const k = narrow ? .6 : 1;
+      this.cloudPts = sample(w, h, 2000 * k, (q) => { q.fillStyle = '#000'; cloudPath(q, this.cloud.x, this.cloud.y, cr); q.fill(); });
+      this.chipPts = sample(w, h, 1700 * k, (q) => chipPath(q, this.chip.x, this.chip.y, cb, true));
+      this.srcPts = sample(w, h, 1300 * k, (q) => {
+        // an app window: frame, title bar, three lines of content
+        q.fillStyle = '#000'; const x = this.src.x - sb / 2, y = this.src.y - sb * .4, W = sb, H = sb * .8;
+        q.fillRect(x, y, W, H); q.clearRect(x + W * .06, y + H * .2, W * .88, H * .74);
+        for (let i = 0; i < 3; i++) q.fillRect(x + W * .16, y + H * (.36 + i * .17), W * (.62 - i * .14), H * .07);
       });
+      this.amb = Array.from({ length: narrow ? 90 : 170 }, () => ({ x: Math.random() * w, y: Math.random() * h, z: Math.random() * .6, s: Math.random() * 6.28, a: false, amb: true }));
+      for (const set of [this.cloudPts, this.chipPts, this.srcPts, this.amb]) for (const p of set) {
+        p.tx = p.x; p.ty = p.y; p.vx = p.vy = 0;
+        if (!reduce) { p.x = Math.random() * w; p.y = Math.random() * h; }
+      }
       this.endCloud = { x: this.cloud.x - cr * 1.9, y: this.cloud.y + cr * .55 };
       this.endChip = { x: this.chip.x - cb * .72, y: this.chip.y };
-      this.startPt = { x: this.src.x + sb * .6, y: this.src.y };
+      this.startPt = { x: this.src.x + sb * .56, y: this.src.y };
       const pct = (p) => [(p.x / w * 100).toFixed(2) + '%', (p.y / h * 100).toFixed(2) + '%'];
       const place = (el, p, dy) => { const [l, t] = pct({ x: p.x, y: p.y + dy }); el.style.left = l; el.style.top = t; };
-      place(this.ui.src, this.src, sb * .5 + 16);
+      place(this.ui.src, this.src, sb * .4 + 16);
       place(this.ui.cloud, this.cloud, cr * 1.05 + 14);
       place(this.ui.chip, this.chip, cb * .5 + cb * .2 + 16);
     }
@@ -106,13 +119,21 @@
       const goal = reduce ? .82 : this.target(t);
       this.sh += (goal - this.sh) * (goal < this.sh - .3 ? .2 : .035);
       g.clearRect(0, 0, w, h);
+      const R = 80, mx = this.mx, my = this.my;
       const draw = (pts, alpha, col, acol) => {
         for (const p of pts) {
-          const x = p.x + Math.sin(t * .8 + p.s) * 1.2 * p.z, y = p.y + Math.cos(t * .7 + p.s) * 1.2 * p.z;
-          g.fillStyle = `rgba(${p.a ? acol : col},${(alpha * (.3 + .7 * p.z)).toFixed(3)})`;
-          const sz = .7 + p.z * 1.1; g.fillRect(x, y, sz, sz);
+          // spring to a wobbling home, pushed away by the pointer (same feel as the closing chip)
+          const wob = p.amb ? 10 : 1.4 * p.z;
+          const tx = p.tx + Math.sin(t * (p.amb ? .25 : .9) + p.s + p.ty * .015) * wob, ty = p.ty + Math.cos(t * (p.amb ? .2 : .7) + p.s + p.tx * .015) * wob;
+          let ax = (tx - p.x) * .045, ay = (ty - p.y) * .045;
+          const dx = p.x - mx, dy = p.y - my, q = dx * dx + dy * dy;
+          if (q < R * R && q > .01) { const d = Math.sqrt(q), f = (1 - d / R) * 5; ax += dx / d * f; ay += dy / d * f; }
+          p.vx = (p.vx + ax) * .8; p.vy = (p.vy + ay) * .8; p.x += p.vx; p.y += p.vy;
+          g.fillStyle = `rgba(${p.a ? acol : col},${(alpha * (.35 + .65 * p.z)).toFixed(3)})`;
+          const sz = .7 + p.z * 1.15; g.fillRect(p.x, p.y, sz, sz);
         }
       };
+      draw(this.amb, .22, RGB.bone, RGB.bone);
       draw(this.cloudPts, .9 - .55 * this.sh, RGB.bone, RGB.bone);
       draw(this.chipPts, .3 + .7 * Math.min(1, this.sh * 1.6), RGB.bone, RGB.hz);
       draw(this.srcPts, .9, RGB.bone, RGB.bone);
@@ -162,7 +183,7 @@
     layout() {
       const { w, h, g } = fit(this.c); this.w = w; this.h = h; this.g = g;
       this.narrow = w < 560;
-      this.cc = this.narrow ? { x: w * .5, y: h * .33, b: w * .36 } : { x: w * .38, y: h * .5, b: Math.min(w, h) * .26 };
+      this.cc = this.narrow ? { x: w * .5, y: h * .4, b: w * .34 } : { x: w * .38, y: h * .5, b: Math.min(w, h) * .26 };
       this.chipPts = sample(w, h, 1400, (q) => chipPath(q, this.cc.x, this.cc.y, this.cc.b, true));
       if (this.step < 0) this.p.forEach((d) => { d.y = h * (.2 + d.d * .6); });
       this.targets();
@@ -241,7 +262,7 @@
         train.forEach((i, j) => { const c = this.chipPts[(j * step3) % this.chipPts.length]; P[i].tx = c.x; P[i].ty = c.y; P[i].core = c.a; });
         this.r = 2.1;
         const nw = this.narrow, rows = nw ? 8 : 18, cols = Math.ceil(rest.length / rows), s = nw ? Math.min((w - 2 * m) / cols, 9) : Math.min(h * .55 / rows, 9);
-        const x0 = nw ? (w - (cols - 1) * s) / 2 : w * .78 - (cols * s) / 2, y0 = nw ? h * .74 : (h - (rows - 1) * s) / 2;
+        const x0 = nw ? (w - (cols - 1) * s) / 2 : w * .78 - (cols * s) / 2, y0 = nw ? h * .79 : (h - (rows - 1) * s) / 2;
         grid(rest, cols, x0, y0, s);
         const { x: cx, y: cy, b } = this.cc;
         this.labels.push({ x: nw ? m : cx - b / 2, y: cy - b / 2 - b * .2 - 14, t: nw ? 'Small model + LoRA, on the train split' : 'Small model + LoRA, trained on the train split', c: RGB.bone });

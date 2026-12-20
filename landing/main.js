@@ -113,19 +113,32 @@
     ['Ship with rollback', 'Traffic moves to your model in stages a person approves, with fallback on any error and a one-command undo.', 'pord rollout --stage shadow --by "you"'],
   ];
   const fl = $('#flow-steps');
-  fl.innerHTML = FLOW.map(([t, d, c], i) => `<li><button data-i="${i}"><span class="n">${i + 1}</span><strong>${t}</strong><span class="more"><div><p>${d}</p><code><b>$</b> ${c}</code></div></span></button></li>`).join('');
+  fl.innerHTML = FLOW.map(([t, d, c], i) => `<li><button data-i="${i}"><span class="n">${i + 1}</span><strong>${t}</strong><span class="more"><div><p>${d}</p><code><b>$</b> ${c}</code><span class="prog"><i></i></span></div></span></button></li>`).join('');
   const fBtns = $$('button', fl);
   const flowEl = $('.flow');
   const scene = new FlowScene($('#flow-scene'));
+  const fsN = $('#fs-n'), fsT = $('#fs-t'), fsHint = $('#fs-hint');
+  // Snap points, one per step, so a flick of the wheel settles on the next step.
+  const snaps = FLOW.map(() => { const s = document.createElement('div'); s.className = 'flow-snap'; flowEl.appendChild(s); return s; });
+  const placeSnaps = () => {
+    const range = flowEl.offsetHeight - innerHeight;
+    snaps.forEach((s, i) => { s.style.top = (range * (i + .5) / FLOW.length + 72) + 'px'; });
+  };
+  placeSnaps(); addEventListener('resize', placeSnaps);
   let fk = -1;
   function flowScroll() {
     const range = flowEl.offsetHeight - innerHeight;
     const p = (window.scrollY - flowEl.offsetTop) / range;
-    const k = Math.min(FLOW.length - 1, Math.max(0, Math.floor(p * FLOW.length)));
+    const pos = Math.min(FLOW.length - .001, Math.max(0, p * FLOW.length));
+    const k = Math.floor(pos);
     if (k !== fk && p > -0.35) {
       fk = k; scene.go(k);
       fBtns.forEach((b, j) => b.classList.toggle('on', j === k));
+      fsN.textContent = String(k + 1).padStart(2, '0') + ' / 05';
+      fsT.textContent = FLOW[k][0];
     }
+    fBtns.forEach((b, j) => b.style.setProperty('--p', j < k ? 1 : j > k ? 0 : (pos - k).toFixed(3)));
+    fsHint.classList.toggle('gone', p > .08 || p < -0.35);
   }
   addEventListener('scroll', flowScroll, { passive: true });
   fBtns.forEach((b, i) => b.addEventListener('click', () => {
