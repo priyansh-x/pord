@@ -1,0 +1,16 @@
+{
+  "where": "hosted by Gemini API",
+  "hardware": "Gemini API, scored from this CPU machine",
+  "provider": "Gemini API",
+  "model_revision": "provider model id, no weight revision",
+  "precision": "provider default",
+  "date": "2026-12-20",
+  "local_or_hosted": "hosted",
+  "max_output_tokens": 64,
+  "cost_basis": "paid list price",
+  "raw_output_note": "The saved run stored the parsed output only. raw_output repeats that saved output.",
+  "libraries": "saved pord run, package versions not recorded in the run file",
+  "id": "gemini-3.5-flash-lite",
+  "source": "saved run baseline.json",
+  "n": 300
+}

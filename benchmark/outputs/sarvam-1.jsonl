@@ -1,0 +1,300 @@
+{"trace_id": "r00041", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 13364.384617001633, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00042", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3216.830477002077, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r00043", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3002.869097999792, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r00044", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2989.928267998039, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00045", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3053.8809450008557, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r00046", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3073.874490997696, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r00047", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2668.9378150003904, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r00048", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2532.3880370015104, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r00049", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2582.139811998786, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r00050", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2906.5684720007994, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r00051", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3135.5120049993275, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r00052", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2883.049634001509, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r00053", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3187.8823440019914, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r00054", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3007.4716880008054, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r00055", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2935.7420679989445, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00056", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3420.336472001509, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r00057", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2642.2477400010393, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00058", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2771.0981220006943, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r00059", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2637.2788429980574, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r00060", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2861.188361999666, "input_tokens": 19, "output_tokens": 3}
+{"trace_id": "r00561", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2604.047665001417, "input_tokens": 19, "output_tokens": 3}
+{"trace_id": "r00562", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2598.528022001119, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00563", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2679.1592040026444, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r00564", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2538.5032090016466, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r00565", "output": "Refund status </s>", "raw_output": "Refund status </s>", "latency_ms": 2366.6310959997645, "input_tokens": 18, "output_tokens": 4}
+{"trace_id": "r00566", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2939.5961069967598, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r00567", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2667.4621689999185, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r00568", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2752.9904149996582, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r00569", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2795.6360499993025, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00570", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2754.6120250008244, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r00571", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2819.2020040005445, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00572", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2764.6338880003896, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00573", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2752.6994780018867, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r00574", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2653.3709750001435, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r00575", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2492.7048760000616, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r00576", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2462.2552690016164, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00577", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2495.124737997685, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00578", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2664.9258580000605, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r00579", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2522.923131000425, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r00580", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2487.768965998839, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r00661", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2521.3446330017177, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00662", "output": "delivery_delay </s>", "raw_output": "delivery_delay </s>", "latency_ms": 2626.7056110009435, "input_tokens": 19, "output_tokens": 4}
+{"trace_id": "r00663", "output": "badla-hua-item </s>", "raw_output": "badla-hua-item </s>", "latency_ms": 3270.7010869999067, "input_tokens": 14, "output_tokens": 4}
+{"trace_id": "r00664", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2782.486230000359, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00665", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2567.0984359967406, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r00666", "output": "delivery_delay </s>", "raw_output": "delivery_delay </s>", "latency_ms": 2620.4975270011346, "input_tokens": 13, "output_tokens": 4}
+{"trace_id": "r00667", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2604.8748180000985, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r00668", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2696.328009998979, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r00669", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2689.3901500006905, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r00670", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2811.1214410018874, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r00671", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2838.4496079997916, "input_tokens": 19, "output_tokens": 3}
+{"trace_id": "r00672", "output": "delivery_date </s>", "raw_output": "delivery_date </s>", "latency_ms": 2550.9183399990434, "input_tokens": 12, "output_tokens": 4}
+{"trace_id": "r00673", "output": "delivery-issue </s>", "raw_output": "delivery-issue </s>", "latency_ms": 2824.458744002186, "input_tokens": 19, "output_tokens": 4}
+{"trace_id": "r00674", "output": "badli hui delivery </s>", "raw_output": "badli hui delivery </s>", "latency_ms": 2907.6208629994653, "input_tokens": 14, "output_tokens": 5}
+{"trace_id": "r00675", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2691.520467000373, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r00676", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 3114.2983860008826, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r00677", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2680.3505810021306, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r00678", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2571.595794001041, "input_tokens": 20, "output_tokens": 3}
+{"trace_id": "r00679", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2621.9160000000556, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r00680", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2524.254476000351, "input_tokens": 16, "output_tokens": 4}
+{"trace_id": "r01241", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2533.028742996976, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01242", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2532.542191001994, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01243", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2521.9533810013672, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01244", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2530.0556649999635, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01245", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2644.452831002127, "input_tokens": 12, "output_tokens": 3}
+{"trace_id": "r01246", "output": "duplicate </s>", "raw_output": "duplicate </s>", "latency_ms": 2366.566265001893, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r01247", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2777.4249029971543, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01248", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2927.894551998179, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01249", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2922.4020060028124, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01250", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2824.2023950006114, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01251", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2720.765224999923, "input_tokens": 11, "output_tokens": 3}
+{"trace_id": "r01252", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2647.8435669996543, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01253", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2608.8569440034917, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01254", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2624.5788960004575, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01255", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2711.2130540008366, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01256", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2690.385690999392, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01257", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2990.285618001508, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01258", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2762.7440910000587, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01259", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2838.6585309999646, "input_tokens": 10, "output_tokens": 3}
+{"trace_id": "r01260", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2819.4124119982007, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01301", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2948.8841829988814, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01302", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 3254.5382259995677, "input_tokens": 20, "output_tokens": 3}
+{"trace_id": "r01303", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2790.529999001592, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01304", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2688.835116001428, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01305", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2760.4298610021942, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01306", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2578.3741759987606, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01307", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2642.8943289974995, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01308", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2630.7212630017602, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01309", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2628.0763059985475, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01310", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 3002.0504359999904, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01311", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2702.296023002418, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01312", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2711.9208820004133, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01313", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2622.738889000175, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01314", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2640.294905999326, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r01315", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2610.091657999874, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r01316", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2740.184128000692, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01317", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2811.433160000888, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r01318", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2656.92407700044, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01319", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2670.5688369984273, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01320", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2622.2273309977027, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01541", "output": "login_issue", "raw_output": "login_issue", "latency_ms": 2949.1742350001005, "input_tokens": 18, "output_tokens": 2}
+{"trace_id": "r01542", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2772.2435209980176, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01543", "output": "urgent </s>", "raw_output": "urgent </s>", "latency_ms": 2704.265297998063, "input_tokens": 18, "output_tokens": 2}
+{"trace_id": "r01544", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2691.951253997104, "input_tokens": 12, "output_tokens": 3}
+{"trace_id": "r01545", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2573.6924140001065, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01546", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2576.8795229996613, "input_tokens": 20, "output_tokens": 3}
+{"trace_id": "r01547", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2679.6846279976307, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01548", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2582.3760880011832, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01549", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2655.971700001828, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01550", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2733.912154999416, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01551", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2773.638711998501, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01552", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2685.137106000184, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r01553", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2738.1019519998517, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01554", "output": "security_verification </s>", "raw_output": "security_verification </s>", "latency_ms": 2701.0727349988883, "input_tokens": 17, "output_tokens": 6}
+{"trace_id": "r01555", "output": "login_issue", "raw_output": "login_issue", "latency_ms": 2808.3752620004816, "input_tokens": 18, "output_tokens": 2}
+{"trace_id": "r01556", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3020.211447001202, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01557", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2714.517407002859, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01558", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2792.7683089983475, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01559", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2897.2129780013347, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01560", "output": "urgent </s>", "raw_output": "urgent </s>", "latency_ms": 2436.8756460025907, "input_tokens": 16, "output_tokens": 2}
+{"trace_id": "r01641", "output": "login_issue", "raw_output": "login_issue", "latency_ms": 2856.4496079998207, "input_tokens": 16, "output_tokens": 2}
+{"trace_id": "r01642", "output": "login_issue", "raw_output": "login_issue", "latency_ms": 2871.841616000893, "input_tokens": 16, "output_tokens": 2}
+{"trace_id": "r01643", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2814.965873996698, "input_tokens": 12, "output_tokens": 3}
+{"trace_id": "r01644", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 3064.8711279973213, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01645", "output": "login_issue", "raw_output": "login_issue", "latency_ms": 3097.8187149994483, "input_tokens": 12, "output_tokens": 2}
+{"trace_id": "r01646", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2937.7959730009024, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01647", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2921.2212860002182, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01648", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2582.73496000038, "input_tokens": 10, "output_tokens": 3}
+{"trace_id": "r01649", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2713.0570790031925, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01650", "output": "login_issue", "raw_output": "login_issue", "latency_ms": 3036.3623060002283, "input_tokens": 16, "output_tokens": 2}
+{"trace_id": "r01651", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2824.350819999381, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01652", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 3095.545314998162, "input_tokens": 10, "output_tokens": 3}
+{"trace_id": "r01653", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2720.9772749993135, "input_tokens": 14, "output_tokens": 4}
+{"trace_id": "r01654", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2826.0407380003016, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01655", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2589.690036002139, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01656", "output": "login_issue", "raw_output": "login_issue", "latency_ms": 2848.460928998975, "input_tokens": 16, "output_tokens": 2}
+{"trace_id": "r01657", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2666.564412000298, "input_tokens": 12, "output_tokens": 3}
+{"trace_id": "r01658", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2911.115326998697, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01659", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2829.4659580024017, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01660", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2771.1609180005325, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r01760", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2730.6206350003777, "input_tokens": 20, "output_tokens": 3}
+{"trace_id": "r01761", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2662.0736889999534, "input_tokens": 19, "output_tokens": 3}
+{"trace_id": "r01762", "output": "KYC </s>", "raw_output": "KYC </s>", "latency_ms": 2543.345963997126, "input_tokens": 18, "output_tokens": 2}
+{"trace_id": "r01763", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2650.1815679985157, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01764", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2711.26193300006, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01765", "output": "kyc_verification", "raw_output": "kyc_verification", "latency_ms": 2991.8532720002986, "input_tokens": 16, "output_tokens": 4}
+{"trace_id": "r01766", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2762.139106001996, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01767", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2616.447934000462, "input_tokens": 12, "output_tokens": 3}
+{"trace_id": "r01768", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2756.6167219993076, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01769", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2907.26872599771, "input_tokens": 20, "output_tokens": 3}
+{"trace_id": "r01770", "output": "urgent </s>", "raw_output": "urgent </s>", "latency_ms": 2366.2649239995517, "input_tokens": 14, "output_tokens": 2}
+{"trace_id": "r01771", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2680.42757999865, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r01772", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2548.330983998312, "input_tokens": 17, "output_tokens": 4}
+{"trace_id": "r01773", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2679.2521370007307, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01774", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2637.0862380026665, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01775", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2978.797712003143, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01776", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2801.9992520021333, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01777", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2748.7330840012874, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01778", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2823.3669839974027, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01779", "output": "urgent </s>", "raw_output": "urgent </s>", "latency_ms": 2525.12046099946, "input_tokens": 18, "output_tokens": 2}
+{"trace_id": "r01840", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2877.389281999058, "input_tokens": 20, "output_tokens": 3}
+{"trace_id": "r01841", "output": "kyc_verification", "raw_output": "kyc_verification", "latency_ms": 3025.387262001459, "input_tokens": 16, "output_tokens": 4}
+{"trace_id": "r01842", "output": "CANCER ELIMINATION </s>", "raw_output": "CANCER ELIMINATION </s>", "latency_ms": 3720.1632040014374, "input_tokens": 17, "output_tokens": 5}
+{"trace_id": "r01843", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2690.444584997749, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01844", "output": "KYC verification </s>", "raw_output": "KYC verification </s>", "latency_ms": 2947.488219000661, "input_tokens": 17, "output_tokens": 5}
+{"trace_id": "r01845", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2783.686016999127, "input_tokens": 17, "output_tokens": 4}
+{"trace_id": "r01846", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2930.0297450026846, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01847", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3530.876533997798, "input_tokens": 12, "output_tokens": 5}
+{"trace_id": "r01848", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2929.5466559997294, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01849", "output": "KYC verification </s>", "raw_output": "KYC verification </s>", "latency_ms": 3098.926329999813, "input_tokens": 15, "output_tokens": 5}
+{"trace_id": "r01850", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2841.292151999369, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01851", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3661.3491809985135, "input_tokens": 14, "output_tokens": 5}
+{"trace_id": "r01852", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2631.1926189991937, "input_tokens": 16, "output_tokens": 4}
+{"trace_id": "r01853", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2690.3844690023107, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01854", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2792.778499002452, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01855", "output": "kyc </s>", "raw_output": "kyc </s>", "latency_ms": 2520.789436999621, "input_tokens": 16, "output_tokens": 2}
+{"trace_id": "r01856", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2609.8343529993144, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01857", "output": "kyc_verification", "raw_output": "kyc_verification", "latency_ms": 3228.116931000841, "input_tokens": 16, "output_tokens": 4}
+{"trace_id": "r01858", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2693.244018002588, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01859", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3032.66536099909, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01901", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2902.4913069988543, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01902", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3733.56962699836, "input_tokens": 15, "output_tokens": 5}
+{"trace_id": "r01903", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2956.786335002107, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01904", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3498.471128001256, "input_tokens": 11, "output_tokens": 5}
+{"trace_id": "r01905", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3417.5573049978993, "input_tokens": 15, "output_tokens": 5}
+{"trace_id": "r01906", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2631.1718990000372, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01907", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2649.1872249971493, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01908", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2744.053332000476, "input_tokens": 12, "output_tokens": 3}
+{"trace_id": "r01909", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3413.451085001725, "input_tokens": 15, "output_tokens": 5}
+{"trace_id": "r01910", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3319.5118049989105, "input_tokens": 16, "output_tokens": 5}
+{"trace_id": "r01911", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2611.1398920002102, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01912", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2509.4712909994996, "input_tokens": 10, "output_tokens": 3}
+{"trace_id": "r01913", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2501.8608559985296, "input_tokens": 12, "output_tokens": 3}
+{"trace_id": "r01914", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3357.4671339993074, "input_tokens": 15, "output_tokens": 5}
+{"trace_id": "r01915", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3340.32079300232, "input_tokens": 12, "output_tokens": 5}
+{"trace_id": "r01916", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3324.7688570008904, "input_tokens": 17, "output_tokens": 5}
+{"trace_id": "r01917", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2570.2685979995294, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01918", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3317.248811999889, "input_tokens": 14, "output_tokens": 5}
+{"trace_id": "r01919", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2662.534284998401, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01920", "output": "other </s>", "raw_output": "other </s>", "latency_ms": 2022.1103399999265, "input_tokens": 11, "output_tokens": 2}
+{"trace_id": "r01981", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 3085.999789997004, "input_tokens": 19, "output_tokens": 3}
+{"trace_id": "r01982", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2913.1147410007543, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01983", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2991.1407189974852, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01984", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2790.813817999151, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r01985", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2718.6793369983207, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r01986", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2851.5285270004824, "input_tokens": 20, "output_tokens": 4}
+{"trace_id": "r01987", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2823.3745170000475, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01988", "output": "delivery_issue </s>", "raw_output": "delivery_issue </s>", "latency_ms": 2879.9803529982455, "input_tokens": 13, "output_tokens": 4}
+{"trace_id": "r01989", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2768.2248199998867, "input_tokens": 19, "output_tokens": 3}
+{"trace_id": "r01990", "output": "urgent </s>", "raw_output": "urgent </s>", "latency_ms": 2397.478458002297, "input_tokens": 15, "output_tokens": 2}
+{"trace_id": "r01991", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2891.621077000309, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r01992", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3033.922677997907, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r01993", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2720.202110001992, "input_tokens": 16, "output_tokens": 4}
+{"trace_id": "r01994", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2986.4964580010565, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r01995", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2695.2031279979565, "input_tokens": 12, "output_tokens": 3}
+{"trace_id": "r01996", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2753.2222469999397, "input_tokens": 18, "output_tokens": 3}
+{"trace_id": "r01997", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3600.886669999454, "input_tokens": 17, "output_tokens": 5}
+{"trace_id": "r01998", "output": "urgent </s>", "raw_output": "urgent </s>", "latency_ms": 2459.3618390026677, "input_tokens": 16, "output_tokens": 2}
+{"trace_id": "r01999", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2812.8578169998946, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r02000", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2960.8081740007037, "input_tokens": 19, "output_tokens": 4}
+{"trace_id": "r02241", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2977.913118000288, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02242", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 3628.5952530015493, "input_tokens": 17, "output_tokens": 5}
+{"trace_id": "r02243", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2767.172887997731, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r02244", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2709.157167999365, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r02245", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3216.133813999477, "input_tokens": 12, "output_tokens": 3}
+{"trace_id": "r02246", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2888.144779997674, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02247", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2779.471383000782, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r02248", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2783.357227999659, "input_tokens": 12, "output_tokens": 3}
+{"trace_id": "r02249", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2728.88104699814, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r02250", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2918.175627000892, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r02251", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2635.8931850008958, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02252", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2685.525504002726, "input_tokens": 10, "output_tokens": 3}
+{"trace_id": "r02253", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2639.1869809995114, "input_tokens": 12, "output_tokens": 4}
+{"trace_id": "r02254", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2791.4732210010698, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r02255", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2721.855407999101, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r02256", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2803.8494710017403, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02257", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2674.7251199994935, "input_tokens": 11, "output_tokens": 3}
+{"trace_id": "r02258", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2812.977954999951, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02259", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2852.9293410028913, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02260", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2785.4034949996276, "input_tokens": 12, "output_tokens": 3}
+{"trace_id": "r02261", "output": "Network or recharge issue </s>", "raw_output": "Network or recharge issue </s>", "latency_ms": 2950.9129299985943, "input_tokens": 15, "output_tokens": 7}
+{"trace_id": "r02262", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2778.945203997864, "input_tokens": 17, "output_tokens": 3}
+{"trace_id": "r02263", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2878.2488769975316, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r02264", "output": "network_or_recharge_issue", "raw_output": "network_or_recharge_issue", "latency_ms": 3737.9639169994334, "input_tokens": 11, "output_tokens": 6}
+{"trace_id": "r02265", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 3017.9559959979088, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r02266", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2807.0629959984217, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r02267", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2642.455492998124, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r02268", "output": "network_or_recharge_issue", "raw_output": "network_or_recharge_issue", "latency_ms": 3527.7891969999473, "input_tokens": 9, "output_tokens": 6}
+{"trace_id": "r02269", "output": "Refund status </s>", "raw_output": "Refund status </s>", "latency_ms": 2477.712479998445, "input_tokens": 15, "output_tokens": 4}
+{"trace_id": "r02270", "output": "Network or recharge issue </s>", "raw_output": "Network or recharge issue </s>", "latency_ms": 2895.2049979998264, "input_tokens": 15, "output_tokens": 7}
+{"trace_id": "r02271", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2905.6937960012874, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02272", "output": "network_or_recharge_issue", "raw_output": "network_or_recharge_issue", "latency_ms": 3573.579300002166, "input_tokens": 11, "output_tokens": 6}
+{"trace_id": "r02273", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2595.9642449997773, "input_tokens": 15, "output_tokens": 4}
+{"trace_id": "r02274", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2762.190711997391, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r02275", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2875.833013000374, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r02276", "output": "network_or_recharge_issue", "raw_output": "network_or_recharge_issue", "latency_ms": 3697.2558470006334, "input_tokens": 16, "output_tokens": 6}
+{"trace_id": "r02277", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2759.423766998225, "input_tokens": 11, "output_tokens": 3}
+{"trace_id": "r02278", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2755.7049419992836, "input_tokens": 17, "output_tokens": 4}
+{"trace_id": "r02279", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2742.3485969993635, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r02280", "output": "feedback_or_other", "raw_output": "feedback_or_other", "latency_ms": 2850.681550997251, "input_tokens": 11, "output_tokens": 4}
+{"trace_id": "r02641", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2929.862701003003, "input_tokens": 19, "output_tokens": 3}
+{"trace_id": "r02642", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2895.7837050002126, "input_tokens": 19, "output_tokens": 3}
+{"trace_id": "r02643", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2767.1397250014707, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r02644", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2652.6485629983654, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r02645", "output": "urgent </s>", "raw_output": "urgent </s>", "latency_ms": 2607.07112000091, "input_tokens": 15, "output_tokens": 2}
+{"trace_id": "r02646", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3440.6710259972897, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02647", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 3177.199097000994, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02648", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2809.995313997206, "input_tokens": 11, "output_tokens": 3}
+{"trace_id": "r02649", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2861.1047089980275, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02650", "output": "payement_failed </s>", "raw_output": "payement_failed </s>", "latency_ms": 3387.1759480025503, "input_tokens": 17, "output_tokens": 5}
+{"trace_id": "r02651", "output": "Refund </s>", "raw_output": "Refund </s>", "latency_ms": 2585.140249997494, "input_tokens": 15, "output_tokens": 2}
+{"trace_id": "r02652", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3117.470114000753, "input_tokens": 12, "output_tokens": 3}
+{"trace_id": "r02653", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 3176.5827119997994, "input_tokens": 15, "output_tokens": 4}
+{"trace_id": "r02654", "output": "payement_failed </s>", "raw_output": "payement_failed </s>", "latency_ms": 3332.613532002142, "input_tokens": 16, "output_tokens": 5}
+{"trace_id": "r02655", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2929.5892099980847, "input_tokens": 15, "output_tokens": 3}
+{"trace_id": "r02656", "output": "urgent </s>", "raw_output": "urgent </s>", "latency_ms": 2224.0846259992395, "input_tokens": 16, "output_tokens": 2}
+{"trace_id": "r02657", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2656.7777689997456, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r02658", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3204.967685000156, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02659", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3552.82531299963, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r02660", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3328.476712998963, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02800", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 2907.8030489981757, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02801", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2966.1704570025904, "input_tokens": 13, "output_tokens": 4}
+{"trace_id": "r02802", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2975.521996999305, "input_tokens": 16, "output_tokens": 4}
+{"trace_id": "r02803", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 3173.9980909987935, "input_tokens": 9, "output_tokens": 3}
+{"trace_id": "r02804", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2940.90273600159, "input_tokens": 15, "output_tokens": 4}
+{"trace_id": "r02805", "output": "delivery-update </s>", "raw_output": "delivery-update </s>", "latency_ms": 2847.1569049979735, "input_tokens": 14, "output_tokens": 5}
+{"trace_id": "r02806", "output": "delivery_service </s>", "raw_output": "delivery_service </s>", "latency_ms": 2973.6331410022103, "input_tokens": 14, "output_tokens": 5}
+{"trace_id": "r02807", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2850.89901000174, "input_tokens": 13, "output_tokens": 4}
+{"trace_id": "r02808", "output": "delivery-smooth </s>", "raw_output": "delivery-smooth </s>", "latency_ms": 3015.9942930004036, "input_tokens": 12, "output_tokens": 5}
+{"trace_id": "r02809", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2815.422445997683, "input_tokens": 14, "output_tokens": 3}
+{"trace_id": "r02810", "output": "delivery_success </s>", "raw_output": "delivery_success </s>", "latency_ms": 2641.813138001453, "input_tokens": 11, "output_tokens": 5}
+{"trace_id": "r02811", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2761.0263230017154, "input_tokens": 15, "output_tokens": 4}
+{"trace_id": "r02812", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2766.444794997369, "input_tokens": 16, "output_tokens": 3}
+{"trace_id": "r02813", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2643.243896000058, "input_tokens": 16, "output_tokens": 4}
+{"trace_id": "r02814", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 2633.082526997896, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r02815", "output": "feedback </s>", "raw_output": "feedback </s>", "latency_ms": 2102.542649001407, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r02816", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2767.922257000464, "input_tokens": 15, "output_tokens": 4}
+{"trace_id": "r02817", "output": "delivery </s>", "raw_output": "delivery </s>", "latency_ms": 2188.0020040007366, "input_tokens": 13, "output_tokens": 3}
+{"trace_id": "r02818", "output": "refund_status", "raw_output": "refund_status", "latency_ms": 2725.269472000946, "input_tokens": 10, "output_tokens": 3}
+{"trace_id": "r02819", "output": "Cancel Order </s>", "raw_output": "Cancel Order </s>", "latency_ms": 2635.138747002202, "input_tokens": 16, "output_tokens": 4}

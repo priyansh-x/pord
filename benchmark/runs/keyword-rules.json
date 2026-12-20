@@ -1,0 +1,16 @@
+{
+  "where": "local CPU",
+  "hardware": "local CPU",
+  "provider": "local_rules",
+  "model_revision": "examples/hinglish-support/candidates.yaml",
+  "precision": "not applicable",
+  "date": "2026-12-20",
+  "local_or_hosted": "local",
+  "max_output_tokens": "not applicable",
+  "cost_basis": "local rules, zero token price",
+  "raw_output_note": "The saved run stored the parsed output only. raw_output repeats that saved output.",
+  "libraries": "saved pord run, package versions not recorded in the run file",
+  "id": "keyword-rules",
+  "source": "saved run keyword-rules.json",
+  "n": 300
+}
