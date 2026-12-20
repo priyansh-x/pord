@@ -17,7 +17,7 @@ from pord.suggest import suggest_evals, suggest_tasks
 from pord.provenance import summarise
 from pord.redact import redact_trace
 from pord.rollout import approve_stage, rollback
-from pord.split import assert_no_leakage, make_split
+from pord.split import assert_no_leakage, make_split, split_from_tag
 from pord.store import read_json, read_jsonl, read_yaml, write_json, write_jsonl, write_yaml
 from pord.tasks import assign_task
 from pord.train import prepare_training, run_lora
@@ -100,29 +100,43 @@ def labels(task_id: str = typer.Option(..., "--task"), source: Path = typer.Opti
 def split(
     task_id: str = typer.Option(..., "--task"),
     seed: int = typer.Option(7, "--seed"),
+    from_tag: str | None = typer.Option(None, "--from-tag"),
     project: Path | None = typer.Option(None, "--project"),
 ) -> None:
     """Create train, validation, and held-out splits."""
     root = _project(project)
     folder = task_dir(root, task_id)
     traces = read_jsonl(folder / "traces.jsonl")
-    result = make_split(traces, seed=seed)
+    if from_tag:
+        result = split_from_tag(traces, from_tag)
+    else:
+        result = make_split(traces, seed=seed)
     assert_no_leakage(traces, result)
     write_json(folder / "split.json", result)
     typer.echo(json.dumps({"counts": result["counts"], "warnings": result["warnings"]}, indent=2))
 
 
 @app.command()
-def baseline(task_id: str = typer.Option(..., "--task"), project: Path | None = typer.Option(None, "--project")) -> None:
-    """Score the recorded current-model outputs on the held-out set."""
+def baseline(
+    task_id: str = typer.Option(..., "--task"),
+    config: Path | None = typer.Option(None, "--config"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Score the current model. Use recorded log outputs, or call a configured endpoint."""
     root = _project(project)
-    candidate = {
-        "id": "baseline",
-        "type": "baseline",
-        "provider": "recorded",
-        "model": _majority_model(read_jsonl(task_dir(root, task_id) / "traces.jsonl")),
-        "price_model": _majority_model(read_jsonl(task_dir(root, task_id) / "traces.jsonl")),
-    }
+    if config:
+        candidate = read_yaml(config)
+        candidate["id"] = "baseline"
+        candidate.setdefault("type", "baseline")
+    else:
+        model = _majority_model(read_jsonl(task_dir(root, task_id) / "traces.jsonl"))
+        candidate = {
+            "id": "baseline",
+            "type": "baseline",
+            "provider": "recorded",
+            "model": model,
+            "price_model": model,
+        }
     run = _run_candidate(root, task_id, candidate)
     typer.echo(f"Baseline quality {run['quality']['mean']:.3f} on {run['n']} held-out examples")
 

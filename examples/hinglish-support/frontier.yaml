@@ -1,0 +1,24 @@
+id: baseline
+type: baseline
+provider: openai_compatible
+base_url: https://generativelanguage.googleapis.com/v1beta/openai
+model: gemini-3.5-flash-lite
+api_key_env: GEMINI_API_KEY
+price_model: gemini-3.5-flash-lite
+temperature: 0
+max_tokens: 64
+retries: 6
+timeout_s: 90
+min_interval_s: 6.5
+system_prompt: "Classify the customer support message. Reply with exactly one of these labels and nothing else: payment_failed, refund_status, order_delay, wrong_or_damaged_item, cancel_order, login_issue, kyc_verification, network_or_recharge_issue, billing_dispute, feedback_or_other."
+allowed_values:
+- payment_failed
+- refund_status
+- order_delay
+- wrong_or_damaged_item
+- cancel_order
+- login_issue
+- kyc_verification
+- network_or_recharge_issue
+- billing_dispute
+- feedback_or_other

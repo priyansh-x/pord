@@ -83,6 +83,34 @@ def make_split(
     }
 
 
+def split_from_tag(traces: list[dict[str, Any]], field: str, min_language_n: int = 20) -> dict[str, Any]:
+    """Use a split already published with the data. `test` is stored as held-out."""
+    names = {"train": "train", "validation": "validation", "test": "heldout", "heldout": "heldout"}
+    splits = {"train": [], "validation": [], "heldout": [], "challenge": []}
+    missing = 0
+    for trace in traces:
+        raw = str((trace.get("tags") or {}).get(field) or "")
+        target = names.get(raw)
+        if target is None:
+            missing += 1
+            continue
+        splits[target].append(trace["id"])
+    if missing:
+        raise ValueError(f"{missing} traces have no usable {field} tag")
+    if not splits["heldout"]:
+        raise ValueError("Published split has no held-out examples")
+    warnings = _warnings(traces, splits, min_language_n)
+    warnings.append(f"Split was taken from the published {field} field, not from pord's seeded split.")
+    return {
+        "seed": None,
+        "grouping": f"published tag {field}",
+        "splits": splits,
+        "counts": {name: len(ids) for name, ids in splits.items()},
+        "counts_by_language": _counts_by_language(traces, splits),
+        "warnings": warnings,
+    }
+
+
 def assert_no_leakage(traces: list[dict[str, Any]], split: dict[str, Any]) -> None:
     id_to_group = {trace["id"]: group_key(trace) for trace in traces}
     seen: dict[str, str] = {}

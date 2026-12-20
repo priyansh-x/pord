@@ -8,3 +8,5 @@ build/
 .env
 .pord-secrets
 examples/ticket-classification/.pord-demo/
+examples/hinglish-support/data/
+examples/hinglish-support/.pord-run/

@@ -1,0 +1,101 @@
+candidates:
+- id: keyword-rules
+  type: prompt_variant
+  provider: local_rules
+  model: local-rules
+  price_model: local-rules
+  licence: local rules written for this public practice set
+  default_label: feedback_or_other
+  rules:
+    payment_failed:
+    - payment fail
+    - payment failed
+    - transaction fail
+    - upi
+    - declined
+    - unsuccessful
+    - bhugtan
+    - भुगतान
+    refund_status:
+    - refund
+    - paisa wapas
+    - वापस
+    order_delay:
+    - deliver nahi
+    - not delivered
+    - late
+    - delay
+    - abhi tak
+    - डिलीवर
+    wrong_or_damaged_item:
+    - damaged
+    - wrong item
+    - broken
+    - टूटा
+    - galat
+    cancel_order:
+    - cancel
+    - रद्द
+    login_issue:
+    - login
+    - password
+    - otp
+    - sign in
+    - लॉगिन
+    kyc_verification:
+    - kyc
+    - verification
+    - aadhaar
+    - pan card
+    network_or_recharge_issue:
+    - recharge
+    - network
+    - sim
+    - data pack
+    billing_dispute:
+    - charged twice
+    - billing
+    - invoice
+    - extra charge
+    - बिल
+- id: smollm-local
+  type: existing_model
+  provider: local_hf
+  model: HuggingFaceTB/SmolLM2-135M-Instruct
+  hosting: self_hosted
+  utilisation: 0.5
+  max_new_tokens: 16
+  licence: Apache-2.0
+  system_prompt: "Classify the customer support message. Reply with exactly one of these labels and nothing else: payment_failed, refund_status, order_delay, wrong_or_damaged_item, cancel_order, login_issue, kyc_verification, network_or_recharge_issue, billing_dispute, feedback_or_other."
+  allowed_values:
+  - payment_failed
+  - refund_status
+  - order_delay
+  - wrong_or_damaged_item
+  - cancel_order
+  - login_issue
+  - kyc_verification
+  - network_or_recharge_issue
+  - billing_dispute
+  - feedback_or_other
+- id: smollm-lora
+  type: trained
+  provider: local_hf
+  model: HuggingFaceTB/SmolLM2-135M-Instruct
+  adapter: tasks/support-intent/training/adapter
+  hosting: self_hosted
+  utilisation: 0.5
+  max_new_tokens: 16
+  licence: Apache-2.0 base model, adapter trained on the public synthetic labels
+  system_prompt: "Classify the customer support message. Reply with exactly one of these labels and nothing else: payment_failed, refund_status, order_delay, wrong_or_damaged_item, cancel_order, login_issue, kyc_verification, network_or_recharge_issue, billing_dispute, feedback_or_other."
+  allowed_values:
+  - payment_failed
+  - refund_status
+  - order_delay
+  - wrong_or_damaged_item
+  - cancel_order
+  - login_issue
+  - kyc_verification
+  - network_or_recharge_issue
+  - billing_dispute
+  - feedback_or_other

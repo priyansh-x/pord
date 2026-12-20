@@ -20,6 +20,14 @@ python3 -m pip install -e ".[train]"
 
 The example uses synthetic support-ticket logs in English, Hindi, and Hinglish. The cheaper candidates in that example are local rule classifiers, so the loop can run without a GPU or an API key.
 
+A second practice set uses the public synthetic dataset `Sachin-099/hinglish-support-intents-india`. It is labelled support text, and it is not a real startup export. Download it, then score a live model when `GEMINI_API_KEY` is in `.pord-secrets`:
+
+```bash
+python3 examples/hinglish-support/fetch.py
+```
+
+See `examples/hinglish-support/ATTRIBUTION.md`.
+
 ```bash
 pord demo --path /tmp/pord-demo
 ```
@@ -38,6 +46,12 @@ pord labels --task ticket-classification --from labels.csv
 pord split --task ticket-classification --seed 7
 pord baseline --task ticket-classification
 pord candidates --task ticket-classification --config candidates.yaml
+```
+
+If the export has labels but no model outputs, score the current model live:
+
+```bash
+pord baseline --task ticket-classification --config frontier.yaml
 pord report --task ticket-classification
 pord suggest-tasks
 pord suggest-evals --task ticket-classification

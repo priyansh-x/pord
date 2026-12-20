@@ -1,0 +1,12 @@
+fields:
+  id: id
+  input: text
+  output: intent
+  conversation_id: scenario_id
+defaults:
+  output_source: human_label
+  currency: USD
+tags:
+  route: route
+  split: published_split
+  domain: domain
