@@ -27,25 +27,11 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+  <canvas id="hero-dots" aria-hidden="true"></canvas>
   <div class="hero-in">
-    <div class="hero-copy">
-      <p class="kicker"><span class="live"></span>For AI startups building for India</p>
-      <h1>You rent the intelligence your product runs on.<span>pord proves when you can own it.</span></h1>
-      <p class="lede">pord reads your AI logs, tests cheaper and self-trained models on your own traffic in English, Hindi and Hinglish, and hands you a model you run yourself, with a one-command rollback.</p>
-      <div class="actions">
-        <a class="btn btn-hazard" href="#story">See how it works</a>
-        <button class="cmd" data-copy="pord demo --path ./pord-demo" aria-label="Copy demo command"><b>$</b> pord demo <em>Copy</em></button>
-      </div>
-    </div>
-    <figure class="hero-art">
-      <canvas id="hero-dots" aria-hidden="true"></canvas>
-      <figcaption class="phases" aria-hidden="true">
-        <span data-p="0" class="on">Rented</span><span data-p="1">Proved</span><span data-p="2">Owned</span>
-      </figcaption>
-    </figure>
-  </div>
-  <div class="hero-foot">
-    <span>Runs on your machine</span><span>No account</span><span>No telemetry</span><span>Costs in rupees</span><span>Quality per language</span>
+    <h1>Own your intelligence.<span>Stop renting it.</span></h1>
+    <a class="btn btn-hazard" href="#problem">See why</a>
   </div>
 </section>
 
@@ -154,18 +140,13 @@
 </section>
 
 <!-- ============ THE LOOP ============ -->
-<section class="loop" id="loop">
-  <div class="wrap">
-    <div class="head">
-      <h2>Five steps, one task at a time, all on your machine.</h2>
-      <p>Every step writes plain files you can read, diff and version. Nothing changes in production until a person approves it.</p>
+<section class="flow" id="loop">
+  <div class="flow-pin">
+    <div class="flow-head wrap">
+      <h2>How pord works</h2>
+      <ol class="flow-rail" id="flow-rail"></ol>
     </div>
-    <ol class="steps" id="steps"></ol>
-    <div class="term">
-      <div class="term-bar"><i></i><i></i><i></i><em>~/support-bot</em></div>
-      <pre id="term-body"></pre>
-      <p class="term-note">Output abridged from the demo task.</p>
-    </div>
+    <div class="flow-track" id="flow-track"></div>
   </div>
 </section>
 
@@ -175,7 +156,6 @@
     <div class="head">
       <h2>Sometimes the answer is "do not switch". pord says so.</h2>
       <p>This is pord's own report from a run on 300 held-out support tickets in English, Hindi and Hinglish, from a public synthetic dataset. No cheaper candidate came close, and the report says that plainly instead of hiding it in an average.</p>
-      <p class="fine">A tool that always recommends switching is selling something. pord's job is the truth about your task.</p>
     </div>
     <div class="report">
       <div class="report-top">
@@ -249,8 +229,8 @@
 <section class="close">
   <canvas id="close-dots" aria-hidden="true"></canvas>
   <div class="wrap close-in">
-    <h2>Own your intelligence.</h2>
-    <p>Keep renting frontier models for your hardest problems. Own the rest.</p>
+    <h2>Keep renting for your hardest problems. Own the rest.</h2>
+    <div class="actions"><a class="btn btn-hazard" href="#start">Run pord on your logs</a></div>
   </div>
 </section>
 </main>
@@ -258,7 +238,7 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <a class="logo" href="#top">pord<i></i></a>
-    <span>Local-first model ownership for AI startups. Built in India.</span>
+    <span>Local-first. Built in India.</span>
     <a href="https://github.com/priyansh-x/pord">GitHub</a>
   </div>
 </footer>

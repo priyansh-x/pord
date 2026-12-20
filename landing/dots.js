@@ -50,7 +50,7 @@
       const { base, acc } = pixels(this.w, this.h, draw);
       const nb = base.length / 2, na = acc.length / 2, tot = nb + na || 1;
       const n = Math.round(this.o.count * Math.min(1.4, Math.max(.5, this.w / 600)));
-      while (this.p.length < n) this.p.push({ x: Math.random() * this.w, y: Math.random() * this.h, vx: 0, vy: 0, z: Math.random(), s: Math.random() * 6.28, a: 0 });
+      while (this.p.length < n) this.p.push({ x: Math.random() * this.w, y: Math.random() * this.h, vx: 0, vy: 0, z: Math.random(), s: Math.random() * 6.28, a: 0, ox: Math.random() * 2 - 1, oy: Math.random() * 1.6 - .3 });
       this.p.length = n;
       for (const d of this.p) {
         if (Math.random() < this.o.ambient || tot < 2) {
@@ -72,12 +72,12 @@
     frame(t) {
       const g = this.g, R = 80, o = this.o;
       g.clearRect(0, 0, this.w, this.h);
-      const time = (t || 0) * .001;
+      const time = (t || 0) * .001, sc = this.scatter || 0, far = this.h * .7 * sc * sc;
       const cb = `rgba(${o.color},`, ca = `rgba(${o.accent},`;
       for (const d of this.p) {
         const wob = 1.4 * d.z;
-        const tx = d.tx + Math.sin(time * .9 + d.s + d.ty * .015) * wob;
-        const ty = d.ty + Math.cos(time * .7 + d.s + d.tx * .015) * wob;
+        const tx = d.tx + Math.sin(time * .9 + d.s + d.ty * .015) * wob + d.ox * far * (.4 + d.z);
+        const ty = d.ty + Math.cos(time * .7 + d.s + d.tx * .015) * wob + d.oy * far * (.4 + d.z);
         let ax = (tx - d.x) * .045, ay = (ty - d.y) * .045;
         const dx = d.x - this.mx, dy = d.y - this.my, q = dx * dx + dy * dy;
         if (q < R * R && q > .01) { const dist = Math.sqrt(q), f = (1 - dist / R) * 5; ax += dx / dist * f; ay += dy / dist * f; }
@@ -85,7 +85,7 @@
         d.x += d.vx; d.y += d.vy;
         d.a += (d.ta - d.a) * .06;
         const sz = .7 + d.z * 1.15;
-        g.fillStyle = (d.acc ? ca : cb) + (d.a * (.35 + .65 * d.z)).toFixed(3) + ')';
+        g.fillStyle = (d.acc ? ca : cb) + (d.a * (.35 + .65 * d.z) * (1 - sc * .8)).toFixed(3) + ')';
         g.fillRect(d.x, d.y, sz, sz);
       }
     }
@@ -135,6 +135,13 @@
         g.fillRect(cx - b / 2 - len, cy + o, len, pin); g.fillRect(cx + b / 2, cy + o, len, pin);
       }
       g.fillStyle = A; g.fillRect(cx - b * .23, cy - b * .23, b * .46, b * .46);
+    },
+    heroWord(g, w, h) {
+      const s = Math.min(w * .34, h * .44);
+      g.fillStyle = K; g.font = `600 ${s}px Geist, system-ui, sans-serif`; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+      const tw = g.measureText('pord').width, dot = s * .075, x = (w - tw - dot * 3) / 2, y = h * (w < 700 ? .42 : .5);
+      g.fillText('pord', x, y);
+      g.fillStyle = A; g.beginPath(); g.arc(x + tw + dot * 1.4, y - dot, dot, 0, 6.283); g.fill();
     },
     word(g, w, h) {
       const s = Math.min(w * .42, h * .9);
