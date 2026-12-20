@@ -86,6 +86,27 @@ Price table date: 2026-12-20. USD/INR: 92.23.
     - en confusion: billing_dispute->cancel_order 1, billing_dispute->refund_status 3, billing_dispute->wrong_or_damaged_item 4, billing_dispute->(invalid) 1, cancel_order->refund_status 1, cancel_order->wrong_or_damaged_item 7, feedback_or_other->billing_dispute 1, feedback_or_other->order_delay 5
     - hi confusion: billing_dispute->refund_status 2, billing_dispute->wrong_or_damaged_item 3, cancel_order->refund_status 2, cancel_order->wrong_or_damaged_item 6, feedback_or_other->refund_status 2, feedback_or_other->wrong_or_damaged_item 1, kyc_verification->feedback_or_other 1, kyc_verification->refund_status 3
     - hinglish confusion: billing_dispute->refund_status 2, billing_dispute->wrong_or_damaged_item 3, cancel_order->refund_status 1, cancel_order->wrong_or_damaged_item 4, feedback_or_other->order_delay 1, kyc_verification->payment_failed 1, kyc_verification->wrong_or_damaged_item 8, login_issue->wrong_or_damaged_item 12
+- qwen-1.5b: quality 0.768 (95% interval 0.729 to 0.813), n=300, cost INR 35.5556/1k, latency p50 975.56 ms
+  - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - en: 0.785 on 142 examples (0.724 to 0.831)
+  - hi: 0.600 on 60 examples (0.487 to 0.700)
+  - hinglish: 0.847 on 98 examples (0.778 to 0.901)
+  - paired quality difference versus baseline: -0.172 (-0.213 to -0.126) on 300 examples
+  - classification accuracy 0.693 on 300 labelled examples
+    - billing_dispute: precision 0.143, recall 0.050, support 20
+    - cancel_order: precision 1.000, recall 0.700, support 40
+    - feedback_or_other: precision 0.857, recall 0.300, support 20
+    - kyc_verification: precision 0.960, recall 0.600, support 40
+    - login_issue: precision 0.875, recall 0.875, support 40
+    - network_or_recharge_issue: precision 0.926, recall 0.625, support 40
+    - order_delay: precision 0.457, recall 0.800, support 20
+    - payment_failed: precision 0.309, recall 0.850, support 20
+    - refund_status: precision 0.667, recall 0.800, support 20
+    - wrong_or_damaged_item: precision 0.800, recall 1.000, support 40
+    - (invalid): precision 0.000, recall 0.000, support 0
+    - en confusion: billing_dispute->payment_failed 7, billing_dispute->refund_status 2, cancel_order->order_delay 3, feedback_or_other->network_or_recharge_issue 1, feedback_or_other->order_delay 3, feedback_or_other->wrong_or_damaged_item 4, feedback_or_other->(invalid) 2, kyc_verification->login_issue 2
+    - hi confusion: billing_dispute->login_issue 1, billing_dispute->payment_failed 4, cancel_order->order_delay 1, cancel_order->refund_status 4, cancel_order->wrong_or_damaged_item 1, feedback_or_other->billing_dispute 1, feedback_or_other->order_delay 1, feedback_or_other->payment_failed 1
+    - hinglish confusion: billing_dispute->payment_failed 5, cancel_order->order_delay 2, cancel_order->wrong_or_damaged_item 1, feedback_or_other->order_delay 1, kyc_verification->feedback_or_other 1, kyc_verification->login_issue 1, kyc_verification->payment_failed 3, login_issue->kyc_verification 1
 - smollm-local: quality 0.017 (95% interval 0.006 to 0.031), n=300, cost INR 35.5556/1k, latency p50 325.71 ms
   - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
   - en: 0.019 on 142 examples (0.004 to 0.044)
@@ -134,6 +155,7 @@ Price table date: 2026-12-20. USD/INR: 92.23.
 - bharat-tiny-v2 did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - keyword-rules did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance
 - qwen-0.5b did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
+- qwen-1.5b did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - smollm-local did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - smollm-lora did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 
@@ -144,6 +166,7 @@ Price table date: 2026-12-20. USD/INR: 92.23.
 - The free Gemini Helium quota on this key was 20 requests per day, so the held-out baseline used gemini-3.5-flash-lite.
 - Language labels are heuristic-v0. Self-hosted costs use the default GPU price table, not a measured bill.
 - Qwen2.5-0.5B-Instruct and Bharat-Tiny-LLM-v2 were scored on CPU. Bharat-Tiny-LLM-v2 often replied with free text instead of one allowed label.
+- Qwen2.5-1.5B-Instruct was also scored on CPU.
 
 ## Rollout plan
 

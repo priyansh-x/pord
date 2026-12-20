@@ -99,6 +99,27 @@ candidates:
   - network_or_recharge_issue
   - billing_dispute
   - feedback_or_other
+- id: qwen-1.5b
+  type: existing_model
+  provider: local_hf
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  hosting: self_hosted
+  utilisation: 0.5
+  max_new_tokens: 16
+  dtype: float32
+  licence: Apache-2.0
+  system_prompt: "Classify the customer support message. Reply with exactly one of these labels and nothing else: payment_failed, refund_status, order_delay, wrong_or_damaged_item, cancel_order, login_issue, kyc_verification, network_or_recharge_issue, billing_dispute, feedback_or_other."
+  allowed_values:
+  - payment_failed
+  - refund_status
+  - order_delay
+  - wrong_or_damaged_item
+  - cancel_order
+  - login_issue
+  - kyc_verification
+  - network_or_recharge_issue
+  - billing_dispute
+  - feedback_or_other
 - id: bharat-tiny-v2
   type: existing_model
   provider: local_hf
