@@ -42,6 +42,10 @@ pord demo --path /tmp/pord-demo
 
 The report is written to `/tmp/pord-demo/tasks/ticket-classification/reports/report.md`.
 
+## Pilot path
+
+For one startup pilot, follow `docs/pilot.md`. The logs stay on the startup's machine. A report that says do not switch is a completed pilot.
+
 ## Run it on your own logs
 
 ```bash

@@ -1,0 +1,176 @@
+# Pilot path
+
+This is the path for one validation pilot. One startup, one repeated task, one report. The logs stay on the startup's machine.
+
+A pilot answers four questions:
+
+1. Does this startup have a repeated task with enough held-out examples to compare models?
+2. Can pord score the current model and at least one cheaper option on the same examples?
+3. Does the report give a decision the engineer can explain: switch, or do not switch?
+4. If a candidate passes, can the startup export a bundle and smoke-test it locally?
+
+A do-not-switch result is a completed pilot. The pilot fails only when the data, the labels, or the run cannot support a decision.
+
+## What the startup brings
+
+- A JSONL or CSV export of one task. Each row needs an input and, if the current model already answered, that output.
+- The name of the current model, and a price the startup actually pays, or permission to use the editable price table as a starting estimate.
+- A definition of a good answer. For classification, that is the allowed labels and a human label on the held-out examples.
+- The intended use: commercial or research. A commercial pilot blocks a candidate whose licence does not allow that use.
+- Where each candidate is allowed to run. A local model keeps the text on the machine. A hosted candidate sends the task input to that provider.
+
+If the export has no human labels, the pilot includes a labelling pass. A person labels the held-out examples, or a sample large enough to score. Model-written labels cannot support a switch until a human sample of at least 20 agrees at least 90 percent.
+
+## What stays local
+
+Pord writes only inside the project folder. It sends task text over the network only when the baseline or a candidate is configured to call an endpoint. `pord offline on` refuses those calls. API keys stay in `.pord-secrets` or the environment, and that file stays out of git.
+
+Show this on the call by running the import and the report with the network off, when the baseline outputs are already in the export.
+
+## Before the call
+
+Install pord on the machine that holds the export:
+
+```bash
+python3 -m pip install -e .
+```
+
+Agree the task in one sentence, for example: "Classify a support message into one intent." Agree the languages that matter. Agree that the held-out examples will not be used to train or to pick the winner early.
+
+Copy the price table into the project and edit it before anyone treats a rupee figure as a decision:
+
+```bash
+pord init ./pilot --name pilot
+cd ./pilot
+```
+
+`pord init` writes `prices.yaml` from the default table. Those defaults are not a live quote.
+
+## The run
+
+Map the export fields, then import:
+
+```bash
+pord import logs.jsonl --map mapping.yaml
+pord task --id support-intent --tag route=classify
+pord profile --task support-intent
+```
+
+`mapping.yaml` names the columns. A minimal map looks like this:
+
+```yaml
+fields:
+  id: id
+  input: text
+  output: answer
+defaults:
+  output_source: frontier_output
+  currency: USD
+tags:
+  route: route
+```
+
+Record where the rows and labels came from:
+
+```bash
+pord provenance --task support-intent --rows real --labels human --licence "startup export" --source "pilot logs"
+```
+
+Import labels, write the eval checks, and split:
+
+```bash
+pord labels --task support-intent --from labels.csv
+pord split --task support-intent --seed 7
+```
+
+`labels.csv` needs `trace_id` and `value`. If the export already marks a published split, use `pord split --task support-intent --from-tag split`. Keep conversations and near-duplicate inputs in one split. The split command checks that.
+
+Score the current model. If the export already contains its outputs:
+
+```bash
+pord baseline --task support-intent
+```
+
+If the export has inputs and labels but no outputs, score the current model through its endpoint:
+
+```bash
+pord baseline --task support-intent --config frontier.yaml
+```
+
+Score the cheaper candidates on the same held-out examples:
+
+```bash
+pord candidates --task support-intent --config candidates.yaml
+```
+
+Start with the cheapest options: a prompt or format change, then an existing small model. Train only if those miss and the training rows are allowed. A GPU run done on another machine can be brought back with `pord import-run`.
+
+If the startup has a real GPU quote, record it before the report:
+
+```bash
+pord serving-cost --task support-intent --hourly-inr 80 --requests-per-second 4 --utilisation 0.5
+```
+
+Write the report:
+
+```bash
+pord report --task support-intent
+```
+
+The report is `tasks/support-intent/reports/report.md`.
+
+## How to read the result with the startup
+
+Read the first line first. It says switch, or do not switch.
+
+Then check, in this order:
+
+1. Held-out size, and whether each language that matters has at least 20 examples.
+2. Quality and must-pass rate against the current model, including the uncertainty interval.
+3. Cost per 1,000 requests in rupees, and whether that cost came from the price table, a serving quote, or measured latency.
+4. Which labels the candidate still loses.
+5. Licence and provenance. A restricted licence or unchecked model labels block a switch.
+6. The recommendation reasons. A quality win with a higher cost is a do-not-switch.
+
+Ask the engineer whether the failures are acceptable for this task. The report does not replace that judgement.
+
+## If the report says do not switch
+
+Stop. Keep the current model. Write down why: quality, a language, cost, licence, or labels. That record is the pilot result.
+
+A cascade proposal in the report is a hypothesis. Weak labels chosen on the same held-out set have to be rechecked on new examples before anyone uses the cascade.
+
+## If the report says switch
+
+Export only the candidate named in the recommendation, then smoke-test the bundle:
+
+```bash
+pord bundle export --task support-intent --candidate <candidate-id>
+pord bundle smoke --task support-intent --bundle bundles/support-intent-<candidate-id>
+```
+
+The bundle holds the candidate config, prompt, eval suite, held-out summary, provenance summary, licence notes, and the report. It does not include customer examples.
+
+A pass is permission to plan a rollout. It is not permission to move live traffic. The rollout stays staged: shadow, then a small share, then more, with the current model kept as fallback. A person records each approval. The pilot can stop at the bundle and the smoke test.
+
+## What to record after the pilot
+
+- The task, the current model, and the held-out size.
+- Whether the startup could produce labels.
+- The recommendation and the reason.
+- Whether cost, data location, or both were the reason they cared.
+- Whether they would run a second task.
+
+These notes are for the validation decision. They stay with the startup unless the startup chooses to share the report.
+
+## What this pilot does not do
+
+- It does not upload the export.
+- It does not change production traffic.
+- It does not treat a public practice set as the startup's result.
+- It does not claim a self-hosted model is cheaper until the cost line uses the startup's own quote or a measured serving cost.
+- It does not cover voice.
+
+## Practice sets
+
+The repository includes public practice sets for learning the commands. `examples/hinglish-support` is synthetic. `examples/sentimix-hinglish` is a real public tweet set. Neither one is a pilot. The SentiMix baseline is a separate run, after the free daily quota resets. A pilot uses the startup's own export.

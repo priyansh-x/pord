@@ -6,3 +6,4 @@
 - [decisions.md](decisions.md): working defaults for this build.
 - [network.md](network.md): every network call the tool can make.
 - [benchmark.md](benchmark.md): the first public benchmark design.
+- [pilot.md](pilot.md): the path for one startup pilot, from export to report.
