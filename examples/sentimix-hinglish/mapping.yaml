@@ -1,0 +1,14 @@
+fields:
+  id: id
+  input: text
+  output: sentiment
+  language: language
+defaults:
+  output_source: human_label
+  currency: USD
+  language_method: sentimix-token-tags
+  language_confidence: 1
+  language_reason: word-level Hin and Eng tags published with the tweet
+tags:
+  route: route
+  split: published_split

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import random
 from collections import defaultdict
 from typing import Any
@@ -49,23 +50,69 @@ def assign_groups(traces: list[dict[str, Any]], near_duplicate: float = 0.9) -> 
             continue
         seen_roots.add(root)
         representatives.append(trace["id"])
-    for index, left_id in enumerate(representatives):
-        left_tokens = set(_normalised(by_id[left_id]).split())
-        if not left_tokens:
-            continue
-        for right_id in representatives[index + 1 :]:
-            right_tokens = set(_normalised(by_id[right_id]).split())
-            if not right_tokens:
-                continue
-            overlap = len(left_tokens & right_tokens) / len(left_tokens | right_tokens)
-            if overlap >= near_duplicate:
-                union(left_id, right_id)
+    token_sets = {
+        trace_id: set(_normalised(by_id[trace_id]).split())
+        for trace_id in representatives
+    }
+    for left_id, right_id in _near_duplicate_pairs(representatives, token_sets, near_duplicate):
+        union(left_id, right_id)
 
     groups = {}
     for trace in traces:
         root = find(trace["id"])
         groups[trace["id"]] = group_key(by_id[root])
     return groups
+
+
+def _near_duplicate_pairs(
+    trace_ids: list[str],
+    token_sets: dict[str, set[str]],
+    threshold: float,
+) -> list[tuple[str, str]]:
+    """Return near-duplicate pairs. Prefix filtering keeps the same pairs as a full comparison."""
+    frequency: dict[str, int] = defaultdict(int)
+    for tokens in token_sets.values():
+        for token in tokens:
+            frequency[token] += 1
+    order = sorted(frequency, key=lambda token: (frequency[token], token))
+    rank = {token: index for index, token in enumerate(order)}
+    prefixes: dict[str, list[str]] = {}
+    index: dict[str, list[str]] = defaultdict(list)
+    for trace_id in trace_ids:
+        tokens = token_sets[trace_id]
+        if not tokens:
+            prefixes[trace_id] = []
+            continue
+        ordered = sorted(tokens, key=lambda token: rank[token])
+        prefix_len = len(ordered) - math.ceil(threshold * len(ordered)) + 1
+        prefix = ordered[: max(prefix_len, 1)]
+        prefixes[trace_id] = prefix
+        for token in prefix:
+            index[token].append(trace_id)
+    pairs = []
+    seen: set[tuple[str, str]] = set()
+    position = {trace_id: index for index, trace_id in enumerate(trace_ids)}
+    for left_id in trace_ids:
+        left_tokens = token_sets[left_id]
+        if not left_tokens:
+            continue
+        candidates = set()
+        for token in prefixes[left_id]:
+            candidates.update(index[token])
+        for right_id in candidates:
+            if position[right_id] <= position[left_id]:
+                continue
+            pair = (left_id, right_id)
+            if pair in seen:
+                continue
+            seen.add(pair)
+            right_tokens = token_sets[right_id]
+            if not right_tokens:
+                continue
+            overlap = len(left_tokens & right_tokens) / len(left_tokens | right_tokens)
+            if overlap >= threshold:
+                pairs.append(pair)
+    return pairs
 
 
 def _normalised(trace: dict[str, Any]) -> str:

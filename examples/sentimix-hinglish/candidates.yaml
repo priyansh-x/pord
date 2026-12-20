@@ -1,0 +1,85 @@
+candidates:
+- id: sentiment-words
+  type: prompt_variant
+  provider: local_rules
+  model: local-rules
+  price_model: local-rules
+  licence: local rules written for this public SentiMix task
+  default_label: neutral
+  rules:
+    negative:
+    - bekar
+    - bakwas
+    - bakwaas
+    - ghatiya
+    - wahiyat
+    - worst
+    - hate
+    - pathetic
+    - disgrace
+    - shame
+    - fraud
+    - chor
+    - बेकार
+    - बकवास
+    - घटिया
+    positive:
+    - accha
+    - acha
+    - achha
+    - badhiya
+    - badhia
+    - mast
+    - zabardast
+    - shandar
+    - proud
+    - love
+    - great
+    - awesome
+    - congratulations
+    - mubarak
+    - अच्छा
+    - बढ़िया
+    - मस्त
+- id: qwen-0.5b
+  type: existing_model
+  provider: local_hf
+  model: Qwen/Qwen2.5-0.5B-Instruct
+  hosting: self_hosted
+  utilisation: 0.5
+  max_new_tokens: 8
+  dtype: float32
+  licence: Apache-2.0
+  system_prompt: "Classify the sentiment of the tweet. Reply with exactly one of these labels and nothing else: positive, negative, neutral."
+  allowed_values:
+  - positive
+  - negative
+  - neutral
+- id: qwen-1.5b
+  type: existing_model
+  provider: local_hf
+  model: Qwen/Qwen2.5-1.5B-Instruct
+  hosting: self_hosted
+  utilisation: 0.5
+  max_new_tokens: 8
+  dtype: float32
+  licence: Apache-2.0
+  system_prompt: "Classify the sentiment of the tweet. Reply with exactly one of these labels and nothing else: positive, negative, neutral."
+  allowed_values:
+  - positive
+  - negative
+  - neutral
+- id: sarvam-1
+  type: existing_model
+  provider: local_hf
+  model: sarvamai/sarvam-1
+  hosting: self_hosted
+  utilisation: 0.5
+  max_new_tokens: 8
+  dtype: float32
+  licence: Sarvam AI Research License. Commercial use needs written permission from Sarvam AI.
+  system_prompt: "Classify the sentiment of the tweet. Reply with exactly one of these labels and nothing else: positive, negative, neutral."
+  allowed_values:
+  - positive
+  - negative
+  - neutral

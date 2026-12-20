@@ -104,7 +104,15 @@ def _normalise(raw: dict[str, Any], mapping: dict[str, Any], source: Path, index
         "source_row": index,
         "raw": raw,
     }
-    trace.update(detect_language(trace_text(trace)))
+    imported_language = value("language")
+    if imported_language:
+        trace["language"] = str(imported_language)
+        trace["script"] = str(value("script", "unknown"))
+        trace["language_confidence"] = float(value("language_confidence", 1.0) or 1.0)
+        trace["language_method"] = str(value("language_method", "imported"))
+        trace["language_reason"] = str(value("language_reason", "language supplied with the row"))
+    else:
+        trace.update(detect_language(trace_text(trace)))
     return trace
 
 

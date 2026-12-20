@@ -12,6 +12,31 @@ from pord.split import assert_no_leakage, assign_groups, make_split
 from pord.workflow import blend_cascade_cost, paired_against_baseline, recommend, write_report
 
 
+def test_prefix_filter_matches_a_full_near_duplicate_scan():
+    from pord.split import _near_duplicate_pairs
+
+    texts = [
+        "alpha beta gamma delta epsilon zeta eta theta",
+        "alpha beta gamma delta epsilon zeta eta iota",
+        "alpha beta gamma delta epsilon zeta eta theta extra",
+        "one two three four five six seven eight nine ten",
+        "shared common words appear in every row alpha",
+        "shared common words appear in every row beta",
+    ]
+    token_sets = {f"t{index}": set(text.split()) for index, text in enumerate(texts)}
+    ids = list(token_sets)
+    fast = set(_near_duplicate_pairs(ids, token_sets, 0.9))
+    slow = set()
+    for left in range(len(ids)):
+        for right in range(left + 1, len(ids)):
+            left_tokens = token_sets[ids[left]]
+            right_tokens = token_sets[ids[right]]
+            overlap = len(left_tokens & right_tokens) / len(left_tokens | right_tokens)
+            if overlap >= 0.9:
+                slow.add((ids[left], ids[right]))
+    assert fast == slow
+
+
 def test_near_duplicates_stay_in_one_split():
     traces = []
     for index in range(12):

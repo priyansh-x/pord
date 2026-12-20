@@ -25,6 +25,11 @@ from pord.stats import bootstrap_interval, mean, paired_difference
 from pord.store import read_json, read_jsonl, read_yaml, write_json, write_jsonl, write_yaml
 
 
+def _language_methods(traces: list[dict[str, Any]]) -> str:
+    methods = sorted({str(trace.get("language_method") or "unknown") for trace in traces})
+    return ", ".join(methods) if methods else "unknown"
+
+
 def profile_traces(traces: list[dict[str, Any]], prices: dict[str, Any]) -> dict[str, Any]:
     languages = Counter(str(trace.get("language", "unknown")) for trace in traces)
     models = Counter(str(trace.get("model", "unknown")) for trace in traces)
@@ -55,7 +60,7 @@ def profile_traces(traces: list[dict[str, Any]], prices: dict[str, Any]) -> dict
         "usd_inr": prices.get("usd_inr"),
         "price_table_as_of": prices.get("as_of"),
         "missing_price_traces": missing_price,
-        "language_method": "heuristic-v0",
+        "language_method": _language_methods(traces),
     }
 
 
@@ -126,6 +131,8 @@ def evaluate_candidate(
                 "fallback": fallback,
             }
         )
+        if len(rows) % 250 == 0 or len(rows) == len(heldout_ids):
+            print(f"{candidate.get('id')}: scored {len(rows)}/{len(heldout_ids)}", flush=True)
     summary = summarise_run(candidate, rows, prices)
     summary["eval_version"] = suite.get("version")
     summary["judge_model"] = (suite.get("judge") or {}).get("model")
@@ -503,7 +510,7 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
             "4. Fall back on timeout, error, or an invalid label.",
             "5. Roll back by sending the task to the previous route.",
             "",
-            "Language labels in this report come from heuristic-v0 and should be checked on a sample.",
+            "Language labels use the method recorded on each trace and should be checked on a sample.",
         ]
     )
     if include_examples:

@@ -53,4 +53,16 @@ This is a practice run on `Sachin-099/hinglish-support-intents-india`, not a sta
 | Qwen3-8B, 4-bit | 0.843 | Colab Tesla T4. Must-pass 0.790. Below the baseline on every language. |
 | Qwen3-8B with QLoRA | 0.963 | Colab Tesla T4. Must-pass 0.950. English 0.963, Hindi 0.950, Hinglish 0.969. Paired quality difference versus the baseline is +0.022, with a 95% interval from +0.003 to +0.045. |
 
-Self-hosted costs in that report use the default GPU price table. At those defaults, every self-hosted candidate costs INR 35.56 per 1,000 requests, and the flash-lite baseline costs INR 3.42. The Qwen3-8B LoRA run passed the quality checks and failed only the cost check. The exported GPU files did not include per-request latency, so the report cannot yet replace the default table with a measured serving cost.
+## SentiMix Hinglish
+
+The real-tweet task is `examples/sentimix-hinglish`. It uses the SemEval-2020 Task 9 Hinglish release, CC BY 4.0. The published test split of 3,000 tweets is the held-out set. Handles are replaced with `@user` in the working copy. Word-level tags mark 2,999 held-out tweets as Hinglish. The free Gemini flash-lite quota is 500 requests per day, so the full baseline waits for that quota to reset. Candidate scores on the 3,000 held-out tweets, before that baseline, are:
+
+| Candidate | Quality | Must-pass |
+| --- | --- | --- |
+| sentiment word rules | 0.597 | 0.462 |
+| Qwen2.5-0.5B-Instruct | 0.614 | 0.485 |
+| Qwen2.5-1.5B-Instruct | 0.674 | 0.566 |
+
+These candidate scores are not a switch decision. The checked-in report is written after the baseline run.
+
+Self-hosted costs in the synthetic practice report use the default GPU price table. At those defaults, every self-hosted candidate costs INR 35.56 per 1,000 requests, and the flash-lite baseline costs INR 3.42. The Qwen3-8B LoRA run passed the quality checks and failed only the cost check. The exported GPU files did not include per-request latency, so the report cannot yet replace the default table with a measured serving cost.

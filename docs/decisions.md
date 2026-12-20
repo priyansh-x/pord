@@ -43,3 +43,7 @@ Working defaults for the first build. Each one can be reopened.
 ## D9. Switch gates
 
 **Decision:** A commercial switch requires a licence that allows commercial use. If task labels came from a model, a switch waits until a human sample of at least 20 labels agrees at least 90 percent. Synthetic rows are reported as a practice set.
+
+## D10. Published language labels
+
+**Decision:** If an imported row supplies a language, pord keeps that language and records the method named in the mapping. Otherwise it uses heuristic-v0. The SentiMix example uses the dataset's word-level Hindi and English tags, because romanised Hinglish is often missed by the marker list.

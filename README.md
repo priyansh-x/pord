@@ -28,6 +28,14 @@ python3 examples/hinglish-support/fetch.py
 
 See `examples/hinglish-support/ATTRIBUTION.md`.
 
+A second public set uses the real Hinglish tweets from SemEval-2020 Task 9. The published test split is the held-out set. Download it before importing:
+
+```bash
+python3 examples/sentimix-hinglish/fetch.py
+```
+
+See `examples/sentimix-hinglish/ATTRIBUTION.md`.
+
 ```bash
 pord demo --path /tmp/pord-demo
 ```

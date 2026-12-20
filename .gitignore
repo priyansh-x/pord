@@ -10,3 +10,5 @@ build/
 examples/ticket-classification/.pord-demo/
 examples/hinglish-support/data/
 examples/hinglish-support/.pord-run/
+examples/sentimix-hinglish/data/
+examples/sentimix-hinglish/.pord-run/
