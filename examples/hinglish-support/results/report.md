@@ -7,7 +7,7 @@ Price table date: 2026-12-20. USD/INR: 92.23.
 
 ## Candidates
 
-- baseline: quality 0.940 (95% interval 0.915 to 0.960), n=300, cost INR 3.4215/1k, latency p50 747.49 ms
+- baseline: quality 0.940 (95% interval 0.915 to 0.960), n=300, must-pass 0.920, cost INR 3.4215/1k, latency p50 747.49 ms
   - en: 0.963 on 142 examples (0.931 to 0.989)
   - hi: 0.887 on 60 examples (0.812 to 0.950)
   - hinglish: 0.939 on 98 examples (0.893 to 0.977)
@@ -25,8 +25,10 @@ Price table date: 2026-12-20. USD/INR: 92.23.
     - en confusion: billing_dispute->payment_failed 3, login_issue->kyc_verification 2, login_issue->payment_failed 1, refund_status->billing_dispute 1
     - hi confusion: billing_dispute->payment_failed 2, billing_dispute->refund_status 1, kyc_verification->payment_failed 2, login_issue->kyc_verification 1, login_issue->payment_failed 3
     - hinglish confusion: billing_dispute->payment_failed 1, kyc_verification->payment_failed 1, login_issue->kyc_verification 2, login_issue->payment_failed 2, network_or_recharge_issue->payment_failed 1, order_delay->wrong_or_damaged_item 1
-- bharat-tiny-v2: quality 0.022 (95% interval 0.009 to 0.037), n=300, cost INR 35.5556/1k, latency p50 2420.73 ms
+- bharat-tiny-v2: quality 0.022 (95% interval 0.009 to 0.037), n=300, must-pass 0.013, cost INR 35.5556/1k, latency p50 2420.73 ms
   - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - sequential latency on Linux-6.12.120+-x86_64-with-glibc2.39 implies INR 107.588/1k at the stated utilisation. The decision cost above still uses the default GPU table.
+  - break-even hourly price at this measured latency: 0.2: INR 1.02/hour, 0.5: INR 2.54/hour, 0.8: INR 4.07/hour
   - en: 0.044 on 142 examples (0.016 to 0.076)
   - hi: 0.000 on 60 examples (0.000 to 0.000)
   - hinglish: 0.003 on 98 examples (0.000 to 0.008)
@@ -46,7 +48,7 @@ Price table date: 2026-12-20. USD/INR: 92.23.
     - en confusion: billing_dispute->payment_failed 1, billing_dispute->(invalid) 9, cancel_order->payment_failed 3, cancel_order->(invalid) 17, feedback_or_other->(invalid) 14, kyc_verification->(invalid) 17, login_issue->payment_failed 3, login_issue->(invalid) 12
     - hi confusion: billing_dispute->(invalid) 5, cancel_order->(invalid) 8, feedback_or_other->(invalid) 5, kyc_verification->(invalid) 6, login_issue->(invalid) 8, network_or_recharge_issue->(invalid) 10, order_delay->(invalid) 3, payment_failed->(invalid) 1
     - hinglish confusion: billing_dispute->(invalid) 5, cancel_order->(invalid) 12, feedback_or_other->(invalid) 1, kyc_verification->(invalid) 17, login_issue->(invalid) 17, network_or_recharge_issue->(invalid) 11, order_delay->(invalid) 7, payment_failed->(invalid) 12
-- keyword-rules: quality 0.613 (95% interval 0.568 to 0.652), n=300, cost INR 0.0/1k, latency p50 0.01 ms
+- keyword-rules: quality 0.613 (95% interval 0.568 to 0.652), n=300, must-pass 0.483, cost INR 0.0/1k, latency p50 0.01 ms
   - en: 0.678 on 142 examples (0.620 to 0.741)
   - hi: 0.362 on 60 examples (0.300 to 0.438)
   - hinglish: 0.671 on 98 examples (0.587 to 0.740)
@@ -65,8 +67,10 @@ Price table date: 2026-12-20. USD/INR: 92.23.
     - en confusion: billing_dispute->cancel_order 1, billing_dispute->feedback_or_other 6, billing_dispute->order_delay 1, billing_dispute->refund_status 2, cancel_order->feedback_or_other 8, cancel_order->order_delay 2, feedback_or_other->order_delay 1, kyc_verification->feedback_or_other 3
     - hi confusion: billing_dispute->payment_failed 5, cancel_order->feedback_or_other 4, feedback_or_other->order_delay 2, kyc_verification->payment_failed 6, login_issue->feedback_or_other 4, login_issue->payment_failed 4, network_or_recharge_issue->feedback_or_other 7, network_or_recharge_issue->payment_failed 3
     - hinglish confusion: billing_dispute->feedback_or_other 3, billing_dispute->refund_status 2, cancel_order->feedback_or_other 5, kyc_verification->feedback_or_other 5, kyc_verification->payment_failed 2, login_issue->feedback_or_other 2, login_issue->kyc_verification 3, network_or_recharge_issue->feedback_or_other 6
-- qwen-0.5b: quality 0.527 (95% interval 0.483 to 0.565), n=300, cost INR 35.5556/1k, latency p50 399.23 ms
+- qwen-0.5b: quality 0.527 (95% interval 0.483 to 0.565), n=300, must-pass 0.373, cost INR 35.5556/1k, latency p50 399.23 ms
   - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - sequential latency on Linux-6.12.120+-x86_64-with-glibc2.39 implies INR 17.7436/1k at the stated utilisation. The decision cost above still uses the default GPU table.
+  - break-even hourly price at this measured latency: 0.2: INR 6.17/hour, 0.5: INR 15.43/hour, 0.8: INR 24.68/hour
   - en: 0.574 on 142 examples (0.516 to 0.639)
   - hi: 0.388 on 60 examples (0.312 to 0.463)
   - hinglish: 0.546 on 98 examples (0.467 to 0.617)
@@ -86,8 +90,10 @@ Price table date: 2026-12-20. USD/INR: 92.23.
     - en confusion: billing_dispute->cancel_order 1, billing_dispute->refund_status 3, billing_dispute->wrong_or_damaged_item 4, billing_dispute->(invalid) 1, cancel_order->refund_status 1, cancel_order->wrong_or_damaged_item 7, feedback_or_other->billing_dispute 1, feedback_or_other->order_delay 5
     - hi confusion: billing_dispute->refund_status 2, billing_dispute->wrong_or_damaged_item 3, cancel_order->refund_status 2, cancel_order->wrong_or_damaged_item 6, feedback_or_other->refund_status 2, feedback_or_other->wrong_or_damaged_item 1, kyc_verification->feedback_or_other 1, kyc_verification->refund_status 3
     - hinglish confusion: billing_dispute->refund_status 2, billing_dispute->wrong_or_damaged_item 3, cancel_order->refund_status 1, cancel_order->wrong_or_damaged_item 4, feedback_or_other->order_delay 1, kyc_verification->payment_failed 1, kyc_verification->wrong_or_damaged_item 8, login_issue->wrong_or_damaged_item 12
-- qwen-1.5b: quality 0.768 (95% interval 0.729 to 0.813), n=300, cost INR 35.5556/1k, latency p50 975.56 ms
+- qwen-1.5b: quality 0.768 (95% interval 0.729 to 0.813), n=300, must-pass 0.693, cost INR 35.5556/1k, latency p50 975.56 ms
   - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - sequential latency on Linux-6.12.120+-x86_64-with-glibc2.39 implies INR 43.3582/1k at the stated utilisation. The decision cost above still uses the default GPU table.
+  - break-even hourly price at this measured latency: 0.2: INR 2.53/hour, 0.5: INR 6.31/hour, 0.8: INR 10.1/hour
   - en: 0.785 on 142 examples (0.724 to 0.831)
   - hi: 0.600 on 60 examples (0.487 to 0.700)
   - hinglish: 0.847 on 98 examples (0.778 to 0.901)
@@ -107,8 +113,10 @@ Price table date: 2026-12-20. USD/INR: 92.23.
     - en confusion: billing_dispute->payment_failed 7, billing_dispute->refund_status 2, cancel_order->order_delay 3, feedback_or_other->network_or_recharge_issue 1, feedback_or_other->order_delay 3, feedback_or_other->wrong_or_damaged_item 4, feedback_or_other->(invalid) 2, kyc_verification->login_issue 2
     - hi confusion: billing_dispute->login_issue 1, billing_dispute->payment_failed 4, cancel_order->order_delay 1, cancel_order->refund_status 4, cancel_order->wrong_or_damaged_item 1, feedback_or_other->billing_dispute 1, feedback_or_other->order_delay 1, feedback_or_other->payment_failed 1
     - hinglish confusion: billing_dispute->payment_failed 5, cancel_order->order_delay 2, cancel_order->wrong_or_damaged_item 1, feedback_or_other->order_delay 1, kyc_verification->feedback_or_other 1, kyc_verification->login_issue 1, kyc_verification->payment_failed 3, login_issue->kyc_verification 1
-- sarvam-1: quality 0.441 (95% interval 0.397 to 0.482), n=300, cost INR 35.5556/1k, latency p50 2771.16 ms
+- sarvam-1: quality 0.441 (95% interval 0.397 to 0.482), n=300, must-pass 0.317, cost INR 35.5556/1k, latency p50 2771.16 ms
   - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - sequential latency on Linux-6.12.120+-x86_64-with-glibc2.39 implies INR 123.1627/1k at the stated utilisation. The decision cost above still uses the default GPU table.
+  - break-even hourly price at this measured latency: 0.2: INR 0.89/hour, 0.5: INR 2.22/hour, 0.8: INR 3.56/hour
   - en: 0.440 on 142 examples (0.366 to 0.500)
   - hi: 0.429 on 60 examples (0.342 to 0.533)
   - hinglish: 0.449 on 98 examples (0.372 to 0.536)
@@ -128,8 +136,10 @@ Price table date: 2026-12-20. USD/INR: 92.23.
     - en confusion: billing_dispute->cancel_order 1, billing_dispute->payment_failed 5, billing_dispute->refund_status 1, billing_dispute->(invalid) 3, feedback_or_other->cancel_order 3, feedback_or_other->payment_failed 1, feedback_or_other->(invalid) 10, kyc_verification->cancel_order 1
     - hi confusion: billing_dispute->payment_failed 5, cancel_order->(invalid) 1, feedback_or_other->payment_failed 1, feedback_or_other->refund_status 1, feedback_or_other->(invalid) 3, kyc_verification->payment_failed 6, login_issue->cancel_order 3, login_issue->payment_failed 5
     - hinglish confusion: billing_dispute->payment_failed 2, billing_dispute->(invalid) 3, cancel_order->payment_failed 1, feedback_or_other->(invalid) 1, kyc_verification->cancel_order 2, kyc_verification->payment_failed 8, kyc_verification->wrong_or_damaged_item 2, kyc_verification->(invalid) 5
-- smollm-local: quality 0.017 (95% interval 0.006 to 0.031), n=300, cost INR 35.5556/1k, latency p50 325.71 ms
+- smollm-local: quality 0.017 (95% interval 0.006 to 0.031), n=300, must-pass 0.010, cost INR 35.5556/1k, latency p50 325.71 ms
   - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - sequential latency on Linux-6.12.120+-x86_64-with-glibc2.39 implies INR 14.476/1k at the stated utilisation. The decision cost above still uses the default GPU table.
+  - break-even hourly price at this measured latency: 0.2: INR 7.56/hour, 0.5: INR 18.91/hour, 0.8: INR 30.25/hour
   - en: 0.019 on 142 examples (0.004 to 0.044)
   - hi: 0.008 on 60 examples (0.000 to 0.021)
   - hinglish: 0.018 on 98 examples (0.003 to 0.043)
@@ -149,8 +159,10 @@ Price table date: 2026-12-20. USD/INR: 92.23.
     - en confusion: billing_dispute->(invalid) 10, cancel_order->(invalid) 19, feedback_or_other->(invalid) 14, kyc_verification->payment_failed 1, kyc_verification->(invalid) 16, login_issue->(invalid) 14, network_or_recharge_issue->payment_failed 1, network_or_recharge_issue->(invalid) 18
     - hi confusion: billing_dispute->(invalid) 5, cancel_order->(invalid) 8, feedback_or_other->(invalid) 5, kyc_verification->(invalid) 6, login_issue->(invalid) 8, network_or_recharge_issue->(invalid) 10, order_delay->(invalid) 3, payment_failed->(invalid) 1
     - hinglish confusion: billing_dispute->(invalid) 5, cancel_order->(invalid) 12, feedback_or_other->(invalid) 1, kyc_verification->payment_failed 2, kyc_verification->(invalid) 15, login_issue->payment_failed 1, login_issue->(invalid) 16, network_or_recharge_issue->(invalid) 11
-- smollm-lora: quality 0.032 (95% interval 0.020 to 0.048), n=300, cost INR 35.5556/1k, latency p50 384.0 ms
+- smollm-lora: quality 0.032 (95% interval 0.020 to 0.048), n=300, must-pass 0.013, cost INR 35.5556/1k, latency p50 384.0 ms
   - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - sequential latency on Linux-6.12.120+-x86_64-with-glibc2.39 implies INR 17.0667/1k at the stated utilisation. The decision cost above still uses the default GPU table.
+  - break-even hourly price at this measured latency: 0.2: INR 6.42/hour, 0.5: INR 16.04/hour, 0.8: INR 25.66/hour
   - en: 0.012 on 142 examples (0.002 to 0.030)
   - hi: 0.058 on 60 examples (0.033 to 0.083)
   - hinglish: 0.043 on 98 examples (0.013 to 0.077)

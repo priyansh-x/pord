@@ -1,6 +1,8 @@
 from pathlib import Path
 
+from pord.cost import break_even_hourly_inr, self_hosted_cost_per_thousand
 from pord.evals import score_output
+from pord.workflow import annotate_serving_cost, evaluate_imported
 from pord.language_check import check_language_labels
 from pord.judge import agreement_report
 from pord.metrics import classification_report
@@ -160,6 +162,7 @@ def test_report_includes_classification(tmp_path: Path):
                 "candidate_id": "baseline",
                 "quality": {"mean": 0.5, "low": 0.4, "high": 0.6},
                 "n": 2,
+                "must_pass_rate": 0.5,
                 "cost_inr_per_thousand": {"primary": 3},
                 "latency_ms": {"p50": 10},
                 "quality_by_language": {"en": {"mean": 0.5, "n": 2, "low": 0.4, "high": 0.6}},
@@ -176,3 +179,79 @@ def test_report_includes_classification(tmp_path: Path):
     text = (tmp_path / "report.md").read_text(encoding="utf-8")
     assert "precision" in text
     assert "recall" in text
+    assert "must-pass 0.500" in text
+
+
+def test_default_gpu_cost_is_unchanged_and_measured_latency_changes_it():
+    prices = {"gpu": {"hourly_inr": 80, "tokens_per_second": 40, "tokens_per_request": 32, "utilisation_levels": [0.5]}}
+    assert round(self_hosted_cost_per_thousand(prices, 0.5), 4) == 35.5556
+    measured = self_hosted_cost_per_thousand(prices, 0.5, seconds_per_request=0.2)
+    assert round(measured, 4) == 8.8889
+    assert round(break_even_hourly_inr(3.4215, 0.2, 0.5), 2) == 30.79
+
+
+def test_table_cost_stays_the_decision_cost_until_measured_basis():
+    prices = {"gpu": {"hourly_inr": 80, "tokens_per_second": 40, "utilisation_levels": [0.5]}}
+    run = {
+        "cost_basis": "table",
+        "utilisation": 0.5,
+        "latency_ms": {"p50": 200, "hardware": "CPU"},
+        "cost_inr_per_thousand": {"primary": 35.5556, "method": "gpu", "by_utilisation": {"0.5": 35.5556}},
+    }
+    annotated = annotate_serving_cost(run, prices, 3.4215)
+    assert annotated["primary"] == 35.5556
+    assert annotated["measured_latency"]["primary"] == 8.8889
+    run["cost_basis"] = "measured"
+    measured = annotate_serving_cost(run, prices, 3.4215)
+    assert measured["method"] == "measured_latency"
+    assert measured["primary"] == 8.8889
+    assert measured["table_primary"] == 35.5556
+
+
+def test_imported_outputs_must_cover_the_held_out_set():
+    traces = [
+        {
+            "id": "t1",
+            "language": "en",
+            "input_messages": [{"role": "user", "content": "refund please"}],
+            "output": "refund",
+        }
+    ]
+    suite = {
+        "version": "v1",
+        "criteria": [
+            {"id": "allowed", "type": "allowed_values", "values": ["refund", "other"], "must_pass": True, "weight": 1},
+            {"id": "label", "type": "label_match", "must_pass": True, "weight": 1},
+        ],
+    }
+    candidate = {
+        "id": "gpu-run",
+        "type": "trained",
+        "hosting": "self_hosted",
+        "serving_hardware": "Tesla T4",
+        "cost_basis": "measured",
+        "utilisation": 0.5,
+    }
+    prices = {
+        "usd_inr": 92.23,
+        "gpu": {"hourly_inr": 80, "tokens_per_second": 40, "utilisation_levels": [0.5]},
+    }
+    run = evaluate_imported(
+        traces,
+        ["t1"],
+        {"t1": {"output": "refund", "latency_ms": 200}},
+        candidate,
+        suite,
+        {"t1": "refund"},
+        prices,
+    )
+    assert run["quality"]["mean"] == 1
+    assert run["must_pass_rate"] == 1
+    assert run["latency_ms"]["hardware"] == "Tesla T4"
+    assert run["cost_basis"] == "measured"
+    try:
+        evaluate_imported(traces, ["t1"], {}, candidate, suite, {"t1": "refund"}, prices)
+    except ValueError as exc:
+        assert "no imported output" in str(exc)
+    else:
+        raise AssertionError("expected a missing held-out output to fail")

@@ -39,11 +39,30 @@ def hosted_cost_per_thousand(avg_input: float, avg_output: float, model: str, pr
     return to_inr(per_request * 1000, prices)
 
 
-def self_hosted_cost_per_thousand(prices: dict, utilisation: float) -> float:
+def default_seconds_per_request(prices: dict) -> float:
+    gpu = prices["gpu"]
+    tokens = float(gpu.get("tokens_per_request", 32))
+    tokens_per_second = float(gpu["tokens_per_second"])
+    return tokens / max(tokens_per_second, 1)
+
+
+def self_hosted_cost_per_thousand(
+    prices: dict,
+    utilisation: float,
+    seconds_per_request: float | None = None,
+) -> float:
     gpu = prices["gpu"]
     hourly = float(gpu["hourly_inr"])
-    tokens_per_second = float(gpu["tokens_per_second"])
-    # One request is assumed to use a short classification-sized generation unless overridden by the caller.
-    seconds_per_request = 32 / max(tokens_per_second, 1)
-    requests_per_hour = (3600 / seconds_per_request) * utilisation
+    seconds = default_seconds_per_request(prices) if seconds_per_request is None else float(seconds_per_request)
+    if seconds <= 0:
+        raise ValueError("seconds per request must be positive")
+    requests_per_hour = (3600 / seconds) * utilisation
     return hourly / requests_per_hour * 1000
+
+
+def break_even_hourly_inr(target_cost_per_thousand: float, seconds_per_request: float, utilisation: float) -> float:
+    """Highest GPU hourly price that still matches the baseline cost at this latency and utilisation."""
+    if seconds_per_request <= 0:
+        raise ValueError("seconds per request must be positive")
+    requests_per_hour = (3600 / seconds_per_request) * utilisation
+    return target_cost_per_thousand * requests_per_hour / 1000

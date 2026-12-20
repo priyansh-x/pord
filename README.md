@@ -89,7 +89,9 @@ A short CPU smoke train on `HuggingFaceTB/SmolLM2-135M-Instruct` completed two s
 - Quality overall and by language, with sample sizes and a bootstrap interval
 - The paired quality difference against the baseline
 - Classification precision, recall, and confusion mistakes by language, when labels exist
+- Must-pass rate
 - Cost per 1,000 requests in rupees, including the blended cost of a cascade that falls back
+- For a self-hosted candidate, the cost implied by sequential latency, and the GPU hourly price that would match the baseline
 - Latency on the machine that ran the evaluation
 - A recommendation, including "do not switch"
 - A written rollout plan: shadow, staged traffic, fallback, and rollback
@@ -106,7 +108,10 @@ pord rollback --task ticket-classification --by "your name"
 pord judge-check --task ticket-classification
 pord monitor --task ticket-classification --from new-logs.jsonl --map mapping.yaml
 pord language-check --task ticket-classification --from language-labels.csv
+pord import-run --task ticket-classification --from gpu-outputs.jsonl --config gpu-candidate.yaml
 ```
+
+`gpu-outputs.jsonl` needs one row per held-out trace: `trace_id`, `output`, and `latency_ms`. `input_tokens` and `output_tokens` are optional. The candidate config needs `id`, `hosting: self_hosted`, and `serving_hardware`. Set `cost_basis: measured` only when that latency was measured on the machine that would serve the model. A CPU timing stays a note; the decision cost keeps using the price table.
 
 `language-labels.csv` needs `trace_id` and `language`.
 

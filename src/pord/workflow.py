@@ -9,7 +9,14 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from pord.cost import hosted_cost_per_thousand, load_prices, self_hosted_cost_per_thousand, to_inr, trace_cost_usd
+from pord.cost import (
+    break_even_hourly_inr,
+    hosted_cost_per_thousand,
+    load_prices,
+    self_hosted_cost_per_thousand,
+    to_inr,
+    trace_cost_usd,
+)
 from pord.evals import load_labels, score_output
 from pord.judge import judge_output
 from pord.metrics import classification_report
@@ -125,6 +132,90 @@ def evaluate_candidate(
     return summary
 
 
+def evaluate_imported(
+    traces: list[dict[str, Any]],
+    heldout_ids: list[str],
+    outputs: dict[str, dict[str, Any]],
+    candidate: dict[str, Any],
+    suite: dict[str, Any],
+    labels: dict[str, str],
+    prices: dict[str, Any],
+) -> dict[str, Any]:
+    """Score outputs produced elsewhere, such as a Colab GPU run, on the same held-out set."""
+    missing = [trace_id for trace_id in heldout_ids if trace_id not in outputs]
+    if missing:
+        raise ValueError(f"{len(missing)} held-out traces have no imported output. First missing id: {missing[0]}")
+    by_id = {trace["id"]: trace for trace in traces}
+    rows = []
+    hardware = str(candidate.get("serving_hardware") or "imported run")
+    for trace_id in heldout_ids:
+        trace = by_id[trace_id]
+        generated = outputs[trace_id]
+        output = str(generated.get("output") or "")
+        scored = score_output(output, trace, suite, labels, None)
+        rows.append(
+            {
+                "trace_id": trace_id,
+                "language": trace.get("language"),
+                "output": output,
+                "quality": scored["quality"],
+                "must_pass": scored["must_pass"],
+                "criteria": scored["criteria"],
+                "latency_ms": generated.get("latency_ms"),
+                "data_location": hardware,
+                "input_tokens": generated.get("input_tokens"),
+                "output_tokens": generated.get("output_tokens"),
+                "label": labels.get(trace_id),
+                "fallback": False,
+            }
+        )
+    summary = summarise_run(candidate, rows, prices)
+    summary["eval_version"] = suite.get("version")
+    summary["latency_ms"]["hardware"] = hardware
+    summary["cost_basis"] = candidate.get("cost_basis", "table")
+    summary["utilisation"] = candidate.get("utilisation", 0.5)
+    return summary
+
+
+def annotate_serving_cost(
+    run: dict[str, Any],
+    prices: dict[str, Any],
+    baseline_cost_per_thousand: float | None,
+) -> dict[str, Any]:
+    cost = dict(run.get("cost_inr_per_thousand") or {})
+    if cost.get("method") not in {"gpu", "measured_latency"}:
+        return cost
+    p50 = (run.get("latency_ms") or {}).get("p50")
+    if p50 is None or float(p50) <= 0:
+        return cost
+    seconds = float(p50) / 1000
+    levels = prices["gpu"]["utilisation_levels"]
+    measured = {
+        str(level): round(self_hosted_cost_per_thousand(prices, float(level), seconds_per_request=seconds), 4)
+        for level in levels
+    }
+    utilisation = str(run.get("utilisation", 0.5))
+    primary_measured = measured.get(utilisation, measured.get("0.5", next(iter(measured.values()))))
+    cost["measured_latency"] = {
+        "primary": primary_measured,
+        "by_utilisation": measured,
+        "seconds_per_request": round(seconds, 4),
+        "hardware": (run.get("latency_ms") or {}).get("hardware"),
+        "note": "Uses sequential p50 latency. This is not a batched serving measurement.",
+    }
+    if baseline_cost_per_thousand is not None:
+        cost["break_even_hourly_inr"] = {
+            str(level): round(break_even_hourly_inr(float(baseline_cost_per_thousand), seconds, float(level)), 2)
+            for level in levels
+        }
+    if run.get("cost_basis") == "measured":
+        cost["table_primary"] = cost.get("table_primary", cost.get("primary"))
+        cost["primary"] = primary_measured
+        cost["by_utilisation"] = measured
+        cost["method"] = "measured_latency"
+    return cost
+
+
 def summarise_run(candidate: dict[str, Any], rows: list[dict[str, Any]], prices: dict[str, Any]) -> dict[str, Any]:
     qualities = [float(row["quality"]) for row in rows]
     by_language: dict[str, list[float]] = defaultdict(list)
@@ -151,6 +242,8 @@ def summarise_run(candidate: dict[str, Any], rows: list[dict[str, Any]], prices:
             "hardware": platform.platform(),
         },
         "cost_inr_per_thousand": cost,
+        "cost_basis": candidate.get("cost_basis", "table"),
+        "utilisation": candidate.get("utilisation", 0.5),
         "data_locations": sorted({str(row.get("data_location")) for row in rows}),
         "fallback_rate": mean([1.0 if row.get("fallback") else 0.0 for row in rows]),
         "classification": classification_report(rows),
@@ -282,14 +375,31 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
         lines.append(
             f"- {run['candidate_id']}: quality {quality['mean']:.3f} "
             f"(95% interval {quality['low']:.3f} to {quality['high']:.3f}), "
-            f"n={run['n']}, cost INR {run['cost_inr_per_thousand'].get('primary')}/1k, "
+            f"n={run['n']}, must-pass {float(run.get('must_pass_rate') or 0):.3f}, "
+            f"cost INR {run['cost_inr_per_thousand'].get('primary')}/1k, "
             f"latency p50 {run['latency_ms']['p50']} ms"
             + (f", fallback rate {run.get('fallback_rate', 0):.2f}" if run.get("fallback_rate") else "")
         )
-        utilisation = (run.get("cost_inr_per_thousand") or {}).get("by_utilisation")
+        cost = run.get("cost_inr_per_thousand") or {}
+        utilisation = cost.get("by_utilisation")
         if utilisation:
-            shown = ", ".join(f"{level}: INR {cost}" for level, cost in utilisation.items())
+            shown = ", ".join(f"{level}: INR {value}" for level, value in utilisation.items())
             lines.append(f"  - self-hosted cost by utilisation: {shown}")
+        measured = cost.get("measured_latency")
+        if measured and cost.get("method") != "measured_latency":
+            lines.append(
+                f"  - sequential latency on {measured.get('hardware')} implies INR {measured.get('primary')}/1k "
+                f"at the stated utilisation. The decision cost above still uses the default GPU table."
+            )
+        if cost.get("method") == "measured_latency":
+            lines.append(
+                f"  - decision cost uses sequential p50 latency on {measured.get('hardware') if measured else 'the serving hardware'}. "
+                f"The default table cost was INR {cost.get('table_primary')}/1k."
+            )
+        break_even = cost.get("break_even_hourly_inr")
+        if break_even:
+            shown = ", ".join(f"{level}: INR {value}/hour" for level, value in break_even.items())
+            lines.append(f"  - break-even hourly price at this measured latency: {shown}")
         for language, stats in run["quality_by_language"].items():
             lines.append(
                 f"  - {language}: {stats['mean']:.3f} on {stats['n']} examples "
@@ -301,7 +411,6 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
                 f"  - paired quality difference versus baseline: {paired['mean']:.3f} "
                 f"({paired['low']:.3f} to {paired['high']:.3f}) on {paired['n']} examples"
             )
-        cost = run.get("cost_inr_per_thousand") or {}
         if cost.get("method") == "cascade_blend":
             lines.append(
                 f"  - cascade cost blends candidate cost INR {cost.get('candidate_only')}/1k "

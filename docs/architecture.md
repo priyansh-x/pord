@@ -10,7 +10,7 @@ Pord is a local command-line tool. A project is a folder. The important files ar
 4. Human labels and `eval.yaml` define a good answer.
 5. `pord split` groups related traces, then assigns groups to train, validation, and held-out with a fixed seed. `--time-ordered` holds out the later groups.
 6. `pord baseline` scores the outputs already stored in the log.
-7. `pord candidates` runs cheaper options on the same held-out traces and caches each output.
+7. `pord candidates` runs cheaper options on the same held-out traces and caches each output. `pord import-run` scores outputs produced on another machine, such as a Colab GPU.
 8. `pord report` compares quality, uncertainty, cost, latency, paired differences, and classification precision and recall, and may say do not switch.
 9. `pord bundle export` writes the approved candidate, checksums, provenance, and a rollout note.
 10. `pord train` checks provenance first. LoRA runs only when the optional training packages are installed.

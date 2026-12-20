@@ -38,4 +38,4 @@ Working defaults for the first build. Each one can be reopened.
 
 ## D8. Example prices
 
-**Decision:** Reports use the editable table in `prices/default.yaml`. The numbers are defaults for the tool, and a real decision needs the startup's own prices.
+**Decision:** Reports use the editable table in `prices/default.yaml`. The numbers are defaults for the tool, and a real decision needs the startup's own prices. A self-hosted decision cost uses that table unless the run sets `cost_basis: measured` and the latency was measured on the serving hardware. Sequential latency is also shown as a note, with the GPU hourly price that would match the baseline.

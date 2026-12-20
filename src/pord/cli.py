@@ -25,8 +25,10 @@ from pord.store import read_json, read_jsonl, read_yaml, write_json, write_jsonl
 from pord.tasks import assign_task
 from pord.train import prepare_training, run_lora
 from pord.workflow import (
+    annotate_serving_cost,
     blend_cascade_cost,
     evaluate_candidate,
+    evaluate_imported,
     export_bundle,
     paired_against_baseline,
     profile_traces,
@@ -166,6 +168,49 @@ def candidates_run(
     for candidate in config_data.get("candidates") or []:
         run = _run_candidate(root, task_id, candidate)
         typer.echo(f"{candidate['id']}: quality {run['quality']['mean']:.3f}")
+
+
+@app.command("import-run")
+def import_run(
+    task_id: str = typer.Option(..., "--task"),
+    source: Path = typer.Option(..., "--from"),
+    config: Path = typer.Option(..., "--config"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Score outputs from another machine, such as a Colab GPU, on the held-out set."""
+    root = _project(project)
+    folder = task_dir(root, task_id)
+    candidate = read_yaml(config)
+    if not candidate.get("id"):
+        raise typer.BadParameter("The candidate config needs an id.")
+    outputs = {}
+    for row in read_jsonl(source):
+        trace_id = str(row.get("trace_id") or row.get("id") or "")
+        if not trace_id:
+            raise typer.BadParameter("Each imported row needs trace_id and output.")
+        outputs[trace_id] = row
+    traces = read_jsonl(folder / "traces.jsonl")
+    split = read_json(folder / "split.json")
+    suite = read_yaml(folder / "eval.yaml")
+    labels = load_labels(read_jsonl(folder / "labels.jsonl"))
+    prices = load_prices(root / "prices.yaml")
+    try:
+        run = evaluate_imported(
+            traces,
+            split["splits"]["heldout"],
+            outputs,
+            candidate,
+            suite,
+            labels,
+            prices,
+        )
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    write_json(folder / "runs" / f"{candidate['id']}.json", run)
+    existing = read_yaml(folder / "candidates.yaml") if (folder / "candidates.yaml").exists() else {"candidates": []}
+    others = [item for item in existing.get("candidates", []) if item["id"] != candidate["id"]]
+    write_yaml(folder / "candidates.yaml", {"candidates": [*others, candidate]})
+    typer.echo(f"{candidate['id']}: quality {run['quality']['mean']:.3f} on {run['n']} held-out examples")
 
 
 @app.command()
@@ -573,6 +618,9 @@ def _report_payload(root: Path, task_id: str) -> dict:
             continue
         run["paired_difference"] = paired_against_baseline(baseline, run)
         run["cost_inr_per_thousand"] = blend_cascade_cost(baseline, run)
+    baseline_cost = (baseline.get("cost_inr_per_thousand") or {}).get("primary")
+    for run in runs:
+        run["cost_inr_per_thousand"] = annotate_serving_cost(run, prices, baseline_cost)
     recommendation = recommend(
         baseline,
         runs,

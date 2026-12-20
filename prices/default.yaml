@@ -26,4 +26,5 @@ gpu:
   # Illustrative rented single-GPU hour in INR. Edit to the machine you would actually rent.
   hourly_inr: 80
   tokens_per_second: 40
+  tokens_per_request: 32
   utilisation_levels: [0.2, 0.5, 0.8]
