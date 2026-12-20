@@ -11,24 +11,129 @@ Price table date: 2026-12-20. USD/INR: 92.23.
   - en: 0.963 on 142 examples (0.931 to 0.989)
   - hi: 0.887 on 60 examples (0.812 to 0.950)
   - hinglish: 0.939 on 98 examples (0.893 to 0.977)
+  - classification accuracy 0.920 on 300 labelled examples
+    - billing_dispute: precision 0.929, recall 0.650, support 20
+    - cancel_order: precision 1.000, recall 1.000, support 40
+    - feedback_or_other: precision 1.000, recall 1.000, support 20
+    - kyc_verification: precision 0.881, recall 0.925, support 40
+    - login_issue: precision 1.000, recall 0.725, support 40
+    - network_or_recharge_issue: precision 1.000, recall 0.975, support 40
+    - order_delay: precision 1.000, recall 0.950, support 20
+    - payment_failed: precision 0.556, recall 1.000, support 20
+    - refund_status: precision 0.950, recall 0.950, support 20
+    - wrong_or_damaged_item: precision 0.976, recall 1.000, support 40
+    - en confusion: billing_dispute->payment_failed 3, login_issue->kyc_verification 2, login_issue->payment_failed 1, refund_status->billing_dispute 1
+    - hi confusion: billing_dispute->payment_failed 2, billing_dispute->refund_status 1, kyc_verification->payment_failed 2, login_issue->kyc_verification 1, login_issue->payment_failed 3
+    - hinglish confusion: billing_dispute->payment_failed 1, kyc_verification->payment_failed 1, login_issue->kyc_verification 2, login_issue->payment_failed 2, network_or_recharge_issue->payment_failed 1, order_delay->wrong_or_damaged_item 1
+- bharat-tiny-v2: quality 0.022 (95% interval 0.009 to 0.037), n=300, cost INR 35.5556/1k, latency p50 2420.73 ms
+  - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - en: 0.044 on 142 examples (0.016 to 0.076)
+  - hi: 0.000 on 60 examples (0.000 to 0.000)
+  - hinglish: 0.003 on 98 examples (0.000 to 0.008)
+  - paired quality difference versus baseline: -0.918 (-0.942 to -0.892) on 300 examples
+  - classification accuracy 0.013 on 300 labelled examples
+    - billing_dispute: precision 0.000, recall 0.000, support 20
+    - cancel_order: precision 0.000, recall 0.000, support 40
+    - feedback_or_other: precision 0.000, recall 0.000, support 20
+    - kyc_verification: precision 0.000, recall 0.000, support 40
+    - login_issue: precision 0.000, recall 0.000, support 40
+    - network_or_recharge_issue: precision 0.000, recall 0.000, support 40
+    - order_delay: precision 0.000, recall 0.000, support 20
+    - payment_failed: precision 0.286, recall 0.200, support 20
+    - refund_status: precision 0.000, recall 0.000, support 20
+    - wrong_or_damaged_item: precision 0.000, recall 0.000, support 40
+    - (invalid): precision 0.000, recall 0.000, support 0
+    - en confusion: billing_dispute->payment_failed 1, billing_dispute->(invalid) 9, cancel_order->payment_failed 3, cancel_order->(invalid) 17, feedback_or_other->(invalid) 14, kyc_verification->(invalid) 17, login_issue->payment_failed 3, login_issue->(invalid) 12
+    - hi confusion: billing_dispute->(invalid) 5, cancel_order->(invalid) 8, feedback_or_other->(invalid) 5, kyc_verification->(invalid) 6, login_issue->(invalid) 8, network_or_recharge_issue->(invalid) 10, order_delay->(invalid) 3, payment_failed->(invalid) 1
+    - hinglish confusion: billing_dispute->(invalid) 5, cancel_order->(invalid) 12, feedback_or_other->(invalid) 1, kyc_verification->(invalid) 17, login_issue->(invalid) 17, network_or_recharge_issue->(invalid) 11, order_delay->(invalid) 7, payment_failed->(invalid) 12
 - keyword-rules: quality 0.613 (95% interval 0.568 to 0.652), n=300, cost INR 0.0/1k, latency p50 0.01 ms
   - en: 0.678 on 142 examples (0.620 to 0.741)
   - hi: 0.362 on 60 examples (0.300 to 0.438)
   - hinglish: 0.671 on 98 examples (0.587 to 0.740)
+  - paired quality difference versus baseline: -0.328 (-0.372 to -0.287) on 300 examples
+  - classification accuracy 0.483 on 300 labelled examples
+    - billing_dispute: precision 0.000, recall 0.000, support 20
+    - cancel_order: precision 0.955, recall 0.525, support 40
+    - feedback_or_other: precision 0.129, recall 0.850, support 20
+    - kyc_verification: precision 0.774, recall 0.600, support 40
+    - login_issue: precision 1.000, recall 0.475, support 40
+    - network_or_recharge_issue: precision 1.000, recall 0.375, support 40
+    - order_delay: precision 0.600, recall 0.600, support 20
+    - payment_failed: precision 0.355, recall 0.550, support 20
+    - refund_status: precision 0.789, recall 0.750, support 20
+    - wrong_or_damaged_item: precision 1.000, recall 0.275, support 40
+    - en confusion: billing_dispute->cancel_order 1, billing_dispute->feedback_or_other 6, billing_dispute->order_delay 1, billing_dispute->refund_status 2, cancel_order->feedback_or_other 8, cancel_order->order_delay 2, feedback_or_other->order_delay 1, kyc_verification->feedback_or_other 3
+    - hi confusion: billing_dispute->payment_failed 5, cancel_order->feedback_or_other 4, feedback_or_other->order_delay 2, kyc_verification->payment_failed 6, login_issue->feedback_or_other 4, login_issue->payment_failed 4, network_or_recharge_issue->feedback_or_other 7, network_or_recharge_issue->payment_failed 3
+    - hinglish confusion: billing_dispute->feedback_or_other 3, billing_dispute->refund_status 2, cancel_order->feedback_or_other 5, kyc_verification->feedback_or_other 5, kyc_verification->payment_failed 2, login_issue->feedback_or_other 2, login_issue->kyc_verification 3, network_or_recharge_issue->feedback_or_other 6
+- qwen-0.5b: quality 0.527 (95% interval 0.483 to 0.565), n=300, cost INR 35.5556/1k, latency p50 399.23 ms
+  - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - en: 0.574 on 142 examples (0.516 to 0.639)
+  - hi: 0.388 on 60 examples (0.312 to 0.463)
+  - hinglish: 0.546 on 98 examples (0.467 to 0.617)
+  - paired quality difference versus baseline: -0.412 (-0.457 to -0.372) on 300 examples
+  - classification accuracy 0.373 on 300 labelled examples
+    - billing_dispute: precision 0.500, recall 0.050, support 20
+    - cancel_order: precision 0.905, recall 0.475, support 40
+    - feedback_or_other: precision 0.800, recall 0.200, support 20
+    - kyc_verification: precision 1.000, recall 0.350, support 40
+    - login_issue: precision 1.000, recall 0.300, support 40
+    - network_or_recharge_issue: precision 1.000, recall 0.100, support 40
+    - order_delay: precision 0.125, recall 0.050, support 20
+    - payment_failed: precision 0.818, recall 0.450, support 20
+    - refund_status: precision 0.283, recall 0.750, support 20
+    - wrong_or_damaged_item: precision 0.198, recall 0.825, support 40
+    - (invalid): precision 0.000, recall 0.000, support 0
+    - en confusion: billing_dispute->cancel_order 1, billing_dispute->refund_status 3, billing_dispute->wrong_or_damaged_item 4, billing_dispute->(invalid) 1, cancel_order->refund_status 1, cancel_order->wrong_or_damaged_item 7, feedback_or_other->billing_dispute 1, feedback_or_other->order_delay 5
+    - hi confusion: billing_dispute->refund_status 2, billing_dispute->wrong_or_damaged_item 3, cancel_order->refund_status 2, cancel_order->wrong_or_damaged_item 6, feedback_or_other->refund_status 2, feedback_or_other->wrong_or_damaged_item 1, kyc_verification->feedback_or_other 1, kyc_verification->refund_status 3
+    - hinglish confusion: billing_dispute->refund_status 2, billing_dispute->wrong_or_damaged_item 3, cancel_order->refund_status 1, cancel_order->wrong_or_damaged_item 4, feedback_or_other->order_delay 1, kyc_verification->payment_failed 1, kyc_verification->wrong_or_damaged_item 8, login_issue->wrong_or_damaged_item 12
 - smollm-local: quality 0.017 (95% interval 0.006 to 0.031), n=300, cost INR 35.5556/1k, latency p50 325.71 ms
   - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
   - en: 0.019 on 142 examples (0.004 to 0.044)
   - hi: 0.008 on 60 examples (0.000 to 0.021)
   - hinglish: 0.018 on 98 examples (0.003 to 0.043)
+  - paired quality difference versus baseline: -0.923 (-0.948 to -0.895) on 300 examples
+  - classification accuracy 0.010 on 300 labelled examples
+    - billing_dispute: precision 0.000, recall 0.000, support 20
+    - cancel_order: precision 1.000, recall 0.025, support 40
+    - feedback_or_other: precision 0.000, recall 0.000, support 20
+    - kyc_verification: precision 0.000, recall 0.000, support 40
+    - login_issue: precision 1.000, recall 0.025, support 40
+    - network_or_recharge_issue: precision 0.000, recall 0.000, support 40
+    - order_delay: precision 0.000, recall 0.000, support 20
+    - payment_failed: precision 0.111, recall 0.050, support 20
+    - refund_status: precision 0.000, recall 0.000, support 20
+    - wrong_or_damaged_item: precision 0.000, recall 0.000, support 40
+    - (invalid): precision 0.000, recall 0.000, support 0
+    - en confusion: billing_dispute->(invalid) 10, cancel_order->(invalid) 19, feedback_or_other->(invalid) 14, kyc_verification->payment_failed 1, kyc_verification->(invalid) 16, login_issue->(invalid) 14, network_or_recharge_issue->payment_failed 1, network_or_recharge_issue->(invalid) 18
+    - hi confusion: billing_dispute->(invalid) 5, cancel_order->(invalid) 8, feedback_or_other->(invalid) 5, kyc_verification->(invalid) 6, login_issue->(invalid) 8, network_or_recharge_issue->(invalid) 10, order_delay->(invalid) 3, payment_failed->(invalid) 1
+    - hinglish confusion: billing_dispute->(invalid) 5, cancel_order->(invalid) 12, feedback_or_other->(invalid) 1, kyc_verification->payment_failed 2, kyc_verification->(invalid) 15, login_issue->payment_failed 1, login_issue->(invalid) 16, network_or_recharge_issue->(invalid) 11
 - smollm-lora: quality 0.032 (95% interval 0.020 to 0.048), n=300, cost INR 35.5556/1k, latency p50 384.0 ms
   - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
   - en: 0.012 on 142 examples (0.002 to 0.030)
   - hi: 0.058 on 60 examples (0.033 to 0.083)
   - hinglish: 0.043 on 98 examples (0.013 to 0.077)
+  - paired quality difference versus baseline: -0.908 (-0.934 to -0.880) on 300 examples
+  - classification accuracy 0.013 on 300 labelled examples
+    - billing_dispute: precision 0.000, recall 0.000, support 20
+    - cancel_order: precision 1.000, recall 0.025, support 40
+    - feedback_or_other: precision 0.000, recall 0.000, support 20
+    - kyc_verification: precision 0.000, recall 0.000, support 40
+    - login_issue: precision 0.000, recall 0.000, support 40
+    - network_or_recharge_issue: precision 0.000, recall 0.000, support 40
+    - order_delay: precision 0.000, recall 0.000, support 20
+    - payment_failed: precision 0.125, recall 0.150, support 20
+    - refund_status: precision 0.000, recall 0.000, support 20
+    - wrong_or_damaged_item: precision 0.000, recall 0.000, support 40
+    - (invalid): precision 0.000, recall 0.000, support 0
+    - en confusion: billing_dispute->payment_failed 1, billing_dispute->(invalid) 9, cancel_order->(invalid) 19, feedback_or_other->payment_failed 1, feedback_or_other->(invalid) 13, kyc_verification->(invalid) 17, login_issue->(invalid) 15, network_or_recharge_issue->payment_failed 1
+    - hi confusion: billing_dispute->payment_failed 2, billing_dispute->(invalid) 3, cancel_order->payment_failed 2, cancel_order->(invalid) 6, feedback_or_other->payment_failed 2, feedback_or_other->(invalid) 3, kyc_verification->payment_failed 1, kyc_verification->(invalid) 5
+    - hinglish confusion: billing_dispute->(invalid) 5, cancel_order->(invalid) 12, feedback_or_other->(invalid) 1, kyc_verification->payment_failed 3, kyc_verification->(invalid) 14, login_issue->kyc_verification 1, login_issue->payment_failed 1, login_issue->(invalid) 15
 
 ## Why
 
+- bharat-tiny-v2 did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - keyword-rules did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance
+- qwen-0.5b did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - smollm-local did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - smollm-lora did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; hinglish quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 
@@ -38,6 +143,7 @@ Price table date: 2026-12-20. USD/INR: 92.23.
 - This run uses the public synthetic dataset Sachin-099/hinglish-support-intents-india, CC BY 4.0. It is not a startup export.
 - The free Gemini Helium quota on this key was 20 requests per day, so the held-out baseline used gemini-3.5-flash-lite.
 - Language labels are heuristic-v0. Self-hosted costs use the default GPU price table, not a measured bill.
+- Qwen2.5-0.5B-Instruct and Bharat-Tiny-LLM-v2 were scored on CPU. Bharat-Tiny-LLM-v2 often replied with free text instead of one allowed label.
 
 ## Rollout plan
 

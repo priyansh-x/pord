@@ -105,7 +105,10 @@ pord proxy --task ticket-classification
 pord rollback --task ticket-classification --by "your name"
 pord judge-check --task ticket-classification
 pord monitor --task ticket-classification --from new-logs.jsonl --map mapping.yaml
+pord language-check --task ticket-classification --from language-labels.csv
 ```
+
+`language-labels.csv` needs `trace_id` and `language`.
 
 `judge-check` needs judge criteria in `eval.yaml`. `monitor` scores the new file and compares it with the saved run. It does not change the live route. Set `max_latency_p95_ms` in `eval.yaml` when the task has a latency limit.
 

@@ -1,6 +1,7 @@
 from pathlib import Path
 
 from pord.evals import score_output
+from pord.language_check import check_language_labels
 from pord.judge import agreement_report
 from pord.metrics import classification_report
 from pord.monitor import compare_to_report
@@ -57,7 +58,12 @@ def test_classification_report_and_paired_difference():
     report = classification_report(rows)
     assert report["available"] is True
     assert report["overall"]["per_class"]["refund"]["recall"] == 0.5
-    assert report["by_language"]["hi"]["confusion"]["refund"]["other"] == 1
+    assert report["by_language"]["hi"]["confusion"]["refund"]["(invalid)"] == 1
+    messy = classification_report(
+        [{"language": "en", "label": "refund", "output": "Please refund the payment for the cancelled plan."}]
+    )
+    assert "(invalid)" in messy["overall"]["per_class"]
+    assert "Please refund the payment for the cancelled plan." not in messy["overall"]["per_class"]
     baseline = {"rows": [{"trace_id": "a", "quality": 1.0}, {"trace_id": "b", "quality": 1.0}]}
     candidate = {"rows": rows}
     paired = paired_against_baseline(baseline, candidate)
@@ -129,6 +135,16 @@ def test_judge_agreement_and_pan_redaction_and_json_fields():
         {},
     )
     assert scored["quality"] == 1.0
+
+
+def test_language_check_reports_agreement():
+    traces = [
+        {"id": "a", "input_messages": [{"role": "user", "content": "Please refund the payment."}]},
+        {"id": "b", "input_messages": [{"role": "user", "content": "Mera refund abhi tak nahi aaya"}]},
+    ]
+    result = check_language_labels(traces, {"a": "en", "b": "hinglish"})
+    assert result["agreement"] == 1.0
+    assert result["by_human_language"]["hinglish"]["n"] == 1
 
 
 def test_report_includes_classification(tmp_path: Path):

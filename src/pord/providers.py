@@ -153,7 +153,11 @@ def _local_hf(candidate: dict[str, Any], messages: list[dict[str, str]]) -> str:
         tokenizer = AutoTokenizer.from_pretrained(model_id)
         if tokenizer.pad_token is None:
             tokenizer.pad_token = tokenizer.eos_token
-        model = AutoModelForCausalLM.from_pretrained(model_id)
+        load_kwargs = {}
+        dtype_name = candidate.get("dtype")
+        if dtype_name:
+            load_kwargs["dtype"] = getattr(torch, str(dtype_name))
+        model = AutoModelForCausalLM.from_pretrained(model_id, **load_kwargs)
         if adapter:
             from peft import PeftModel
 

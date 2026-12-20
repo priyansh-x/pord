@@ -401,6 +401,29 @@ def shadow_compare(task_id: str = typer.Option(..., "--task"), project: Path | N
     typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
 
 
+@app.command("language-check")
+def language_check(
+    task_id: str = typer.Option(..., "--task"),
+    source: Path = typer.Option(..., "--from"),
+    project: Path | None = typer.Option(None, "--project"),
+) -> None:
+    """Compare heuristic language labels with a CSV of human language labels."""
+    from pord.language_check import check_language_labels
+
+    root = _project(project)
+    folder = task_dir(root, task_id)
+    traces = read_jsonl(folder / "traces.jsonl")
+    with source.open(encoding="utf-8", newline="") as handle:
+        human = {
+            str(row.get("trace_id") or row.get("id")): str(row.get("language") or row.get("value")).strip()
+            for row in csv.DictReader(handle)
+            if row.get("language") or row.get("value")
+        }
+    result = check_language_labels(traces, human)
+    write_json(folder / "reports" / "language-check.json", result)
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+
+
 @app.command("judge-check")
 def judge_check(
     task_id: str = typer.Option(..., "--task"),
@@ -541,7 +564,11 @@ def _report_payload(root: Path, task_id: str) -> dict:
     suite = read_yaml(folder / "eval.yaml")
     prices = load_prices(root / "prices.yaml")
     split = read_json(folder / "split.json")
+    from pord.metrics import classification_report
+
     for run in runs:
+        if run.get("rows"):
+            run["classification"] = classification_report(run["rows"])
         if run["candidate_id"] == "baseline":
             continue
         run["paired_difference"] = paired_against_baseline(baseline, run)

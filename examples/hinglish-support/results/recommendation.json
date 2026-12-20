@@ -4,6 +4,18 @@
   "summary": "Do not switch. No cheaper candidate passed the held-out comparison.",
   "candidates": [
     {
+      "candidate_id": "bharat-tiny-v2",
+      "passed": false,
+      "reasons": [
+        "must-pass rate is worse than the baseline beyond tolerance",
+        "overall quality is worse than the baseline beyond tolerance",
+        "en quality is worse than the baseline beyond tolerance",
+        "hi quality is worse than the baseline beyond tolerance",
+        "hinglish quality is worse than the baseline beyond tolerance",
+        "cost per 1,000 requests is not lower than the baseline"
+      ]
+    },
+    {
       "candidate_id": "keyword-rules",
       "passed": false,
       "reasons": [
@@ -12,6 +24,18 @@
         "en quality is worse than the baseline beyond tolerance",
         "hi quality is worse than the baseline beyond tolerance",
         "hinglish quality is worse than the baseline beyond tolerance"
+      ]
+    },
+    {
+      "candidate_id": "qwen-0.5b",
+      "passed": false,
+      "reasons": [
+        "must-pass rate is worse than the baseline beyond tolerance",
+        "overall quality is worse than the baseline beyond tolerance",
+        "en quality is worse than the baseline beyond tolerance",
+        "hi quality is worse than the baseline beyond tolerance",
+        "hinglish quality is worse than the baseline beyond tolerance",
+        "cost per 1,000 requests is not lower than the baseline"
       ]
     },
     {

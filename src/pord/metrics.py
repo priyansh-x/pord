@@ -28,12 +28,21 @@ def _by_language(rows: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
 
 
 def _scores(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    labels = sorted({str(row["label"]) for row in rows} | {str(row.get("output") or "") for row in rows})
+    known = sorted({str(row["label"]) for row in rows})
+    labels = [*known, "(invalid)"]
     confusion: dict[str, dict[str, int]] = {label: {other: 0 for other in labels} for label in labels}
     for row in rows:
         expected = str(row["label"])
-        predicted = str(row.get("output") or "")
+        predicted = str(row.get("output") or "").strip()
+        if predicted not in known:
+            predicted = "(invalid)"
         confusion[expected][predicted] += 1
+    # Drop the invalid column and row when every output was an allowed label.
+    if all(confusion[label]["(invalid)"] == 0 for label in known) and all(
+        confusion["(invalid)"][other] == 0 for other in labels
+    ):
+        labels = known
+        confusion = {label: {other: confusion[label][other] for other in known} for label in known}
     per_class = {}
     for label in labels:
         true_positive = confusion[label][label]

@@ -312,6 +312,8 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
             overall = classification["overall"]
             lines.append(f"  - classification accuracy {overall['accuracy']:.3f} on {overall['n']} labelled examples")
             for label, scores in overall["per_class"].items():
+                if scores["support"] == 0 and label != "(invalid)":
+                    continue
                 lines.append(
                     f"    - {label}: precision {scores['precision']:.3f}, recall {scores['recall']:.3f}, "
                     f"support {scores['support']}"
