@@ -107,10 +107,10 @@ Status column: **verified** means the licence and access were checked on 21 Dece
 | E1 | Intent classification, 60 intents | MASSIVE 1.1 (Amazon), human-localised from SLURP | CC BY 4.0, per [NOTICE.md](https://github.com/alexa/massive/blob/main/NOTICE.md); download on Amazon S3 (40 MB) | en-US, hi-IN (parallel) | voice assistants, support routing, app commands | verified |
 | E2 | Slot extraction, full frame right | MASSIVE 1.1 slots, 55 slot types | CC BY 4.0 | en-US, hi-IN | booking and intake bots; the Indian-language twin of Interlock's extraction study | verified |
 | E3 | Code-mixed sentiment | SemEval-2020 Task 9 SentiMix | CC BY 4.0 (`examples/sentimix-hinglish/ATTRIBUTION.md`) | Hinglish (real tweets) | social listening, review triage, support tone | already set up; baseline pending |
-| E4 | Hinglish-to-Devanagari transliteration | ai4bharat/Aksharantar | to verify | Hindi romanised to native script | search, voice text normalisation, chat input | to verify |
+| E4 | Hinglish-to-Devanagari transliteration | ai4bharat/Aksharantar | metadata says only "cc"; exact variant to verify on the card | Hindi romanised to native script | search, voice text normalisation, chat input | to verify |
 | E5 | Hindi sentence summarisation | ai4bharat/IndicSentenceSummarization (IndicNLG) | CC BY-NC 4.0 (datasets-server info) | hi | headline and notification writing | verified; non-commercial, so a research result only, never a commercial switch |
-| E6 | Hindi named entity extraction | ai4bharat/Naamapadam | to verify | hi | KYC, document intake | to verify |
-| E7 | Hindi extractive QA | ai4bharat/IndicQA | to verify | hi | support knowledge bots | to verify |
+| E6 | Hindi named entity extraction | ai4bharat/Naamapadam | CC0 1.0 (Hugging Face metadata) | hi | KYC, document intake | verified |
+| E7 | Hindi extractive QA | ai4bharat/IndicQA | CC BY 4.0 (Hugging Face metadata) | hi | support knowledge bots | verified |
 | E8 | Support intent (redo) | Sachin-099/hinglish-support-intents-india | CC BY 4.0 | en, hi, Hinglish | support routing | redo only after a human check of at least 20 labels per D9; until then a practice set |
 
 **Gap [Fact]:** none of the verified sets has Hinglish except SentiMix. MASSIVE has hi-IN in Devanagari, not romanised Hinglish. Making Hinglish by transliterating MASSIVE would be synthetic and must be labelled so.
@@ -142,7 +142,8 @@ The CPU floor is cheap, shows how hard the task is, and is often embarrassingly 
 
 - E3 SentiMix: finish the baseline, add rungs 3 to 5.
 - E5 summarisation: needs a model judge or ROUGE; report both and say which one decides.
-- E4, E6, E7: after licences are verified.
+- E6, E7: licences verified on 21 December 2026 from Hugging Face metadata. Both use loading scripts, so data must come from the repository files, not the datasets server.
+- E4: after the exact licence is confirmed.
 
 ---
 
