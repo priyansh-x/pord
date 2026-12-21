@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Geist;font-weight:400;src:url(node_modules/@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2)}
+@font-face{font-family:Geist;font-weight:500;src:url(node_modules/@fontsource/geist-sans/files/geist-sans-latin-500-normal.woff2)}
+@font-face{font-family:Geist;font-weight:600;src:url(node_modules/@fontsource/geist-sans/files/geist-sans-latin-600-normal.woff2)}
+@font-face{font-family:GeistMono;font-weight:400;src:url(node_modules/@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2)}
+@font-face{font-family:GeistMono;font-weight:500;src:url(node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2)}
+html,body{margin:0;background:#0A0A0A}
+canvas{display:block}
+</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>
+/* ---------- DATA LAYER (#21): every number and string lives here ---------- */
+const DATA = {
+  invoice: { title: "frontier-api · monthly invoice", tag: "Illustrative",
+    lines: [["classify-ticket", "4.2M calls"], ["extract-kyc", "1.1M calls"], ["support-reply", "2.3M calls"]],
+    from: 312000, to: 418000, after: 158000, ownedShare: 62 },
+  question: ["Could a smaller model", "do this work?"],
+  answer: "Nobody can prove it.",
+  importCmd: "pord import logs.jsonl --map mapping.yaml",
+  importOut: ["✓ traces imported", "  languages  en · hi · hinglish", "  task       support-intent"],
+  heldOut: 300,
+  baseline: { name: "frontier model", q: 0.940 },
+  candidates: [ { name: "keyword-rules", q: 0.613 }, { name: "qwen-0.5b", q: 0.527 }, { name: "bharat-tiny-v2", q: 0.022 } ],
+  verdict: "Do not switch.",
+  source: "Real pord run · public Hinglish support set · 300 held-out examples",
+  rollout: ["shadow", "5%", "25%", "100%"],
+  tagline: ["Own your intelligence.", "Stop renting it."],
+  sub: "Local-first. No account. Your logs never leave your machine.",
+  cta: "pord demo",
+};
+
+/* ---------- TIMING: 120 BPM, cuts land 2 frames early (#02) ---------- */
+const FPS = 30, BEAT = 0.5, EARLY = 2 / FPS, DURATION = 46;
+const B = n => n * BEAT;
+const CUT = n => B(n) - EARLY;
+const S = { invoice: 0, question: CUT(10), terminal: CUT(18), steps: CUT(26), report: CUT(48), rollout: CUT(64), wide: CUT(72), end: CUT(80) };
+
+/* ---------- helpers ---------- */
+const C = { ink: "#0A0A0A", ink2: "#141414", ink3: "#1F1F1F", bone: "#F5F1EA", hz: "#FF5A1F" };
+const bone = a => `rgba(245,241,234,${a})`, ink = a => `rgba(10,10,10,${a})`, hz = a => `rgba(255,90,31,${a})`;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 4);                    // ease-out quart
+const eio = x => x < .5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+const SANS = (w, s) => `${w} ${s}px Geist, Inter, sans-serif`;
+const MONO = (w, s) => `${w} ${s}px GeistMono, "DejaVu Sans Mono", monospace`;
+const rupee = n => "₹" + Math.round(n).toLocaleString("en-IN");
+function rng(seed) { return () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296; }
+
+const cv = document.getElementById("c"), x = cv.getContext("2d");
+function txt(s, X, Y, font, color, align = "left", ls = 0) {
+  x.font = font; x.fillStyle = color; x.textAlign = align; x.textBaseline = "alphabetic";
+  x.letterSpacing = ls + "px"; x.fillText(s, X, Y); x.letterSpacing = "0px";
+}
+// text that rises in from a mask: reveal p in [0,1]
+function rise(s, X, Y, font, color, p, align = "left", ls = 0, size = 80) {
+  if (p <= 0) return;
+  x.save(); x.beginPath(); x.rect(0, Y - size * 1.05, 1920, size * 1.5); x.clip();
+  txt(s, X, Y + (1 - eo(p)) * size * 1.1, font, color, align, ls); x.restore();
+}
+function tag(s, X, Y, color = bone(.5)) {
+  x.font = MONO(500, 18); const w = x.measureText(s.toUpperCase()).width + 28;
+  x.strokeStyle = color; x.lineWidth = 1.5; x.strokeRect(X - w, Y - 26, w, 36);
+  txt(s.toUpperCase(), X - 14, Y - 1, MONO(500, 18), color, "right", 1.5);
+}
+const EVENTS = [];  // sound cues, consumed by audio.py
+const ev = (t, type, extra = {}) => EVENTS.push({ t: +t.toFixed(4), type, ...extra });
+
+/* ---------- 1. INVOICE: open on the chore (#17) ---------- */
+function invoiceCard(t, cx, cy, sc, bill, showTag) {
+  x.save(); x.translate(cx, cy); x.scale(sc, sc);
+  const W = 860, H = 560;
+  x.fillStyle = C.ink2; x.fillRect(-W / 2, -H / 2, W, H);
+  x.strokeStyle = bone(.12); x.lineWidth = 2; x.strokeRect(-W / 2, -H / 2, W, H);
+  txt(DATA.invoice.title, -W / 2 + 48, -H / 2 + 76, MONO(400, 26), bone(.55));
+  DATA.invoice.lines.forEach((l, i) => {
+    const p = prog(t, 0.35 + i * 0.5, 0.75 + i * 0.5);
+    x.globalAlpha = p;
+    const y = -H / 2 + 170 + i * 72 + (1 - eo(p)) * 20;
+    txt(l[0], -W / 2 + 48, y, MONO(400, 32), C.bone);
+    txt(l[1], W / 2 - 48, y, MONO(400, 32), bone(.55), "right");
+    x.fillStyle = bone(.08); x.fillRect(-W / 2 + 48, y + 26, W - 96, 2);
+    x.globalAlpha = 1;
+  });
+  txt("total this month", -W / 2 + 48, H / 2 - 64, SANS(400, 30), bone(.55));
+  txt(rupee(bill), W / 2 - 48, H / 2 - 56, SANS(500, 96), C.hz, "right", -3);
+  x.restore();
+  if (showTag) tag(DATA.invoice.tag, 1920 - 96, 96);
+}
+function sInvoice(t) {
+  x.fillStyle = C.ink; x.fillRect(0, 0, 1920, 1080);
+  const cp = eio(prog(t, 1.6, 4.6));
+  const bill = lerp(DATA.invoice.from, DATA.invoice.to, cp);
+  const push = 1 + 0.035 * t / 5;                   // slow push-in, motion carries into the cut
+  invoiceCard(t, 1180, 560, push, bill, true);
+  rise("Your AI bill.", 120, 480, SANS(500, 88), C.bone, prog(t, 0.1, 0.6), "left", -3, 88);
+  rise("Every month.", 120, 584, SANS(500, 88), bone(.4), prog(t, B(4), B(4) + .5), "left", -3, 88);
+}
+
+/* ---------- 2. QUESTION ---------- */
+function sQuestion(t) {
+  x.fillStyle = C.hz; x.fillRect(0, 0, 1920, 1080);
+  rise(DATA.question[0], 120, 470, SANS(500, 124), C.ink, prog(t, EARLY, EARLY + .45), "left", -5, 124);
+  rise(DATA.question[1], 120, 610, SANS(500, 124), C.ink, prog(t, EARLY + .15, EARLY + .6), "left", -5, 124);
+  // the answer breaks the rhythm: arrives on beat 6, alone, smaller (#03)
+  const a = prog(t, EARLY + B(5), EARLY + B(5) + .35);
+  rise(DATA.answer, 120, 800, SANS(500, 64), ink(.75), a, "left", -2, 64);
+}
+
+/* ---------- 3. TERMINAL: the exact control ---------- */
+const TYPE_START = EARLY + 0.35, TYPE_CPS = 22;
+const CURSOR_ROW = { x: 200, y: 452 };
+function sTerminal(t) {
+  x.fillStyle = C.ink; x.fillRect(0, 0, 1920, 1080);
+  x.fillStyle = C.ink2; x.fillRect(120, 300, 1680, 480);
+  x.strokeStyle = bone(.1); x.lineWidth = 2; x.strokeRect(120, 300, 1680, 480);
+  [0, 1, 2].forEach(i => { x.fillStyle = bone(.18); x.beginPath(); x.arc(160 + i * 30, 336, 7, 0, 7); x.fill(); });
+  const n = clamp(Math.floor((t - TYPE_START) * TYPE_CPS), 0, DATA.importCmd.length);
+  txt("$", 160, 452, MONO(400, 40), C.hz);
+  x.font = MONO(400, 40); x.letterSpacing = "0px";
+  const typed = DATA.importCmd.slice(0, n);
+  txt(typed, 200, 452, MONO(400, 40), C.bone);
+  const cw = x.measureText(typed).width;
+  const done = TYPE_START + DATA.importCmd.length / TYPE_CPS;
+  const outAt = done + 0.35;
+  if (t < outAt && (Math.floor(t * 3) % 2 === 0 || t < done)) { x.fillStyle = C.hz; x.fillRect(200 + cw + 4, 418, 22, 42); }
+  DATA.importOut.forEach((l, i) => {
+    const p = prog(t, outAt + i * 0.25, outAt + i * 0.25 + .2);
+    x.globalAlpha = p; txt(l, 160, 540 + i * 58, MONO(400, 34), i === 0 ? C.hz : bone(.6)); x.globalAlpha = 1;
+  });
+  // second prompt: cursor waits in a fixed spot; the dots will pour out of it (#07, #20)
+  const p2 = outAt + 0.9;
+  if (t > p2) { txt("$", 160, 736, MONO(400, 40), C.hz); if (Math.floor(t * 3) % 2 === 0) { x.fillStyle = C.hz; x.fillRect(204, 702, 22, 42); } }
+}
+for (let i = 0; i < DATA.importCmd.length; i++) ev(S.terminal + TYPE_START + i / TYPE_CPS, "key", { i });
+ev(S.terminal + TYPE_START + DATA.importCmd.length / TYPE_CPS + 0.08, "enter");
+
+/* ---------- 4. STEPS: one set of dots, always in view (#01, #05) ---------- */
+const N = 1000, H = DATA.heldOut;
+const R = rng(7), dots = [];
+for (let i = 0; i < N; i++) dots.push({ r: R(), r2: R(), held: false, rank: 0 });
+// choose held-out set deterministically
+const order = [...dots.keys()].sort((a, b) => dots[a].r - dots[b].r);
+order.slice(0, H).forEach((d, k) => { dots[d].held = true; dots[d].hk = k; });
+order.slice(H).forEach((d, k) => { dots[d].tk = k; });
+const rk = [...Array(H).keys()]; { const g = rng(11); for (let i = H - 1; i > 0; i--) { const j = Math.floor(g() * (i + 1)); [rk[i], rk[j]] = [rk[j], rk[i]]; } }
+rk.forEach((hk, r) => { dots[order[hk]].rank = r; });
+
+const GRID = { cols: 50, gap: 22, x0: 1920 / 2 - 49 * 22 / 2 + 220, y0: 290 };  // import layout
+function posImport(i) { const c = i % 50, r = Math.floor(i / 50); return [GRID.x0 + c * 22 - 220, GRID.y0 + r * 22]; }
+function posSplit(d) {
+  if (d.held) { const k = d.hk, c = k % 15, r = Math.floor(k / 15); return [1180 + c * 34, 250 + r * 30]; }
+  const k = d.tk, c = k % 28, r = Math.floor(k / 28); return [190 + c * 22, 300 + r * 22];
+}
+function posFocus(d) { // held-out grid centred, training fades off-left
+  if (d.held) { const k = d.hk, c = k % 20, r = Math.floor(k / 20); return [1000 + c * 40, 270 + r * 40]; }
+  const k = d.tk, c = k % 28, r = Math.floor(k / 28); return [-900 + c * 22, 300 + r * 22];
+}
+const STEP = [  // local beat starts, lengths 4,5,4,5,4: deliberately uneven, pulse holds it together (#14)
+  { at: 0, n: "01", cmd: "pord import", cap: ["Every request your product made.", "But which ones can you test on?"] },
+  { at: 4, n: "02", cmd: "pord split --seed 7", cap: ["300 held out.", "Never trained on, never peeked at."] },
+  { at: 9, n: "03", cmd: "pord baseline", cap: ["The model you pay for today.", "Scored on the same 300."] },
+  { at: 13, n: "04", cmd: "pord candidates", cap: ["Cheaper options.", "Same 300 examples. Same rules."] },
+];
+const SB = k => EARLY + B(STEP[k].at);  // local time of step k impact
+const toBars0 = t => eio(prog(t, B(22) - .55, B(22)));
+function candIndexAt(lt) { const k = Math.floor((lt - SB(3)) / (BEAT * 2)); return clamp(k, 0, 2); }
+function sSteps(t) {
+  x.fillStyle = C.ink; x.fillRect(0, 0, 1920, 1080);
+  const k = STEP.reduce((a, s, i) => (t >= SB(i) - 0.001 ? i : a), 0), st = STEP[k];
+  // step header + command
+  txt(st.n, 120, 170, MONO(500, 28), C.hz);
+  rise(st.cmd, 180, 170, MONO(400, 28), bone(.6), prog(t, SB(k), SB(k) + .3), "left", 0, 30);
+  x.globalAlpha = 1 - toBars0(t);
+  rise(st.cap[0], 120, 860, SANS(500, 64), C.bone, prog(t, SB(k), SB(k) + .4), "left", -2, 64);
+  rise(st.cap[1], 120, 940, SANS(500, 64), bone(.4), prog(t, SB(k) + .5, SB(k) + .9), "left", -2, 64);
+  x.globalAlpha = 1;
+  // dot positions
+  const pSplit = eio(prog(t, SB(1) - .1, SB(1) + .7));
+  const pFocus = eio(prog(t, SB(2) - .1, SB(2) + .7));
+  const toBars = eio(prog(t, B(22) - .55, B(22))); // into report bars, continues across the cut
+  let qNow = -1, label = "", cIdx = -1;
+  if (k === 2) { qNow = DATA.baseline.q * prog(t, SB(2) + .8, SB(2) + 2.0); label = DATA.baseline.name; }
+  if (k === 3) { cIdx = candIndexAt(t); qNow = DATA.candidates[cIdx].q; label = DATA.candidates[cIdx].name; }
+  const lit = Math.round(qNow * H);
+  for (let i = 0; i < N; i++) {
+    const d = dots[i];
+    // stream out of the terminal cursor (204,722) in the first beats
+    const born = d.r2 * 1.1, pb = eo(prog(t, born * 0.9, born * 0.9 + 0.55));
+    let [px, py] = posImport(i);
+    px = lerp(215, px, pb); py = lerp(722, py, pb);
+    const [sx, sy] = posSplit(d), [fx, fy] = posFocus(d);
+    px = lerp(px, sx, pSplit); py = lerp(py, sy, pSplit);
+    px = lerp(px, fx, pFocus); py = lerp(py, fy, pFocus);
+    if (toBars > 0) {  // collapse into the frontier bar's start, matched across the cut (#07)
+      const bx = d.held ? 620 + (d.hk % 60) * 0.8 : -200, by = d.held ? 320 - 22 + (d.hk / 300) * 44 : py;
+      px = lerp(px, bx, toBars); py = lerp(py, by, toBars);
+    }
+    let col = bone(.55), rad = 5;
+    if (d.held && pSplit > 0) { col = `rgba(245,241,234,${.55 + .45 * pSplit})`; rad = 5 + 3 * pSplit + 3 * pFocus; }
+    if (!d.held) col = bone(.55 - .35 * pSplit);
+    if (d.held && qNow >= 0) {
+      const ok = d.rank < lit, scored = k === 3 || t > SB(2) + 2.0;
+      col = ok ? C.bone : (scored ? hz(.85) : bone(.3)); rad = ok ? 11 : 7;
+    }
+    x.fillStyle = col; x.beginPath(); x.arc(px, py, rad, 0, 7); x.fill();
+  }
+  if (pSplit > 0 && pFocus < 1) {
+    x.globalAlpha = pSplit * (1 - pFocus);
+    txt("train", 190, 250, MONO(400, 26), bone(.45)); txt("held out", 1180, 205, MONO(400, 26), C.hz);
+    x.globalAlpha = 1;
+  }
+  x.globalAlpha = 1 - toBars;
+  if (qNow >= 0) {
+    txt(label, 1760, 210, MONO(400, 28), bone(.6), "right");
+    txt(qNow.toFixed(3), 1760, 140, SANS(500, 72), k === 2 ? C.bone : C.hz, "right", -2);
+  }
+  x.globalAlpha = 1;
+}
+STEP.forEach((s, i) => { if (i) ev(S.steps + SB(i) - .1, "whoosh", { len: .8 }); });
+ev(S.steps, "pour", { len: 1.4 });
+[0, 1, 2].forEach(c => ev(S.steps + SB(3) + c * BEAT * 2, "blip", { c }));
+
+/* ---------- 5. REPORT: count up, drop the music, land the verdict ---------- */
+const ROWS = [DATA.baseline, ...DATA.candidates];
+const VERDICT = EARLY + B(9);  // local: music drops one beat before (#13)
+function sReport(t) {
+  x.fillStyle = C.ink; x.fillRect(0, 0, 1920, 1080);
+  txt("report · support-intent", 120, 170, MONO(500, 28), C.hz);
+  const dim = 1 - 0.6 * eo(prog(t, VERDICT, VERDICT + .25));
+  x.globalAlpha = dim;
+  ROWS.forEach((r, i) => {
+    const y = 320 + i * 120, p = eio(prog(t, EARLY + i * .35, EARLY + i * .35 + 1.6));
+    txt(r.name, 120, y + 12, MONO(400, 34), i ? bone(.6) : C.bone);
+    x.fillStyle = bone(.07); x.fillRect(620, y - 22, 1000, 44);
+    x.fillStyle = i ? bone(.5) : C.bone; x.fillRect(620, y - 22, Math.max(i ? 0 : 48 * (1 - p), 1000 * r.q * p), 44);
+    txt((r.q * p).toFixed(3), 1800, y + 16, SANS(500, 48), i ? bone(.6) : C.bone, "right", -1);
+  });
+  // threshold: baseline line drawn down through the chart
+  const lp = eo(prog(t, EARLY + 1.9, EARLY + 2.4));
+  x.fillStyle = C.hz; x.fillRect(620 + 1000 * DATA.baseline.q - 1, 280, 3, 480 * lp);
+  x.globalAlpha = 1;
+  // verdict: hard stop, then hold still (#22)
+  if (t >= VERDICT) {
+    x.fillStyle = ink(.9 * prog(t, VERDICT, VERDICT + .15)); x.fillRect(0, 0, 1920, 1080);
+    txt(DATA.verdict, 960, 600, SANS(600, 180), C.hz, "center", -7);
+    x.globalAlpha = prog(t, VERDICT + 1.0, VERDICT + 1.4);
+    txt("No candidate matched the model you pay for. pord says so.", 960, 700, SANS(400, 40), C.bone, "center");
+    txt(DATA.source, 960, 1000, MONO(400, 22), bone(.45), "center");
+    x.globalAlpha = 1;
+  }
+}
+ROWS.forEach((r, i) => ev(S.report + EARLY + i * .35, "tick-run", { len: 1.6 }));
+ev(S.report + VERDICT - BEAT, "drop");
+ev(S.report + VERDICT, "hit");
+
+/* ---------- 6. ROLLOUT ---------- */
+function sRollout(t) {
+  x.fillStyle = C.bone; x.fillRect(0, 0, 1920, 1080);
+  rise("When one passes,", 120, 300, SANS(500, 96), C.ink, prog(t, EARLY, EARLY + .45), "left", -4, 96);
+  rise("pord writes the rollout.", 120, 410, SANS(500, 96), ink(.45), prog(t, EARLY + .2, EARLY + .65), "left", -4, 96);
+  const xs = [200, 640, 1080, 1520], y = 640;
+  x.fillStyle = ink(.12); x.fillRect(200, y - 2, 1320, 4);
+  const fp = eio(prog(t, EARLY + B(2), EARLY + B(6)));
+  x.fillStyle = C.hz; x.fillRect(200, y - 3, 1320 * fp, 6);
+  DATA.rollout.forEach((s, i) => {
+    const on = fp >= i / 3 - 0.001;
+    x.fillStyle = on ? C.hz : C.bone; x.strokeStyle = on ? C.hz : ink(.3); x.lineWidth = 3;
+    x.beginPath(); x.arc(xs[i], y, 18, 0, 7); x.fill(); x.stroke();
+    txt(s, xs[i], y + 80, MONO(500, 36), on ? C.ink : ink(.35), "center");
+  });
+  x.globalAlpha = prog(t, EARLY + B(5), EARLY + B(5) + .4);
+  txt("fallback to the current model at every stage · one-command rollback", 120, 900, MONO(400, 28), ink(.6));
+  x.globalAlpha = 1;
+}
+[0, 1, 2, 3].forEach(i => ev(S.rollout + EARLY + B(2) + i * (B(4) / 3), "step", { i }));
+
+/* ---------- 7. THE OPENING SHOT, WIDER (#19) ---------- */
+function sWide(t) {
+  x.fillStyle = C.ink; x.fillRect(0, 0, 1920, 1080);
+  const zp = eio(prog(t, 0, .9));
+  const sc = lerp(1.035, 0.78, zp), cx = lerp(1180, 620, zp);
+  const bp = eio(prog(t, EARLY + B(2), EARLY + B(6)));
+  invoiceCard(9, cx, 560, sc, lerp(DATA.invoice.to, DATA.invoice.after, bp), true);
+  // the new context: a model you own
+  x.globalAlpha = zp;
+  const X0 = 1160, W = 600, Y0 = 342, Hh = 436;
+  x.fillStyle = C.ink2; x.fillRect(X0, Y0, W, Hh); x.strokeStyle = C.hz; x.lineWidth = 2; x.strokeRect(X0, Y0, W, Hh);
+  txt("a model you own", X0 + 40, Y0 + 66, MONO(400, 24), C.hz);
+  txt(Math.round(DATA.invoice.ownedShare * bp) + "%", X0 + 40, Y0 + 230, SANS(500, 150), C.bone, "left", -6);
+  txt("of the traffic it passed", X0 + 40, Y0 + 290, SANS(400, 30), bone(.55));
+  x.fillStyle = bone(.08); x.fillRect(X0 + 40, Y0 + 350, W - 80, 10);
+  x.fillStyle = C.hz; x.fillRect(X0 + 40, Y0 + 350, (W - 80) * DATA.invoice.ownedShare / 100 * bp, 10);
+  x.globalAlpha = 1;
+}
+ev(S.wide, "whoosh", { len: .9 });
+ev(S.wide + EARLY + B(2), "tick-run", { len: B(4) });
+
+/* ---------- 8. END CARD: flash in, then hold still ---------- */
+function sEnd(t) {
+  x.fillStyle = C.ink; x.fillRect(0, 0, 1920, 1080);
+  x.font = SANS(600, 220); x.letterSpacing = "-13px";
+  const w = x.measureText("pord").width;
+  txt("pord", 960 - w / 2 - 20, 520, SANS(600, 220), C.bone, "left", -13);
+  x.fillStyle = C.hz; x.beginPath(); x.arc(960 + w / 2 + 6, 500, 22, 0, 7); x.fill();
+  rise(DATA.tagline[0], 960, 670, SANS(500, 60), C.bone, prog(t, .5, .9), "center", -2, 60);
+  rise(DATA.tagline[1], 960, 744, SANS(500, 60), bone(.4), prog(t, .8, 1.2), "center", -2, 60);
+  x.globalAlpha = prog(t, 1.6, 2.0);
+  txt(DATA.sub, 960, 860, SANS(400, 30), bone(.55), "center");
+  x.font = MONO(400, 32); const cw = x.measureText("$ " + DATA.cta).width + 56;
+  x.strokeStyle = bone(.2); x.lineWidth = 2; x.strokeRect(960 - cw / 2, 900, cw, 64);
+  txt("$", 960 - cw / 2 + 28, 943, MONO(400, 32), C.hz); txt(DATA.cta, 960 - cw / 2 + 56, 943, MONO(400, 32), C.bone);
+  x.globalAlpha = 1;
+  // fade out at the very end
+  x.fillStyle = ink(prog(t, DURATION - S.end - .6, DURATION - S.end)); x.fillRect(0, 0, 1920, 1080);
+}
+ev(S.end, "flash"); ev(S.end, "end");
+
+/* ---------- master ---------- */
+const ORDER = [["invoice", sInvoice], ["question", sQuestion], ["terminal", sTerminal], ["steps", sSteps], ["report", sReport], ["rollout", sRollout], ["wide", sWide], ["end", sEnd]];
+ev(S.question, "cut-hit"); ev(S.terminal, "cut"); ev(S.report, "cut"); ev(S.rollout, "music-back");
+function render(T) {
+  let idx = 0; ORDER.forEach(([k], i) => { if (T >= S[k]) idx = i; });
+  const [k, f] = ORDER[idx]; f(T - S[k]);
+  // one flash only (#09): peaks at 80%, previous and next frames show through
+  const fl = T - S.end;
+  if (fl > -0.1 && fl < 0.45) {
+    const a = fl < 0 ? (fl + .1) / .1 : 1 - fl / .45;
+    x.globalCompositeOperation = "screen"; x.fillStyle = `rgba(255,236,220,${.8 * a})`; x.fillRect(0, 0, 1920, 1080);
+    x.globalCompositeOperation = "source-over";
+  }
+  // fine grain, seeded by frame (deterministic)
+  const g = rng(Math.floor(T * FPS) + 1);
+  x.fillStyle = "rgba(245,241,234,.035)";
+  for (let i = 0; i < 2600; i++) x.fillRect(g() * 1920, g() * 1080, 2, 2);
+}
+window.render = render; window.EVENTS = EVENTS; window.DURATION = DURATION; window.FPS = FPS; window.S = S; window.BEAT = BEAT;
+window.ready = document.fonts.load(SANS(500, 40)).then(() => Promise.all([
+  document.fonts.load(SANS(400, 40)), document.fonts.load(SANS(600, 40)), document.fonts.load(MONO(400, 40)), document.fonts.load(MONO(500, 40))]));
+</script></body></html>
