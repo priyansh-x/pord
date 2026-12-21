@@ -13,7 +13,7 @@ A do-not-switch result is a completed pilot. The pilot fails only when the data,
 
 ## What the startup brings
 
-- A JSONL or CSV export of one task. Each row needs an input and, if the current model already answered, that output.
+- A JSONL or CSV export of one task. Each row needs an input. If the current model already answered, include that output. Rows with an input and no output are imported and marked as having no recorded output.
 - The name of the current model, and a price the startup actually pays, or permission to use the editable price table as a starting estimate.
 - A definition of a good answer. For classification, that is the allowed labels and a human label on the held-out examples.
 - The intended use: commercial or research. A commercial pilot blocks a candidate whose licence does not allow that use.
@@ -48,7 +48,7 @@ cd ./pilot
 
 ## The run
 
-Map the export fields, then import. A wrong map imports zero rows and the command exits with an error. Fix the map before continuing.
+Map the export fields, then import. A wrong map imports zero rows and the command exits with an error. Fix the map before continuing. If a later import changes rows already assigned to a task, pord warns that `pord task` must be run again.
 
 ```bash
 pord import logs.jsonl --map mapping.yaml
@@ -63,12 +63,15 @@ fields:
   id: id
   input: text
   output: answer
+  model: model
 defaults:
   output_source: frontier_output
   currency: USD
 tags:
   route: route
 ```
+
+Map `model` to the column that names the current model. If that name is missing, the traces store `unknown`.
 
 Record where the rows and labels came from:
 
@@ -112,6 +115,8 @@ Score the current model. If the export already contains its outputs:
 pord baseline --task support-intent
 ```
 
+`pord baseline` without `--config` refuses when held-out rows have no recorded output.
+
 If the export has inputs and labels but no outputs, score the current model through its endpoint:
 
 ```bash
@@ -142,13 +147,13 @@ The report is `tasks/support-intent/reports/report.md`.
 
 ## How to read the result with the startup
 
-Read the first line first. It says switch, or do not switch.
+Read the first line first. If the rows are synthetic, that line says this is a practice set, not a decision about a startup's traffic. Otherwise it says switch, or do not switch.
 
 Then check, in this order:
 
 1. Held-out size, and whether each language that matters has at least 20 examples.
 2. Quality and must-pass rate against the current model, including the uncertainty interval.
-3. Cost per 1,000 requests in rupees, and whether that cost came from the price table, a serving quote, or measured latency.
+3. Cost per 1,000 requests in rupees, and whether that cost came from the price table, a serving quote, or measured latency. If the baseline model is unknown or missing from the price table, the report says so plainly.
 4. Which labels the candidate still loses.
 5. Licence and provenance. A restricted licence or unchecked model labels block a switch.
 6. The recommendation reasons. A quality win with a higher cost is a do-not-switch.

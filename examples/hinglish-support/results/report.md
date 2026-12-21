@@ -1,3 +1,5 @@
+This is a practice set, not a decision about a startup's traffic.
+
 # Pord report: support-intent
 
 Do not switch. No cheaper candidate passed the held-out comparison.
@@ -268,8 +270,9 @@ Price table date: 2026-12-20. USD/INR: 92.23.
 
 ## Provenance
 
-Rows: synthetic. Labels: human. Licence: CC-BY-4.0.
+Rows: synthetic. Labels: model. Licence: CC-BY-4.0.
 - Rows are recorded as synthetic. This comparison is not a startup export.
+- Labels are recorded as model. A switch waits until a human sample of at least 20 labels agrees at least 90%.
 
 ## Cascade proposals
 
@@ -307,6 +310,7 @@ Rows: synthetic. Labels: human. Licence: CC-BY-4.0.
 - Qwen2.5-1.5B-Instruct was also scored on CPU.
 - sarvamai/sarvam-1 was scored on CPU. Check its licence before any deployment.
 - Rows are recorded as synthetic. This comparison is not a startup export.
+- Labels are recorded as model. A switch waits until a human sample of at least 20 labels agrees at least 90%.
 
 ## Rollout plan
 
