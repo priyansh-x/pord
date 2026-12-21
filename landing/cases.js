@@ -118,7 +118,7 @@
     if (!t) return;
     if (t.dataset.case) { cur = t.dataset.case; open = null; showAll = false; root.querySelectorAll('.c-tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === t))); }
     else if (t.dataset.l) lang = t.dataset.l;
-    else if (t.classList.contains('c-more')) showAll = !showAll;
+    else if (t.classList.contains('c-more')) { showAll = !showAll; render(); $('.c-board', root).scrollIntoView({ block: 'start' }); return; }
     else if (t.dataset.id) open = open === t.dataset.id ? null : t.dataset.id;
     else return;
     render();
