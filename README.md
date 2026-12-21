@@ -75,7 +75,7 @@ pord suggest-tasks
 pord suggest-evals --task ticket-classification
 ```
 
-`mapping.yaml` maps your log fields onto the trace schema. `labels.csv` needs `trace_id` and `value`. `candidates.yaml` lists the cheaper options. A candidate can be a local rule set, or an OpenAI-compatible endpoint:
+`mapping.yaml` maps your log fields onto the trace schema. `labels.csv` needs `trace_id` and `value`. `candidates.yaml` lists the cheaper options. A candidate can be a local rule set, a local Hugging Face model, or an OpenAI-compatible endpoint. `examples/open-model-candidates/candidates.yaml` shows one local open model and one endpoint candidate, with licence and where each runs. That example is not a scored run.
 
 ```yaml
 candidates:

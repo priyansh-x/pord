@@ -141,6 +141,10 @@ Score the cheaper candidates on the same held-out examples:
 pord candidates --task support-intent --config candidates.yaml
 ```
 
+`examples/open-model-candidates/candidates.yaml` is a documented example with one local Hugging Face open model and one OpenAI-compatible endpoint candidate. Each entry records the licence and where that candidate runs. That file is not a scored result. This pilot path does not download those models.
+
+A local `local_hf` candidate runs on the machine that executes pord. An `openai_compatible` candidate sends the task input to the configured `base_url`. Record whether that URL is a local server, a Colab or Kaggle GPU, or a hosted provider.
+
 Start with the cheapest options: a prompt or format change, then an existing small model. Train only if those miss and the training rows are allowed. A GPU run done on another machine can be brought back with `pord import-run`.
 
 A self-hosted decision cost uses the default GPU table unless the run sets `cost_basis: measured` and the latency was measured on the serving hardware, or a serving quote is recorded with `pord serving-cost`.
