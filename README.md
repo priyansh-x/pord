@@ -132,7 +132,7 @@ pord provenance --task ticket-classification --rows synthetic --labels human --l
 pord serving-cost --task ticket-classification --hourly-inr 25 --requests-per-second 4 --utilisation 0.5
 ```
 
-`pord provenance` records whether rows and labels are real, synthetic, or model-written. If labels came from a model, a switch waits until `--human-checked` is at least 20 and `--human-agreed` is at least 90 percent of that sample. `pord serving-cost` records the GPU quote. The next report uses that quote for self-hosted cost and still shows the price-table cost.
+`pord provenance` records whether rows and labels are real, synthetic, or model-written. If labels came from a model, a switch waits until `--human-checked` is at least 20 and `--human-agreed` is at least 90 percent of that sample. `pord serving-cost` records the GPU quote. The next report uses that quote for self-hosted cost and still shows the price-table cost. A candidate can record `measured_throughput`. That cost replaces the decision cost only when the hardware and price are recorded as the startup's own serving setup.
 
 `gpu-outputs.jsonl` needs one row per held-out trace: `trace_id`, `output`, and `latency_ms`. `input_tokens` and `output_tokens` are optional. The candidate config needs `id`, `hosting: self_hosted`, and `serving_hardware`. Set `cost_basis: measured` only when that latency was measured on the machine that would serve the model. A CPU timing stays a note; the decision cost keeps using the price table.
 

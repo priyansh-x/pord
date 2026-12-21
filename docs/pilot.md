@@ -143,6 +143,22 @@ pord candidates --task support-intent --config candidates.yaml
 
 Start with the cheapest options: a prompt or format change, then an existing small model. Train only if those miss and the training rows are allowed. A GPU run done on another machine can be brought back with `pord import-run`.
 
+A self-hosted decision cost uses the default GPU table unless the run sets `cost_basis: measured` and the latency was measured on the serving hardware, or a serving quote is recorded with `pord serving-cost`.
+
+A candidate can also record measured throughput:
+
+```yaml
+measured_throughput:
+  requests_per_second: 4
+  batch_size: 1
+  hardware: "startup L4"
+  hourly_inr: 80
+  price_source: "startup GPU invoice"
+  serving_setup: startup
+```
+
+The report shows that throughput and the cost it implies next to the default-table cost. The implied cost replaces the decision cost only when `serving_setup` is `startup` and the hardware is the startup's own serving setup. A throughput figure from a Colab or Kaggle notebook's batched pass is not serving hardware and stays a note. If any of requests per second, batch size, hardware, GPU hourly price, or price source is missing, pord keeps the existing cost basis and names the missing value. It does not fill the gap.
+
 If the startup has a real GPU quote, record it before the report:
 
 ```bash

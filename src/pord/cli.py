@@ -12,7 +12,7 @@ from pord.baseline import build_tuning_record, parse_tuned_flag, read_tuning_ids
 from pord.cost import load_prices
 from pord.licence import check_licence
 from pord.provenance import label_gate
-from pord.serving import apply_serving_quote
+from pord.serving import apply_measured_throughput, apply_serving_quote, throughput_record
 from pord.slices import failure_slice, propose_cascade
 from pord.evals import load_labels
 from pord.importer import has_recorded_output, import_logs, load_mapping, traces_changed_for_task
@@ -781,6 +781,14 @@ def _report_payload(root: Path, task_id: str) -> dict:
     baseline_cost = (baseline.get("cost_inr_per_thousand") or {}).get("primary")
     for run in runs:
         run["cost_inr_per_thousand"] = annotate_serving_cost(run, prices, baseline_cost)
+    saved_for_cost = {}
+    if (folder / "candidates.yaml").exists():
+        saved_for_cost = {item["id"]: item for item in read_yaml(folder / "candidates.yaml").get("candidates") or []}
+    for run in runs:
+        record = throughput_record(run) or throughput_record(saved_for_cost.get(run["candidate_id"]))
+        if record:
+            run["measured_throughput"] = record
+            run["cost_inr_per_thousand"] = apply_measured_throughput(run, record)
     baseline_cost_note = _baseline_cost_note(baseline, prices)
     quote = read_yaml(folder / "serving.yaml") if (folder / "serving.yaml").exists() else None
     if quote:

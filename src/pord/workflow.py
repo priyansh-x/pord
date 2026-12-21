@@ -252,6 +252,7 @@ def summarise_run(candidate: dict[str, Any], rows: list[dict[str, Any]], prices:
         "cost_inr_per_thousand": cost,
         "cost_basis": candidate.get("cost_basis", "table"),
         "utilisation": candidate.get("utilisation", 0.5),
+        "measured_throughput": candidate.get("measured_throughput"),
         "data_locations": sorted({str(row.get("data_location")) for row in rows}),
         "fallback_rate": mean([1.0 if row.get("fallback") else 0.0 for row in rows]),
         "classification": classification_report(rows),
@@ -437,6 +438,22 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
             lines.append(
                 f"  - sequential latency on {measured.get('hardware')} implies INR {measured.get('primary')}/1k "
                 f"at the stated utilisation. The decision cost above still uses the default GPU table."
+            )
+        throughput = cost.get("measured_throughput")
+        if throughput:
+            if throughput.get("missing"):
+                lines.append(f"  - {throughput.get('note')}")
+            else:
+                lines.append(
+                    f"  - measured throughput: {throughput.get('requests_per_second')} requests/second, "
+                    f"batch size {throughput.get('batch_size')}, hardware {throughput.get('hardware')}, "
+                    f"GPU INR {throughput.get('hourly_inr')}/hour from {throughput.get('price_source')}. "
+                    f"Implied cost INR {throughput.get('primary')}/1k. {throughput.get('note')}"
+                )
+        if cost.get("method") == "measured_throughput":
+            lines.append(
+                f"  - decision cost uses measured throughput on the startup serving setup. "
+                f"The default table cost was INR {cost.get('table_primary')}/1k."
             )
         if cost.get("method") == "measured_latency":
             lines.append(

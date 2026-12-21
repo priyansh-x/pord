@@ -38,7 +38,7 @@ Working defaults for the first build. Each one can be reopened.
 
 ## D8. Example prices
 
-**Decision:** Reports use the editable table in `prices/default.yaml`. The numbers are defaults for the tool, and a real decision needs the startup's own prices. A self-hosted decision cost uses that table unless the run sets `cost_basis: measured` and the latency was measured on the serving hardware, or the operator records a serving quote with `pord serving-cost`. Sequential latency is also shown as a note, with the GPU hourly price that would match the baseline.
+**Decision:** Reports use the editable table in `prices/default.yaml`. The numbers are defaults for the tool, and a real decision needs the startup's own prices. A self-hosted decision cost uses that table unless the run sets `cost_basis: measured` and the latency was measured on the serving hardware, or the operator records a serving quote with `pord serving-cost`. Sequential latency is also shown as a note, with the GPU hourly price that would match the baseline. A candidate may record measured throughput. That figure replaces the decision cost only when the hardware and price are recorded as the startup's own serving setup. A Colab or Kaggle batched pass stays a note. A missing throughput value is named, and the existing cost basis stays.
 
 ## D9. Switch gates
 
