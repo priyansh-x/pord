@@ -1,0 +1,36 @@
+<!-- Paste into landing/index.html after the PROOF section (id="proof").
+     Every number comes from the case-study pages linked below. Draft from the research branch; not published. -->
+
+<!-- ============ CASE STUDIES ============ -->
+<section class="cases" id="case-studies">
+  <div class="wrap">
+    <div class="head">
+      <h2>Case studies, including the ones that say no.</h2>
+      <p>Each study runs one task through pord's pass rule: within 2 points of the baseline overall, on must-pass and in every language, and cheaper per 1,000 requests. These use public practice datasets, not a startup's traffic, so they are not a decision about any real product.</p>
+    </div>
+    <div class="cases-grid">
+      <article class="case">
+        <p class="case-tag">Support tickets · English, Hindi, Hinglish</p>
+        <h3>Do not switch</h3>
+        <p>42 models scored on 300 held-out tickets against a Gemini baseline at 0.940. A fine-tuned Qwen3-8B matched quality at 0.963 but cost more to serve. A cheaper Gemini model matched on quality and price and was stopped by the licence check.</p>
+        <p class="case-where">Ran on: local CPU, Colab T4, hosted by Google</p>
+        <a href="https://github.com/priyansh-x/pord/blob/claude/practical-dirac-6bo2q7/case-studies/support-intent.md">Read the study</a>
+      </article>
+      <article class="case">
+        <p class="case-tag">Voice assistant intent · English, Hindi</p>
+        <h3>Do not switch</h3>
+        <p>5,948 held-out requests from Amazon's MASSIVE dataset, 60 intents. Two CPU models were cheaper and 40 times faster but scored 0.848 and 0.828 against a tuned Claude Haiku baseline at 0.879. Against an untuned baseline, pord would have said switch.</p>
+        <p class="case-where">Ran on: CPU, hosted by Anthropic. GPU runs pending.</p>
+        <a href="https://github.com/priyansh-x/pord/blob/claude/practical-dirac-6bo2q7/case-studies/massive-hindi.md">Read the study</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.cases-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:32px}
+.case{border:1px solid currentColor;border-radius:12px;padding:24px;opacity:.95}
+.case-tag{font-size:.85em;opacity:.7;margin:0 0 8px}
+.case h3{margin:0 0 12px}
+.case-where{font-size:.85em;opacity:.7}
+</style>
