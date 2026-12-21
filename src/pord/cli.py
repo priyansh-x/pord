@@ -212,7 +212,7 @@ def import_run(
     split = read_json(folder / "split.json")
     suite = _load_task_suite(folder)
     labels = _load_task_labels(folder)
-    _require_labels_for_suite(suite, split["splits"]["heldout"], labels)
+    _require_labels_for_suite(suite, split["splits"]["heldout"], labels, traces)
     prices = load_prices(root / "prices.yaml")
     try:
         run = evaluate_imported(
@@ -691,7 +691,7 @@ def _run_candidate(root: Path, task_id: str, candidate: dict) -> dict:
     split = read_json(folder / "split.json")
     suite = _load_task_suite(folder)
     labels = _load_task_labels(folder)
-    _require_labels_for_suite(suite, split["splits"]["heldout"], labels)
+    _require_labels_for_suite(suite, split["splits"]["heldout"], labels, traces)
     prices = load_prices(root / "prices.yaml")
     offline = bool(load_config(root).get("offline"))
     run = evaluate_candidate(
@@ -728,14 +728,38 @@ def _suite_needs_labels(suite: dict) -> bool:
     return any(item.get("type") == "label_match" for item in suite.get("criteria") or [])
 
 
-def _require_labels_for_suite(suite: dict, heldout_ids: list[str], labels: dict[str, str]) -> None:
-    if not _suite_needs_labels(suite):
+def _suite_needs_records(suite: dict) -> bool:
+    return any(item.get("type") == "json_record" for item in suite.get("criteria") or [])
+
+
+def _require_labels_for_suite(
+    suite: dict,
+    heldout_ids: list[str],
+    labels: dict[str, str],
+    traces: list[dict] | None = None,
+) -> None:
+    if _suite_needs_labels(suite):
+        missing = [trace_id for trace_id in heldout_ids if not labels.get(trace_id)]
+        if missing:
+            raise typer.BadParameter(
+                f"{len(missing)} held-out examples have no human label. First missing id: {missing[0]}. "
+                "Label the held-out set before scoring."
+            )
+    if not _suite_needs_records(suite):
         return
-    missing = [trace_id for trace_id in heldout_ids if not labels.get(trace_id)]
-    if missing:
+    from pord.evals import expected_record
+
+    by_id = {trace["id"]: trace for trace in traces or []}
+    missing_records = []
+    for trace_id in heldout_ids:
+        trace = by_id.get(trace_id) or {"id": trace_id}
+        if expected_record(trace, labels) is None:
+            missing_records.append(trace_id)
+    if missing_records:
         raise typer.BadParameter(
-            f"{len(missing)} held-out examples have no human label. First missing id: {missing[0]}. "
-            "Label the held-out set before scoring."
+            f"{len(missing_records)} held-out examples have no expected JSON record. "
+            f"First missing id: {missing_records[0]}. "
+            "Add a human label or a mapped reference field before scoring."
         )
 
 
@@ -744,7 +768,8 @@ def _require_heldout_labels(root: Path, task_id: str) -> None:
     suite = _load_task_suite(folder)
     split = read_json(folder / "split.json")
     labels = _load_task_labels(folder)
-    _require_labels_for_suite(suite, split["splits"]["heldout"], labels)
+    traces = read_jsonl(folder / "traces.jsonl")
+    _require_labels_for_suite(suite, split["splits"]["heldout"], labels, traces)
 
 
 def _require_runs_match_labels(root: Path, task_id: str) -> None:
@@ -769,11 +794,18 @@ def _report_payload(root: Path, task_id: str) -> dict:
     suite = read_yaml(folder / "eval.yaml")
     prices = load_prices(root / "prices.yaml")
     split = read_json(folder / "split.json")
-    from pord.metrics import classification_report
+    from pord.metrics import classification_report, extraction_report
 
+    traces = {trace["id"]: trace for trace in read_jsonl(folder / "traces.jsonl")}
+    labels = _load_task_labels(folder)
+    wants_records = _suite_needs_records(suite)
+    wants_labels = _suite_needs_labels(suite)
     for run in runs:
         if run.get("rows"):
-            run["classification"] = classification_report(run["rows"])
+            if wants_labels or not wants_records:
+                run["classification"] = classification_report(run["rows"])
+            if wants_records:
+                run["extraction"] = extraction_report(run["rows"], traces, suite, labels)
         if run["candidate_id"] == "baseline":
             continue
         run["paired_difference"] = paired_against_baseline(baseline, run)

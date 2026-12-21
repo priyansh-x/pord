@@ -129,6 +129,7 @@ def evaluate_candidate(
                 "input_tokens": generated.get("input_tokens"),
                 "output_tokens": generated.get("output_tokens"),
                 "label": labels.get(trace_id),
+                "reference": trace.get("reference"),
                 "fallback": fallback,
             }
         )
@@ -174,6 +175,7 @@ def evaluate_imported(
                 "input_tokens": generated.get("input_tokens"),
                 "output_tokens": generated.get("output_tokens"),
                 "label": labels.get(trace_id),
+                "reference": trace.get("reference"),
                 "fallback": False,
             }
         )
@@ -510,6 +512,14 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
                 mistakes = _confusion_mistakes(scores.get("confusion") or {})
                 if mistakes:
                     lines.append(f"    - {language} confusion: {mistakes}")
+        extraction = run.get("extraction") or {}
+        if extraction.get("available"):
+            lines.append(
+                f"  - extraction schema validity {extraction['schema_valid']:.3f}, "
+                f"exact match {extraction['exact_match']:.3f} on {extraction['n']} records"
+            )
+            for field, rate in (extraction.get("per_field") or {}).items():
+                lines.append(f"    - {field}: field match {rate:.3f}")
     provenance = payload.get("provenance")
     if provenance:
         lines.extend(["", "## Provenance", ""])

@@ -20,6 +20,8 @@ python3 -m pip install -e ".[train]"
 
 The example uses synthetic support-ticket logs in English, Hindi, and Hinglish. The cheaper candidates in that example are local rule classifiers, so the loop can run without a GPU or an API key.
 
+A small synthetic extraction example is in `examples/extraction-address`. It scores each JSON output against that row's own expected record. It is not a pilot.
+
 A second practice set uses the public synthetic dataset `Sachin-099/hinglish-support-intents-india`. It is labelled support text, and it is not a real startup export. Download it, then score a live model when `GEMINI_API_KEY` is in `.pord-secrets`:
 
 ```bash
