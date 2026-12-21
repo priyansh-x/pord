@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from pord.baseline import UNTUNED_WARNING
 from pord.cost import (
     break_even_hourly_inr,
     hosted_cost_per_thousand,
@@ -386,6 +387,18 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
             f"# Pord report: {payload['task_id']}",
             "",
             payload["recommendation"]["summary"],
+            "",
+            f"Baseline prompt tuned: {payload.get('baseline_tuned') or 'not recorded'}",
+        ]
+    )
+    if payload.get("baseline_tuning_note"):
+        lines.append(f"Baseline tuning note: {payload['baseline_tuning_note']}")
+    warning = None
+    status = payload.get("baseline_tuned") or "not recorded"
+    if status in {"no", "not recorded"}:
+        lines.append(UNTUNED_WARNING)
+    lines.extend(
+        [
             "",
             f"Eval suite: {payload['eval_version']}. Held-out examples: {payload['heldout_n']}.",
             f"Price table date: {payload['price_table_as_of']}. USD/INR: {payload['usd_inr']}.",

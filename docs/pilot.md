@@ -123,6 +123,18 @@ If the export has inputs and labels but no outputs, score the current model thro
 pord baseline --task support-intent --config frontier.yaml
 ```
 
+Tune the baseline prompt before treating a switch verdict as stable. An untuned prompt can flip the verdict: the same candidate can pass against a weak prompt and fail against a stronger one. Use only train or validation rows for that tuning. Never use held-out rows.
+
+Record whether the prompt was tuned:
+
+```bash
+pord baseline --task support-intent --baseline-tuned true --tuning-note "10 retrieved examples from the train split" --tuning-ids tuning-ids.txt
+```
+
+`--baseline-tuned false` records an untuned prompt. If the flag is omitted, the report says the tuning was not recorded. `tuning-ids.txt` lists one trace id per line. Pord refuses ids from the held-out split. The same fields can sit in `frontier.yaml` as `baseline_tuned` and `baseline_tuning_note`.
+
+The report prints `Baseline prompt tuned: yes / no / not recorded` near the top. If it is no or not recorded, the report warns that a switch verdict against an untuned baseline may not hold. That warning does not change the pass rule.
+
 Score the cheaper candidates on the same held-out examples:
 
 ```bash

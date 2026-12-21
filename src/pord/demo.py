@@ -164,7 +164,14 @@ def run_demo(path: Path) -> Path:
     labels(task_id="ticket-classification", source=path / "labels.csv", project=path)
     (path / "tasks" / "ticket-classification" / "eval.yaml").write_text((path / "eval.yaml").read_text(encoding="utf-8"), encoding="utf-8")
     split(task_id="ticket-classification", seed=7, from_tag=None, time_ordered=False, project=path)
-    baseline(task_id="ticket-classification", config=None, project=path)
+    baseline(
+        task_id="ticket-classification",
+        config=None,
+        baseline_tuned=None,
+        tuning_note="",
+        tuning_ids=None,
+        project=path,
+    )
     candidates_run(task_id="ticket-classification", config=path / "candidates.yaml", project=path)
     report(task_id="ticket-classification", include_examples=True, project=path)
     recommendation = json.loads((path / "tasks" / "ticket-classification" / "reports" / "recommendation.json").read_text())

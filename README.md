@@ -67,6 +67,7 @@ If the export has labels but no model outputs, score the current model live:
 
 ```bash
 pord baseline --task ticket-classification --config frontier.yaml
+pord baseline --task ticket-classification --baseline-tuned true --tuning-note "few-shot examples from the train split"
 pord report --task ticket-classification
 pord suggest-tasks
 pord suggest-evals --task ticket-classification
@@ -110,6 +111,7 @@ A short CPU smoke train on `HuggingFaceTB/SmolLM2-135M-Instruct` completed two s
 - Where the candidate wins or loses against the baseline, by label
 - A cascade proposal when the candidate is weak on some predicted labels
 - A licence check for the project's intended use
+- Whether the baseline prompt was tuned, and a warning when that was not recorded
 - A recommendation, including "do not switch"
 - A written rollout plan: shadow, staged traffic, fallback, and rollback
 

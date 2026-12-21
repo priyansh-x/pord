@@ -8,6 +8,7 @@ from pathlib import Path
 
 import typer
 
+from pord.baseline import build_tuning_record, parse_tuned_flag, read_tuning_ids, tuning_status
 from pord.cost import load_prices
 from pord.licence import check_licence
 from pord.provenance import label_gate
@@ -142,17 +143,21 @@ def split(
 def baseline(
     task_id: str = typer.Option(..., "--task"),
     config: Path | None = typer.Option(None, "--config"),
+    baseline_tuned: str | None = typer.Option(None, "--baseline-tuned"),
+    tuning_note: str = typer.Option("", "--tuning-note"),
+    tuning_ids: Path | None = typer.Option(None, "--tuning-ids"),
     project: Path | None = typer.Option(None, "--project"),
 ) -> None:
     """Score the current model. Use recorded log outputs, or call a configured endpoint."""
     root = _project(project)
+    folder = task_dir(root, task_id)
     if config:
         candidate = read_yaml(config)
         candidate["id"] = "baseline"
         candidate.setdefault("type", "baseline")
     else:
-        traces = read_jsonl(task_dir(root, task_id) / "traces.jsonl")
-        split = read_json(task_dir(root, task_id) / "split.json")
+        traces = read_jsonl(folder / "traces.jsonl")
+        split = read_json(folder / "split.json")
         _require_recorded_outputs(traces, split["splits"]["heldout"])
         model = _majority_model(traces)
         candidate = {
@@ -162,6 +167,10 @@ def baseline(
             "model": model,
             "price_model": model,
         }
+    try:
+        _record_baseline_tuning(folder, candidate, baseline_tuned, tuning_note, tuning_ids)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
     run = _run_candidate(root, task_id, candidate)
     typer.echo(f"Baseline quality {run['quality']['mean']:.3f} on {run['n']} held-out examples")
 
@@ -643,6 +652,35 @@ def demo(path: Path = typer.Option(Path("examples/ticket-classification/.pord-de
     typer.echo(f"Demo report: {report_path}")
 
 
+def _record_baseline_tuning(
+    folder: Path,
+    candidate: dict,
+    baseline_tuned: str | None,
+    tuning_note: str,
+    tuning_ids_path: Path | None,
+) -> None:
+    tuned = parse_tuned_flag(baseline_tuned)
+    if tuned is None and "baseline_tuned" in candidate:
+        tuned = parse_tuned_flag(candidate.get("baseline_tuned"))
+    note = tuning_note or str(candidate.get("baseline_tuning_note") or candidate.get("tuning_note") or "")
+    ids: list[str] = []
+    if tuning_ids_path:
+        ids = read_tuning_ids(tuning_ids_path)
+    elif candidate.get("tuning_ids"):
+        ids = [str(item) for item in candidate.get("tuning_ids") or []]
+    split = read_json(folder / "split.json") if (folder / "split.json").exists() else None
+    if tuned is None and not note and not ids:
+        existing = folder / "baseline-tuning.yaml"
+        if existing.exists():
+            return
+        write_yaml(existing, {"baseline_tuned": None, "note": "", "tuning_ids": []})
+        return
+    record = build_tuning_record(tuned, note, ids, split)
+    write_yaml(folder / "baseline-tuning.yaml", record)
+    candidate["baseline_tuned"] = record["baseline_tuned"]
+    candidate["baseline_tuning_note"] = record["note"]
+
+
 def _run_candidate(root: Path, task_id: str, candidate: dict) -> dict:
     folder = task_dir(root, task_id)
     if candidate.get("provider") != "recorded":
@@ -767,6 +805,14 @@ def _report_payload(root: Path, task_id: str) -> dict:
             cascade_proposals.append(propose_cascade(baseline, run, suite))
     provenance_path = folder / "provenance.yaml"
     provenance_gate = label_gate(read_yaml(provenance_path) if provenance_path.exists() else None)
+    tuning_path = folder / "baseline-tuning.yaml"
+    tuning_record = read_yaml(tuning_path) if tuning_path.exists() else None
+    if tuning_record is None:
+        tuning_record = {
+            "baseline_tuned": baseline.get("baseline_tuned"),
+            "note": baseline.get("baseline_tuning_note") or "",
+        }
+    status = tuning_status(tuning_record)
     recommendation = recommend(
         baseline,
         runs,
@@ -805,6 +851,8 @@ def _report_payload(root: Path, task_id: str) -> dict:
         "runs": public_runs,
         "recommendation": recommendation,
         "warnings": [*(split.get("warnings") or []), *(provenance_gate.get("warnings") or [])],
+        "baseline_tuned": status,
+        "baseline_tuning_note": (tuning_record or {}).get("note") or "",
         "provenance": provenance_gate,
         "cascade_proposals": cascade_proposals,
         "serving_quote": quote,
