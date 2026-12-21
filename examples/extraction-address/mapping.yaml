@@ -1,0 +1,11 @@
+fields:
+  id: id
+  input: text
+  output: answer
+  model: model
+  reference: expected
+defaults:
+  output_source: frontier_output
+  currency: USD
+tags:
+  route: route

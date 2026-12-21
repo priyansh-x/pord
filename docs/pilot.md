@@ -123,13 +123,45 @@ If the export has inputs and labels but no outputs, score the current model thro
 pord baseline --task support-intent --config frontier.yaml
 ```
 
+Tune the baseline prompt before treating a switch verdict as stable. An untuned prompt can flip the verdict: the same candidate can pass against a weak prompt and fail against a stronger one. Use only train or validation rows for that tuning. Never use held-out rows.
+
+Record whether the prompt was tuned:
+
+```bash
+pord baseline --task support-intent --baseline-tuned true --tuning-note "10 retrieved examples from the train split" --tuning-ids tuning-ids.txt
+```
+
+`--baseline-tuned false` records an untuned prompt. If the flag is omitted, the report says the tuning was not recorded. `tuning-ids.txt` lists one trace id per line. Pord refuses ids from the held-out split. The same fields can sit in `frontier.yaml` as `baseline_tuned` and `baseline_tuning_note`.
+
+The report prints `Baseline prompt tuned: yes / no / not recorded` near the top. If it is no or not recorded, the report warns that a switch verdict against an untuned baseline may not hold. That warning does not change the pass rule.
+
 Score the cheaper candidates on the same held-out examples:
 
 ```bash
 pord candidates --task support-intent --config candidates.yaml
 ```
 
+`examples/open-model-candidates/candidates.yaml` is a documented example with one local Hugging Face open model and one OpenAI-compatible endpoint candidate. Each entry records the licence and where that candidate runs. That file is not a scored result. This pilot path does not download those models.
+
+A local `local_hf` candidate runs on the machine that executes pord. An `openai_compatible` candidate sends the task input to the configured `base_url`. Record whether that URL is a local server, a Colab or Kaggle GPU, or a hosted provider.
+
 Start with the cheapest options: a prompt or format change, then an existing small model. Train only if those miss and the training rows are allowed. A GPU run done on another machine can be brought back with `pord import-run`.
+
+A self-hosted decision cost uses the default GPU table unless the run sets `cost_basis: measured` and the latency was measured on the serving hardware, or a serving quote is recorded with `pord serving-cost`.
+
+A candidate can also record measured throughput:
+
+```yaml
+measured_throughput:
+  requests_per_second: 4
+  batch_size: 1
+  hardware: "startup L4"
+  hourly_inr: 80
+  price_source: "startup GPU invoice"
+  serving_setup: startup
+```
+
+The report shows that throughput and the cost it implies next to the default-table cost. The implied cost replaces the decision cost only when `serving_setup` is `startup` and the hardware is the startup's own serving setup. A throughput figure from a Colab or Kaggle notebook's batched pass is not serving hardware and stays a note. If any of requests per second, batch size, hardware, GPU hourly price, or price source is missing, pord keeps the existing cost basis and names the missing value. It does not fill the gap.
 
 If the startup has a real GPU quote, record it before the report:
 
@@ -153,10 +185,11 @@ Then check, in this order:
 
 1. Held-out size, and whether each language that matters has at least 20 examples.
 2. Quality and must-pass rate against the current model, including the uncertainty interval.
-3. Cost per 1,000 requests in rupees, and whether that cost came from the price table, a serving quote, or measured latency. If the baseline model is unknown or missing from the price table, the report says so plainly.
-4. Which labels the candidate still loses.
-5. Licence and provenance. A restricted licence or unchecked model labels block a switch.
-6. The recommendation reasons. A quality win with a higher cost is a do-not-switch.
+3. Cost per 1,000 requests in rupees, and whether that cost came from the price table, a serving quote, measured latency, or measured throughput on the startup's own serving setup. If the baseline model is unknown or missing from the price table, the report says so plainly.
+4. Latency p50 and p95, and the hardware named on the run. If only some rows have `latency_ms`, the report says how many rows those percentiles come from. Missing latency is not estimated.
+5. Which labels the candidate still loses.
+6. Licence and provenance. A restricted licence or unchecked model labels block a switch.
+7. The recommendation reasons. A quality win with a higher cost is a do-not-switch.
 
 Ask the engineer whether the failures are acceptable for this task. The report does not replace that judgement.
 

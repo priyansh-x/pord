@@ -1,0 +1,18 @@
+candidates:
+- id: city-pin-rules
+  type: prompt_variant
+  provider: local_rules
+  model: local-rules
+  price_model: local-rules
+  licence: example rules, not a model
+  default_label: '{"city":"unknown","pin":""}'
+  rules:
+    '{"city":"Pune","pin":"411001"}':
+    - pune
+    - पुणे
+    '{"city":"Jaipur","pin":"302001"}':
+    - jaipur
+    - जयपुर
+    '{"city":"Kochi","pin":"682001"}':
+    - kochi
+    - कोच्चि

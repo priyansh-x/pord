@@ -20,6 +20,8 @@ python3 -m pip install -e ".[train]"
 
 The example uses synthetic support-ticket logs in English, Hindi, and Hinglish. The cheaper candidates in that example are local rule classifiers, so the loop can run without a GPU or an API key.
 
+A small synthetic extraction example is in `examples/extraction-address`. It scores each JSON output against that row's own expected record. It is not a pilot.
+
 A second practice set uses the public synthetic dataset `Sachin-099/hinglish-support-intents-india`. It is labelled support text, and it is not a real startup export. Download it, then score a live model when `GEMINI_API_KEY` is in `.pord-secrets`:
 
 ```bash
@@ -67,12 +69,13 @@ If the export has labels but no model outputs, score the current model live:
 
 ```bash
 pord baseline --task ticket-classification --config frontier.yaml
+pord baseline --task ticket-classification --baseline-tuned true --tuning-note "few-shot examples from the train split"
 pord report --task ticket-classification
 pord suggest-tasks
 pord suggest-evals --task ticket-classification
 ```
 
-`mapping.yaml` maps your log fields onto the trace schema. `labels.csv` needs `trace_id` and `value`. `candidates.yaml` lists the cheaper options. A candidate can be a local rule set, or an OpenAI-compatible endpoint:
+`mapping.yaml` maps your log fields onto the trace schema. `labels.csv` needs `trace_id` and `value`. `candidates.yaml` lists the cheaper options. A candidate can be a local rule set, a local Hugging Face model, or an OpenAI-compatible endpoint. `examples/open-model-candidates/candidates.yaml` shows one local open model and one endpoint candidate, with licence and where each runs. That example is not a scored run.
 
 ```yaml
 candidates:
@@ -106,10 +109,11 @@ A short CPU smoke train on `HuggingFaceTB/SmolLM2-135M-Instruct` completed two s
 - Must-pass rate
 - Cost per 1,000 requests in rupees, including the blended cost of a cascade that falls back
 - For a self-hosted candidate, the cost implied by sequential latency, and the GPU hourly price that would match the baseline
-- Latency on the machine that ran the evaluation
+- Latency p50 and p95 on the machine that ran the evaluation, including how many rows those percentiles use when some rows have no timing
 - Where the candidate wins or loses against the baseline, by label
 - A cascade proposal when the candidate is weak on some predicted labels
 - A licence check for the project's intended use
+- Whether the baseline prompt was tuned, and a warning when that was not recorded
 - A recommendation, including "do not switch"
 - A written rollout plan: shadow, staged traffic, fallback, and rollback
 
@@ -130,7 +134,7 @@ pord provenance --task ticket-classification --rows synthetic --labels human --l
 pord serving-cost --task ticket-classification --hourly-inr 25 --requests-per-second 4 --utilisation 0.5
 ```
 
-`pord provenance` records whether rows and labels are real, synthetic, or model-written. If labels came from a model, a switch waits until `--human-checked` is at least 20 and `--human-agreed` is at least 90 percent of that sample. `pord serving-cost` records the GPU quote. The next report uses that quote for self-hosted cost and still shows the price-table cost.
+`pord provenance` records whether rows and labels are real, synthetic, or model-written. If labels came from a model, a switch waits until `--human-checked` is at least 20 and `--human-agreed` is at least 90 percent of that sample. `pord serving-cost` records the GPU quote. The next report uses that quote for self-hosted cost and still shows the price-table cost. A candidate can record `measured_throughput`. That cost replaces the decision cost only when the hardware and price are recorded as the startup's own serving setup.
 
 `gpu-outputs.jsonl` needs one row per held-out trace: `trace_id`, `output`, and `latency_ms`. `input_tokens` and `output_tokens` are optional. The candidate config needs `id`, `hosting: self_hosted`, and `serving_hardware`. Set `cost_basis: measured` only when that latency was measured on the machine that would serve the model. A CPU timing stays a note; the decision cost keeps using the price table.
 

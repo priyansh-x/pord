@@ -52,12 +52,17 @@ def test_judge_scores_each_criterion():
         def log_message(self, format: str, *args) -> None:
             return
 
-    server = ThreadingHTTPServer(("127.0.0.1", 8791), Handler)
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    port = server.server_address[1]
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
         suite = {
-            "judge": {"provider": "openai_compatible", "base_url": "http://127.0.0.1:8791/v1", "model": "judge"},
+            "judge": {
+                "provider": "openai_compatible",
+                "base_url": f"http://127.0.0.1:{port}/v1",
+                "model": "judge",
+            },
             "criteria": [{"id": "covers", "type": "judge", "description": "Names the issue", "must_pass": True, "weight": 1}],
         }
         verdicts = judge_output(
@@ -69,8 +74,16 @@ def test_judge_scores_each_criterion():
         scored = score_output("refund", {"id": "t1"}, suite, {}, verdicts)
         assert scored["must_pass"] is True
         assert scored["quality"] == 1
+        assert port > 0
     finally:
         server.shutdown()
+
+
+def test_judge_server_does_not_bind_a_fixed_port():
+    source = Path("tests/test_controls.py").read_text(encoding="utf-8")
+    judge_test = source.split("def test_judge_scores_each_criterion():", 1)[1].split("def test_", 1)[0]
+    assert '("127.0.0.1", 0)' in judge_test
+    assert "8791" not in judge_test
 
 
 def test_rollout_approval_and_rollback(tmp_path: Path):

@@ -1,0 +1,24 @@
+# Documented example only. These candidates are not scored in this repository change.
+candidates:
+- id: smollm-local
+  type: existing_model
+  provider: local_hf
+  model: HuggingFaceTB/SmolLM2-135M-Instruct
+  hosting: self_hosted
+  utilisation: 0.5
+  max_new_tokens: 16
+  licence: Apache-2.0
+  # Runs on the machine that executes pord candidates. Task text stays local.
+  system_prompt: "Classify the customer support message. Reply with exactly one allowed label and nothing else."
+- id: qwen-endpoint
+  type: existing_model
+  provider: openai_compatible
+  base_url: http://127.0.0.1:8000/v1
+  model: Qwen/Qwen3-4B
+  api_key_env: PORD_API_KEY
+  hosting: self_hosted
+  utilisation: 0.5
+  max_tokens: 16
+  licence: Apache-2.0
+  # Runs on the OpenAI-compatible server named by base_url. A local server keeps the text on that machine.
+  system_prompt: "Classify the customer support message. Reply with exactly one allowed label and nothing else."

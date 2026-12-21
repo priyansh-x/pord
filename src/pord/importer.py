@@ -104,6 +104,7 @@ def _normalise(raw: dict[str, Any], mapping: dict[str, Any], source: Path, index
         "session_id": value("session_id"),
         "user_id": value("user_id"),
         "feedback": value("feedback"),
+        "reference": value("reference"),
         "output_source": output_source,
         "source_file": str(source),
         "source_row": index,
@@ -186,6 +187,7 @@ def _task_trace_fingerprint(trace: dict[str, Any]) -> tuple[Any, ...]:
         trace.get("conversation_id"),
         trace.get("language"),
         trace.get("output_source"),
+        trace.get("reference"),
     )
 
 

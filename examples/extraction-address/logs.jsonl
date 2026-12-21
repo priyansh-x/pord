@@ -1,0 +1,12 @@
+{"id": "e01", "text": "Please send the parcel to Pune 411001.", "answer": "{\"city\":\"Pune\",\"pin\":\"411001\"}", "expected": {"city": "Pune", "pin": "411001"}, "model": "gpt-4.1-mini", "route": "extract-address"}
+{"id": "e02", "text": "Deliver to Jaipur, pin 302001.", "answer": "{\"city\":\"Jaipur\",\"pin\":\"302001\"}", "expected": {"city": "Jaipur", "pin": "302001"}, "model": "gpt-4.1-mini", "route": "extract-address"}
+{"id": "e03", "text": "The shop is in Kochi 682001.", "answer": "{\"city\":\"Kochi\",\"pin\":\"682001\"}", "expected": {"city": "Kochi", "pin": "682001"}, "model": "gpt-4.1-mini", "route": "extract-address"}
+{"id": "e04", "text": "पुणे 411001 पर भेजें।", "answer": "{\"city\":\"Pune\",\"pin\":\"411001\"}", "expected": {"city": "Pune", "pin": "411001"}, "model": "gpt-4.1-mini", "route": "extract-address"}
+{"id": "e05", "text": "जयपुर 302001 का पता लिखो।", "answer": "{\"city\":\"Jaipur\",\"pin\":\"302001\"}", "expected": {"city": "Jaipur", "pin": "302001"}, "model": "gpt-4.1-mini", "route": "extract-address"}
+{"id": "e06", "text": "कोच्चि 682001 तक डिलीवर करो।", "answer": "{\"city\":\"Kochi\",\"pin\":\"000000\"}", "expected": {"city": "Kochi", "pin": "682001"}, "model": "gpt-4.1-mini", "route": "extract-address"}
+{"id": "e07", "text": "Ship the invoice to Pune, 411001.", "answer": "{\"city\":\"Pune\",\"pin\":\"411001\"}", "expected": {"city": "Pune", "pin": "411001"}, "model": "gpt-4.1-mini", "route": "extract-address"}
+{"id": "e08", "text": "Customer lives in Jaipur 302001.", "answer": "{\"city\":\"Jaipur\",\"pin\":\"302001\"}", "expected": {"city": "Jaipur", "pin": "302001"}, "model": "gpt-4.1-mini", "route": "extract-address"}
+{"id": "e09", "text": "Pickup is in Kochi, 682001.", "answer": "{\"city\":\"Kochi\",\"pin\":\"682001\"}", "expected": {"city": "Kochi", "pin": "682001"}, "model": "gpt-4.1-mini", "route": "extract-address"}
+{"id": "e10", "text": "Pune office pin is 411001.", "answer": "{\"city\":\"Pune\",\"pin\":\"411001\"}", "expected": {"city": "Pune", "pin": "411001"}, "model": "gpt-4.1-mini", "route": "extract-address"}
+{"id": "e11", "text": "Jaipur warehouse 302001 needs the box.", "answer": "{\"city\":\"Jaipur\",\"pin\":\"302001\"}", "expected": {"city": "Jaipur", "pin": "302001"}, "model": "gpt-4.1-mini", "route": "extract-address"}
+{"id": "e12", "text": "Kochi store 682001 asked for a reprint.", "answer": "{\"city\":\"Kochi\",\"pin\":\"682001\"}", "expected": {"city": "Kochi", "pin": "682001"}, "model": "gpt-4.1-mini", "route": "extract-address"}

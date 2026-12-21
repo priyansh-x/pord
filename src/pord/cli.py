@@ -8,10 +8,11 @@ from pathlib import Path
 
 import typer
 
+from pord.baseline import build_tuning_record, parse_tuned_flag, read_tuning_ids, tuning_status
 from pord.cost import load_prices
 from pord.licence import check_licence
 from pord.provenance import label_gate
-from pord.serving import apply_serving_quote
+from pord.serving import apply_measured_throughput, apply_serving_quote, throughput_record
 from pord.slices import failure_slice, propose_cascade
 from pord.evals import load_labels
 from pord.importer import has_recorded_output, import_logs, load_mapping, traces_changed_for_task
@@ -142,17 +143,21 @@ def split(
 def baseline(
     task_id: str = typer.Option(..., "--task"),
     config: Path | None = typer.Option(None, "--config"),
+    baseline_tuned: str | None = typer.Option(None, "--baseline-tuned"),
+    tuning_note: str = typer.Option("", "--tuning-note"),
+    tuning_ids: Path | None = typer.Option(None, "--tuning-ids"),
     project: Path | None = typer.Option(None, "--project"),
 ) -> None:
     """Score the current model. Use recorded log outputs, or call a configured endpoint."""
     root = _project(project)
+    folder = task_dir(root, task_id)
     if config:
         candidate = read_yaml(config)
         candidate["id"] = "baseline"
         candidate.setdefault("type", "baseline")
     else:
-        traces = read_jsonl(task_dir(root, task_id) / "traces.jsonl")
-        split = read_json(task_dir(root, task_id) / "split.json")
+        traces = read_jsonl(folder / "traces.jsonl")
+        split = read_json(folder / "split.json")
         _require_recorded_outputs(traces, split["splits"]["heldout"])
         model = _majority_model(traces)
         candidate = {
@@ -162,6 +167,10 @@ def baseline(
             "model": model,
             "price_model": model,
         }
+    try:
+        _record_baseline_tuning(folder, candidate, baseline_tuned, tuning_note, tuning_ids)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
     run = _run_candidate(root, task_id, candidate)
     typer.echo(f"Baseline quality {run['quality']['mean']:.3f} on {run['n']} held-out examples")
 
@@ -203,7 +212,7 @@ def import_run(
     split = read_json(folder / "split.json")
     suite = _load_task_suite(folder)
     labels = _load_task_labels(folder)
-    _require_labels_for_suite(suite, split["splits"]["heldout"], labels)
+    _require_labels_for_suite(suite, split["splits"]["heldout"], labels, traces)
     prices = load_prices(root / "prices.yaml")
     try:
         run = evaluate_imported(
@@ -643,6 +652,35 @@ def demo(path: Path = typer.Option(Path("examples/ticket-classification/.pord-de
     typer.echo(f"Demo report: {report_path}")
 
 
+def _record_baseline_tuning(
+    folder: Path,
+    candidate: dict,
+    baseline_tuned: str | None,
+    tuning_note: str,
+    tuning_ids_path: Path | None,
+) -> None:
+    tuned = parse_tuned_flag(baseline_tuned)
+    if tuned is None and "baseline_tuned" in candidate:
+        tuned = parse_tuned_flag(candidate.get("baseline_tuned"))
+    note = tuning_note or str(candidate.get("baseline_tuning_note") or candidate.get("tuning_note") or "")
+    ids: list[str] = []
+    if tuning_ids_path:
+        ids = read_tuning_ids(tuning_ids_path)
+    elif candidate.get("tuning_ids"):
+        ids = [str(item) for item in candidate.get("tuning_ids") or []]
+    split = read_json(folder / "split.json") if (folder / "split.json").exists() else None
+    if tuned is None and not note and not ids:
+        existing = folder / "baseline-tuning.yaml"
+        if existing.exists():
+            return
+        write_yaml(existing, {"baseline_tuned": None, "note": "", "tuning_ids": []})
+        return
+    record = build_tuning_record(tuned, note, ids, split)
+    write_yaml(folder / "baseline-tuning.yaml", record)
+    candidate["baseline_tuned"] = record["baseline_tuned"]
+    candidate["baseline_tuning_note"] = record["note"]
+
+
 def _run_candidate(root: Path, task_id: str, candidate: dict) -> dict:
     folder = task_dir(root, task_id)
     if candidate.get("provider") != "recorded":
@@ -653,7 +691,7 @@ def _run_candidate(root: Path, task_id: str, candidate: dict) -> dict:
     split = read_json(folder / "split.json")
     suite = _load_task_suite(folder)
     labels = _load_task_labels(folder)
-    _require_labels_for_suite(suite, split["splits"]["heldout"], labels)
+    _require_labels_for_suite(suite, split["splits"]["heldout"], labels, traces)
     prices = load_prices(root / "prices.yaml")
     offline = bool(load_config(root).get("offline"))
     run = evaluate_candidate(
@@ -690,14 +728,38 @@ def _suite_needs_labels(suite: dict) -> bool:
     return any(item.get("type") == "label_match" for item in suite.get("criteria") or [])
 
 
-def _require_labels_for_suite(suite: dict, heldout_ids: list[str], labels: dict[str, str]) -> None:
-    if not _suite_needs_labels(suite):
+def _suite_needs_records(suite: dict) -> bool:
+    return any(item.get("type") == "json_record" for item in suite.get("criteria") or [])
+
+
+def _require_labels_for_suite(
+    suite: dict,
+    heldout_ids: list[str],
+    labels: dict[str, str],
+    traces: list[dict] | None = None,
+) -> None:
+    if _suite_needs_labels(suite):
+        missing = [trace_id for trace_id in heldout_ids if not labels.get(trace_id)]
+        if missing:
+            raise typer.BadParameter(
+                f"{len(missing)} held-out examples have no human label. First missing id: {missing[0]}. "
+                "Label the held-out set before scoring."
+            )
+    if not _suite_needs_records(suite):
         return
-    missing = [trace_id for trace_id in heldout_ids if not labels.get(trace_id)]
-    if missing:
+    from pord.evals import expected_record
+
+    by_id = {trace["id"]: trace for trace in traces or []}
+    missing_records = []
+    for trace_id in heldout_ids:
+        trace = by_id.get(trace_id) or {"id": trace_id}
+        if expected_record(trace, labels) is None:
+            missing_records.append(trace_id)
+    if missing_records:
         raise typer.BadParameter(
-            f"{len(missing)} held-out examples have no human label. First missing id: {missing[0]}. "
-            "Label the held-out set before scoring."
+            f"{len(missing_records)} held-out examples have no expected JSON record. "
+            f"First missing id: {missing_records[0]}. "
+            "Add a human label or a mapped reference field before scoring."
         )
 
 
@@ -706,7 +768,8 @@ def _require_heldout_labels(root: Path, task_id: str) -> None:
     suite = _load_task_suite(folder)
     split = read_json(folder / "split.json")
     labels = _load_task_labels(folder)
-    _require_labels_for_suite(suite, split["splits"]["heldout"], labels)
+    traces = read_jsonl(folder / "traces.jsonl")
+    _require_labels_for_suite(suite, split["splits"]["heldout"], labels, traces)
 
 
 def _require_runs_match_labels(root: Path, task_id: str) -> None:
@@ -731,11 +794,18 @@ def _report_payload(root: Path, task_id: str) -> dict:
     suite = read_yaml(folder / "eval.yaml")
     prices = load_prices(root / "prices.yaml")
     split = read_json(folder / "split.json")
-    from pord.metrics import classification_report
+    from pord.metrics import classification_report, extraction_report
 
+    traces = {trace["id"]: trace for trace in read_jsonl(folder / "traces.jsonl")}
+    labels = _load_task_labels(folder)
+    wants_records = _suite_needs_records(suite)
+    wants_labels = _suite_needs_labels(suite)
     for run in runs:
         if run.get("rows"):
-            run["classification"] = classification_report(run["rows"])
+            if wants_labels or not wants_records:
+                run["classification"] = classification_report(run["rows"])
+            if wants_records:
+                run["extraction"] = extraction_report(run["rows"], traces, suite, labels)
         if run["candidate_id"] == "baseline":
             continue
         run["paired_difference"] = paired_against_baseline(baseline, run)
@@ -743,6 +813,14 @@ def _report_payload(root: Path, task_id: str) -> dict:
     baseline_cost = (baseline.get("cost_inr_per_thousand") or {}).get("primary")
     for run in runs:
         run["cost_inr_per_thousand"] = annotate_serving_cost(run, prices, baseline_cost)
+    saved_for_cost = {}
+    if (folder / "candidates.yaml").exists():
+        saved_for_cost = {item["id"]: item for item in read_yaml(folder / "candidates.yaml").get("candidates") or []}
+    for run in runs:
+        record = throughput_record(run) or throughput_record(saved_for_cost.get(run["candidate_id"]))
+        if record:
+            run["measured_throughput"] = record
+            run["cost_inr_per_thousand"] = apply_measured_throughput(run, record)
     baseline_cost_note = _baseline_cost_note(baseline, prices)
     quote = read_yaml(folder / "serving.yaml") if (folder / "serving.yaml").exists() else None
     if quote:
@@ -767,6 +845,14 @@ def _report_payload(root: Path, task_id: str) -> dict:
             cascade_proposals.append(propose_cascade(baseline, run, suite))
     provenance_path = folder / "provenance.yaml"
     provenance_gate = label_gate(read_yaml(provenance_path) if provenance_path.exists() else None)
+    tuning_path = folder / "baseline-tuning.yaml"
+    tuning_record = read_yaml(tuning_path) if tuning_path.exists() else None
+    if tuning_record is None:
+        tuning_record = {
+            "baseline_tuned": baseline.get("baseline_tuned"),
+            "note": baseline.get("baseline_tuning_note") or "",
+        }
+    status = tuning_status(tuning_record)
     recommendation = recommend(
         baseline,
         runs,
@@ -805,6 +891,8 @@ def _report_payload(root: Path, task_id: str) -> dict:
         "runs": public_runs,
         "recommendation": recommendation,
         "warnings": [*(split.get("warnings") or []), *(provenance_gate.get("warnings") or [])],
+        "baseline_tuned": status,
+        "baseline_tuning_note": (tuning_record or {}).get("note") or "",
         "provenance": provenance_gate,
         "cascade_proposals": cascade_proposals,
         "serving_quote": quote,

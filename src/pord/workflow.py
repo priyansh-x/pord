@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
+from pord.baseline import UNTUNED_WARNING
 from pord.cost import (
     break_even_hourly_inr,
     hosted_cost_per_thousand,
@@ -128,6 +129,7 @@ def evaluate_candidate(
                 "input_tokens": generated.get("input_tokens"),
                 "output_tokens": generated.get("output_tokens"),
                 "label": labels.get(trace_id),
+                "reference": trace.get("reference"),
                 "fallback": fallback,
             }
         )
@@ -173,6 +175,7 @@ def evaluate_imported(
                 "input_tokens": generated.get("input_tokens"),
                 "output_tokens": generated.get("output_tokens"),
                 "label": labels.get(trace_id),
+                "reference": trace.get("reference"),
                 "fallback": False,
             }
         )
@@ -246,11 +249,14 @@ def summarise_run(candidate: dict[str, Any], rows: list[dict[str, Any]], prices:
         "latency_ms": {
             "p50": _percentile(latencies, 0.5),
             "p95": _percentile(latencies, 0.95),
+            "n": len(latencies),
+            "n_rows": len(rows),
             "hardware": platform.platform(),
         },
         "cost_inr_per_thousand": cost,
         "cost_basis": candidate.get("cost_basis", "table"),
         "utilisation": candidate.get("utilisation", 0.5),
+        "measured_throughput": candidate.get("measured_throughput"),
         "data_locations": sorted({str(row.get("data_location")) for row in rows}),
         "fallback_rate": mean([1.0 if row.get("fallback") else 0.0 for row in rows]),
         "classification": classification_report(rows),
@@ -387,6 +393,18 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
             "",
             payload["recommendation"]["summary"],
             "",
+            f"Baseline prompt tuned: {payload.get('baseline_tuned') or 'not recorded'}",
+        ]
+    )
+    if payload.get("baseline_tuning_note"):
+        lines.append(f"Baseline tuning note: {payload['baseline_tuning_note']}")
+    warning = None
+    status = payload.get("baseline_tuned") or "not recorded"
+    if status in {"no", "not recorded"}:
+        lines.append(UNTUNED_WARNING)
+    lines.extend(
+        [
+            "",
             f"Eval suite: {payload['eval_version']}. Held-out examples: {payload['heldout_n']}.",
             f"Price table date: {payload['price_table_as_of']}. USD/INR: {payload['usd_inr']}.",
         ]
@@ -407,11 +425,7 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
             f"(95% interval {quality['low']:.3f} to {quality['high']:.3f}), "
             f"n={run['n']}, must-pass {float(run.get('must_pass_rate') or 0):.3f}, "
             f"cost INR {run['cost_inr_per_thousand'].get('primary')}/1k, "
-            + (
-                f"latency p50 {run['latency_ms']['p50']} ms"
-                if run["latency_ms"].get("p50") is not None
-                else "latency not recorded"
-            )
+            + _latency_text(run)
             + (f", fallback rate {run.get('fallback_rate', 0):.2f}" if run.get("fallback_rate") else "")
         )
         cost = run.get("cost_inr_per_thousand") or {}
@@ -424,6 +438,22 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
             lines.append(
                 f"  - sequential latency on {measured.get('hardware')} implies INR {measured.get('primary')}/1k "
                 f"at the stated utilisation. The decision cost above still uses the default GPU table."
+            )
+        throughput = cost.get("measured_throughput")
+        if throughput:
+            if throughput.get("missing"):
+                lines.append(f"  - {throughput.get('note')}")
+            else:
+                lines.append(
+                    f"  - measured throughput: {throughput.get('requests_per_second')} requests/second, "
+                    f"batch size {throughput.get('batch_size')}, hardware {throughput.get('hardware')}, "
+                    f"GPU INR {throughput.get('hourly_inr')}/hour from {throughput.get('price_source')}. "
+                    f"Implied cost INR {throughput.get('primary')}/1k. {throughput.get('note')}"
+                )
+        if cost.get("method") == "measured_throughput":
+            lines.append(
+                f"  - decision cost uses measured throughput on the startup serving setup. "
+                f"The default table cost was INR {cost.get('table_primary')}/1k."
             )
         if cost.get("method") == "measured_latency":
             lines.append(
@@ -482,6 +512,14 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
                 mistakes = _confusion_mistakes(scores.get("confusion") or {})
                 if mistakes:
                     lines.append(f"    - {language} confusion: {mistakes}")
+        extraction = run.get("extraction") or {}
+        if extraction.get("available"):
+            lines.append(
+                f"  - extraction schema validity {extraction['schema_valid']:.3f}, "
+                f"exact match {extraction['exact_match']:.3f} on {extraction['n']} records"
+            )
+            for field, rate in (extraction.get("per_field") or {}).items():
+                lines.append(f"    - {field}: field match {rate:.3f}")
     provenance = payload.get("provenance")
     if provenance:
         lines.extend(["", "## Provenance", ""])
@@ -609,6 +647,25 @@ def _cache_get(cache_dir: Path, candidate: dict[str, Any], trace: dict[str, Any]
 
 def _cache_put(cache_dir: Path, candidate: dict[str, Any], trace: dict[str, Any], value: dict[str, Any]) -> None:
     write_json(cache_dir / f"{_cache_key(candidate, trace)}.json", value)
+
+
+def _latency_text(run: dict[str, Any]) -> str:
+    latency = run.get("latency_ms") or {}
+    p50 = latency.get("p50")
+    p95 = latency.get("p95")
+    if p50 is None:
+        return "latency not recorded"
+    text = f"latency p50 {p50} ms"
+    if p95 is not None:
+        text += f", p95 {p95} ms"
+    recorded = latency.get("n")
+    total = latency.get("n_rows", run.get("n"))
+    if recorded is not None and total is not None and int(recorded) < int(total):
+        text += f" (percentiles from {recorded} of {total} rows)"
+    hardware = latency.get("hardware")
+    if hardware:
+        text += f" on {hardware}"
+    return text
 
 
 def _percentile(values: list[float], q: float) -> float | None:
