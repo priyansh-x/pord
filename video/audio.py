@@ -128,7 +128,20 @@ while tt < 4.6:
     tt += .07
 # sidechain-ish: duck music slightly under the verdict tail
 room = lp(rng.standard_normal(n), 300) * .004
-mix = music * .5 + sfx + room
+# voiceover: duck music (and a little of the effects) under the voice
+import os
+vo = np.zeros(n)
+if os.path.exists("out/vo/track.wav"):
+    with wave.open("out/vo/track.wav") as w:
+        v = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32767
+    vo[: len(v)] = v[:n]
+    k = int(.03 * SR); e = np.convolve(np.abs(vo), np.ones(k) / k, "same")
+    e = np.clip(e / .05, 0, 1)
+    att = int(.12 * SR); rel = int(.35 * SR)             # smooth: fast down, slow up
+    sm = np.convolve(e, np.ones(att) / att, "same"); sm = np.maximum(sm, np.convolve(e, np.ones(rel) / rel, "same"))
+    sm = np.clip(sm * 1.5, 0, 1)
+    music *= 1 - .6 * sm; sfx *= 1 - .3 * sm
+mix = music * .5 + sfx + room + vo * 1.6
 fade = np.ones(n); fe = int((D - .6) * SR); fade[fe:] = np.linspace(1, 0, n - fe)
 mix *= fade
 mix = np.tanh(mix * 1.4) / np.tanh(1.4)
