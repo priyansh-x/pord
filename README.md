@@ -107,7 +107,7 @@ A short CPU smoke train on `HuggingFaceTB/SmolLM2-135M-Instruct` completed two s
 - Must-pass rate
 - Cost per 1,000 requests in rupees, including the blended cost of a cascade that falls back
 - For a self-hosted candidate, the cost implied by sequential latency, and the GPU hourly price that would match the baseline
-- Latency on the machine that ran the evaluation
+- Latency p50 and p95 on the machine that ran the evaluation, including how many rows those percentiles use when some rows have no timing
 - Where the candidate wins or loses against the baseline, by label
 - A cascade proposal when the candidate is weak on some predicted labels
 - A licence check for the project's intended use

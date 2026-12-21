@@ -181,10 +181,11 @@ Then check, in this order:
 
 1. Held-out size, and whether each language that matters has at least 20 examples.
 2. Quality and must-pass rate against the current model, including the uncertainty interval.
-3. Cost per 1,000 requests in rupees, and whether that cost came from the price table, a serving quote, or measured latency. If the baseline model is unknown or missing from the price table, the report says so plainly.
-4. Which labels the candidate still loses.
-5. Licence and provenance. A restricted licence or unchecked model labels block a switch.
-6. The recommendation reasons. A quality win with a higher cost is a do-not-switch.
+3. Cost per 1,000 requests in rupees, and whether that cost came from the price table, a serving quote, measured latency, or measured throughput on the startup's own serving setup. If the baseline model is unknown or missing from the price table, the report says so plainly.
+4. Latency p50 and p95, and the hardware named on the run. If only some rows have `latency_ms`, the report says how many rows those percentiles come from. Missing latency is not estimated.
+5. Which labels the candidate still loses.
+6. Licence and provenance. A restricted licence or unchecked model labels block a switch.
+7. The recommendation reasons. A quality win with a higher cost is a do-not-switch.
 
 Ask the engineer whether the failures are acceptable for this task. The report does not replace that judgement.
 

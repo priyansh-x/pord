@@ -247,6 +247,8 @@ def summarise_run(candidate: dict[str, Any], rows: list[dict[str, Any]], prices:
         "latency_ms": {
             "p50": _percentile(latencies, 0.5),
             "p95": _percentile(latencies, 0.95),
+            "n": len(latencies),
+            "n_rows": len(rows),
             "hardware": platform.platform(),
         },
         "cost_inr_per_thousand": cost,
@@ -421,11 +423,7 @@ def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], includ
             f"(95% interval {quality['low']:.3f} to {quality['high']:.3f}), "
             f"n={run['n']}, must-pass {float(run.get('must_pass_rate') or 0):.3f}, "
             f"cost INR {run['cost_inr_per_thousand'].get('primary')}/1k, "
-            + (
-                f"latency p50 {run['latency_ms']['p50']} ms"
-                if run["latency_ms"].get("p50") is not None
-                else "latency not recorded"
-            )
+            + _latency_text(run)
             + (f", fallback rate {run.get('fallback_rate', 0):.2f}" if run.get("fallback_rate") else "")
         )
         cost = run.get("cost_inr_per_thousand") or {}
@@ -639,6 +637,25 @@ def _cache_get(cache_dir: Path, candidate: dict[str, Any], trace: dict[str, Any]
 
 def _cache_put(cache_dir: Path, candidate: dict[str, Any], trace: dict[str, Any], value: dict[str, Any]) -> None:
     write_json(cache_dir / f"{_cache_key(candidate, trace)}.json", value)
+
+
+def _latency_text(run: dict[str, Any]) -> str:
+    latency = run.get("latency_ms") or {}
+    p50 = latency.get("p50")
+    p95 = latency.get("p95")
+    if p50 is None:
+        return "latency not recorded"
+    text = f"latency p50 {p50} ms"
+    if p95 is not None:
+        text += f", p95 {p95} ms"
+    recorded = latency.get("n")
+    total = latency.get("n_rows", run.get("n"))
+    if recorded is not None and total is not None and int(recorded) < int(total):
+        text += f" (percentiles from {recorded} of {total} rows)"
+    hardware = latency.get("hardware")
+    if hardware:
+        text += f" on {hardware}"
+    return text
 
 
 def _percentile(values: list[float], q: float) -> float | None:
