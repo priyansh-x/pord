@@ -14,7 +14,7 @@ from pord.provenance import label_gate
 from pord.serving import apply_serving_quote
 from pord.slices import failure_slice, propose_cascade
 from pord.evals import load_labels
-from pord.importer import import_logs, load_mapping
+from pord.importer import has_recorded_output, import_logs, load_mapping, traces_changed_for_task
 from pord.judge import agreement_report, judge_output
 from pord.monitor import compare_to_report
 from pord.project import ProjectError, find_project, init_project, load_config, task_dir
@@ -73,6 +73,7 @@ def import_cmd(
     typer.echo(f"Imported {len(traces)} traces. Errors: {len(errors)}.")
     if errors:
         typer.echo(json.dumps(errors[:3], ensure_ascii=False, indent=2))
+    _warn_if_reimport_changed_tasks(root, traces)
     if not traces:
         raise typer.Exit(code=1)
 
@@ -150,7 +151,10 @@ def baseline(
         candidate["id"] = "baseline"
         candidate.setdefault("type", "baseline")
     else:
-        model = _majority_model(read_jsonl(task_dir(root, task_id) / "traces.jsonl"))
+        traces = read_jsonl(task_dir(root, task_id) / "traces.jsonl")
+        split = read_json(task_dir(root, task_id) / "split.json")
+        _require_recorded_outputs(traces, split["splits"]["heldout"])
+        model = _majority_model(traces)
         candidate = {
             "id": "baseline",
             "type": "baseline",
@@ -739,6 +743,7 @@ def _report_payload(root: Path, task_id: str) -> dict:
     baseline_cost = (baseline.get("cost_inr_per_thousand") or {}).get("primary")
     for run in runs:
         run["cost_inr_per_thousand"] = annotate_serving_cost(run, prices, baseline_cost)
+    baseline_cost_note = _baseline_cost_note(baseline, prices)
     quote = read_yaml(folder / "serving.yaml") if (folder / "serving.yaml").exists() else None
     if quote:
         for run in runs:
@@ -796,6 +801,7 @@ def _report_payload(root: Path, task_id: str) -> dict:
         "heldout_n": len(split["splits"]["heldout"]),
         "price_table_as_of": prices.get("as_of"),
         "usd_inr": prices.get("usd_inr"),
+        "baseline_cost_note": baseline_cost_note,
         "runs": public_runs,
         "recommendation": recommendation,
         "warnings": [*(split.get("warnings") or []), *(provenance_gate.get("warnings") or [])],
@@ -810,6 +816,46 @@ def _task_traces(root: Path, task_id: str | None) -> list[dict]:
     if task_id:
         return read_jsonl(task_dir(root, task_id) / "traces.jsonl")
     return read_jsonl(root / "traces" / "normalized.jsonl")
+
+
+def _warn_if_reimport_changed_tasks(root: Path, traces: list[dict]) -> None:
+    tasks_root = root / "tasks"
+    if not tasks_root.exists():
+        return
+    for folder in sorted(path for path in tasks_root.iterdir() if path.is_dir()):
+        task_path = folder / "traces.jsonl"
+        if not task_path.exists():
+            continue
+        if traces_changed_for_task(read_jsonl(task_path), traces):
+            typer.echo(
+                f"Re-import changed rows already in task {folder.name}. Run `pord task` again."
+            )
+
+
+def _require_recorded_outputs(traces: list[dict], heldout_ids: list[str]) -> None:
+    by_id = {trace["id"]: trace for trace in traces}
+    missing = [trace_id for trace_id in heldout_ids if not has_recorded_output(by_id[trace_id])]
+    if missing:
+        raise typer.BadParameter(
+            f"{len(missing)} held-out examples have no recorded output. First missing id: {missing[0]}. "
+            "pord baseline without --config needs recorded outputs. "
+            "Score the current model with pord baseline --config, or import the recorded outputs."
+        )
+
+
+def _baseline_cost_note(baseline: dict, prices: dict) -> str | None:
+    model = str(baseline.get("model") or "").strip()
+    if not model or model == "unknown":
+        return (
+            "The baseline model is unknown. Cost cannot be compared until the export or mapping names the current model."
+        )
+    table = (prices.get("models") or {}).get(model)
+    if table is None:
+        return (
+            f"The baseline model {model} is missing from the price table. "
+            "Cost cannot be compared until that model has a price."
+        )
+    return None
 
 
 def _majority_model(traces: list[dict]) -> str:

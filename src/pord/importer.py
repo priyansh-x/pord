@@ -65,8 +65,7 @@ def _normalise(raw: dict[str, Any], mapping: dict[str, Any], source: Path, index
 
     messages = _messages(value("input_messages"), value("input"))
     output = value("output")
-    if output is None:
-        raise ValueError("missing output")
+    recorded_output = output is not None
     if not messages:
         raise ValueError("missing input or input_messages")
 
@@ -77,8 +76,13 @@ def _normalise(raw: dict[str, Any], mapping: dict[str, Any], source: Path, index
         input_tokens = _estimate_tokens(messages)
         estimated = True
     if output_tokens is None:
-        output_tokens = max(1, len(str(output)) // 4)
+        output_tokens = 0 if not recorded_output else max(1, len(str(output)) // 4)
         estimated = True
+
+    if recorded_output:
+        output_source = value("output_source", defaults.get("output_source", "frontier_output"))
+    else:
+        output_source = "no_recorded_output"
 
     trace = {
         "id": str(value("id") or f"{source.stem}-{index}"),
@@ -86,7 +90,8 @@ def _normalise(raw: dict[str, Any], mapping: dict[str, Any], source: Path, index
         "provider": value("provider", "unknown"),
         "model": value("model", "unknown"),
         "input_messages": messages,
-        "output": str(output),
+        "output": "" if not recorded_output else str(output),
+        "recorded_output": recorded_output,
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
         "tokens_estimated": estimated,
@@ -99,7 +104,7 @@ def _normalise(raw: dict[str, Any], mapping: dict[str, Any], source: Path, index
         "session_id": value("session_id"),
         "user_id": value("user_id"),
         "feedback": value("feedback"),
-        "output_source": value("output_source", defaults.get("output_source", "frontier_output")),
+        "output_source": output_source,
         "source_file": str(source),
         "source_row": index,
         "raw": raw,
@@ -154,6 +159,34 @@ def _optional_float(value: Any) -> float | None:
     if value in (None, ""):
         return None
     return float(value)
+
+
+def has_recorded_output(trace: dict[str, Any]) -> bool:
+    if "recorded_output" in trace:
+        return bool(trace["recorded_output"])
+    return trace.get("output") not in (None, "")
+
+
+def traces_changed_for_task(task_traces: list[dict[str, Any]], imported: list[dict[str, Any]]) -> bool:
+    by_id = {str(trace.get("id")): trace for trace in imported}
+    for old in task_traces:
+        new = by_id.get(str(old.get("id")))
+        if new is None or _task_trace_fingerprint(old) != _task_trace_fingerprint(new):
+            return True
+    return False
+
+
+def _task_trace_fingerprint(trace: dict[str, Any]) -> tuple[Any, ...]:
+    return (
+        trace.get("input_messages"),
+        trace.get("output"),
+        has_recorded_output(trace),
+        trace.get("model"),
+        trace.get("tags"),
+        trace.get("conversation_id"),
+        trace.get("language"),
+        trace.get("output_source"),
+    )
 
 
 def _preview(raw: dict[str, Any]) -> dict[str, Any]:

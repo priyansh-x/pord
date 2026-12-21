@@ -376,17 +376,30 @@ def recommend(
 
 
 def write_report(path_md: Path, path_html: Path, payload: dict[str, Any], include_examples: bool) -> None:
-    lines = [
-        f"# Pord report: {payload['task_id']}",
-        "",
-        payload["recommendation"]["summary"],
-        "",
-        f"Eval suite: {payload['eval_version']}. Held-out examples: {payload['heldout_n']}.",
-        f"Price table date: {payload['price_table_as_of']}. USD/INR: {payload['usd_inr']}.",
-        "",
-        "## Candidates",
-        "",
-    ]
+    lines = []
+    provenance = payload.get("provenance") or {}
+    if provenance.get("rows") == "synthetic":
+        lines.append("This is a practice set, not a decision about a startup's traffic.")
+        lines.append("")
+    lines.extend(
+        [
+            f"# Pord report: {payload['task_id']}",
+            "",
+            payload["recommendation"]["summary"],
+            "",
+            f"Eval suite: {payload['eval_version']}. Held-out examples: {payload['heldout_n']}.",
+            f"Price table date: {payload['price_table_as_of']}. USD/INR: {payload['usd_inr']}.",
+        ]
+    )
+    if payload.get("baseline_cost_note"):
+        lines.append(str(payload["baseline_cost_note"]))
+    lines.extend(
+        [
+            "",
+            "## Candidates",
+            "",
+        ]
+    )
     for run in payload["runs"]:
         quality = run["quality"]
         lines.append(
