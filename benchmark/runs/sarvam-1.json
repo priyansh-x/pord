@@ -1,0 +1,16 @@
+{
+  "where": "local CPU",
+  "hardware": "local CPU",
+  "provider": "local_hf",
+  "model_revision": "e9607337286d",
+  "precision": "float32",
+  "date": "2026-12-20",
+  "local_or_hosted": "local",
+  "max_output_tokens": 16,
+  "cost_basis": "default GPU table",
+  "raw_output_note": "The saved run stored the parsed output only. raw_output repeats that saved output.",
+  "libraries": "saved pord run, package versions not recorded in the run file",
+  "id": "sarvam-1",
+  "source": "saved run sarvam-1.json",
+  "n": 300
+}

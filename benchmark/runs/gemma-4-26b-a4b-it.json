@@ -1,0 +1,17 @@
+{
+  "id": "gemma-4-26b-a4b-it",
+  "where": "hosted by Gemini API",
+  "hardware": "Gemini API, called from this CPU machine",
+  "provider": "Gemini API",
+  "model_revision": "provider model id gemma-4-26b-a4b-it",
+  "precision": "provider default",
+  "date": "2026-12-21",
+  "local_or_hosted": "hosted",
+  "max_output_tokens": 16,
+  "thinking": "reasoning_effort minimal",
+  "cost_basis": "no paid list price published; cost cannot be compared",
+  "raw_output_note": "raw_output is the provider reply before label parsing.",
+  "libraries": "benchmark/run_hosted.py using the Gemini OpenAI-compatible endpoint",
+  "source": "benchmark/run_hosted.py",
+  "n": 300
+}

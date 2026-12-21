@@ -1,0 +1,300 @@
+{"trace_id": "r00041", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 549.3255220062565, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r00042", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 495.7023999959347, "input_tokens": 111, "output_tokens": 9}
+{"trace_id": "r00043", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 492.5828539999202, "input_tokens": 101, "output_tokens": 9}
+{"trace_id": "r00044", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 489.7454580059275, "input_tokens": 110, "output_tokens": 9}
+{"trace_id": "r00045", "output": "UPI payment unsuccessful dikha aur balance kam ho gaya hai.", "raw_output": "UPI payment unsuccessful dikha aur balance kam ho gaya hai.", "latency_ms": 884.2173089942662, "input_tokens": 106, "output_tokens": 16}
+{"trace_id": "r00046", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 480.3447980011697, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r00047", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 508.9920539976447, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r00048", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 543.3221470011631, "input_tokens": 150, "output_tokens": 9}
+{"trace_id": "r00049", "output": "payment failed, but the amount was deducted.", "raw_output": "payment failed, but the amount was deducted.", "latency_ms": 615.286884996749, "input_tokens": 104, "output_tokens": 11}
+{"trace_id": "r00050", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 815.0675239958218, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r00051", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 713.8883080042433, "input_tokens": 112, "output_tokens": 9}
+{"trace_id": "r00052", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 495.57118699885905, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r00053", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 507.78940800228156, "input_tokens": 115, "output_tokens": 9}
+{"trace_id": "r00054", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 478.1203739985358, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r00055", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 493.98645800101804, "input_tokens": 112, "output_tokens": 9}
+{"trace_id": "r00056", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 516.2508499997784, "input_tokens": 129, "output_tokens": 9}
+{"trace_id": "r00057", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 497.108121002384, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r00058", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 505.4288390019792, "input_tokens": 111, "output_tokens": 9}
+{"trace_id": "r00059", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 533.3370760054095, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r00060", "output": "PAYMENT FAILED AND MONEY WAS TAKEN, M", "raw_output": "PAYMENT FAILED AND MONEY WAS TAKEN, M", "latency_ms": 822.4965830013389, "input_tokens": 123, "output_tokens": 16}
+{"trace_id": "r00561", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 507.7238569938345, "input_tokens": 110, "output_tokens": 9}
+{"trace_id": "r00562", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 487.2395409984165, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r00563", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 499.73739899724023, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r00564", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 567.2614139984944, "input_tokens": 158, "output_tokens": 9}
+{"trace_id": "r00565", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 485.9093369959737, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r00566", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 533.6441830004333, "input_tokens": 110, "output_tokens": 9}
+{"trace_id": "r00567", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 549.2794360034168, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r00568", "output": "Refund ka amount bank account mein reflect nhi hua.", "raw_output": "Refund ka amount bank account mein reflect nhi hua.", "latency_ms": 808.0485169994063, "input_tokens": 105, "output_tokens": 15}
+{"trace_id": "r00569", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 530.5359470003168, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r00570", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 556.2949969971669, "input_tokens": 152, "output_tokens": 9}
+{"trace_id": "r00571", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 532.5834209943423, "input_tokens": 110, "output_tokens": 9}
+{"trace_id": "r00572", "output": "Refund ka reference hai, par statement mein credit missing hai.", "raw_output": "Refund ka reference hai, par statement mein credit missing hai.", "latency_ms": 870.3790229992592, "input_tokens": 110, "output_tokens": 16}
+{"trace_id": "r00573", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 492.38591799803544, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r00574", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 530.3607989990269, "input_tokens": 110, "output_tokens": 9}
+{"trace_id": "r00575", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 541.0662529975525, "input_tokens": 152, "output_tokens": 9}
+{"trace_id": "r00576", "output": "The bank statement does not show this processed refund because the refund was processed on a", "raw_output": "The bank statement does not show this processed refund because the refund was processed on a", "latency_ms": 943.2926480003516, "input_tokens": 104, "output_tokens": 16}
+{"trace_id": "r00577", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 503.48926700098673, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r00578", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 483.22047400142765, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r00579", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 544.7814369981643, "input_tokens": 157, "output_tokens": 9}
+{"trace_id": "r00580", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 569.3778569984715, "input_tokens": 118, "output_tokens": 9}
+{"trace_id": "r00661", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 500.7366630015895, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r00662", "output": "The replacement shipment has been delayed twice; its current status is \"delayed.\"", "raw_output": "The replacement shipment has been delayed twice; its current status is \"delayed.\"", "latency_ms": 727.8962470008992, "input_tokens": 104, "output_tokens": 16}
+{"trace_id": "r00663", "output": "Badla hua item abhi nahi aaya, tracking update bata", "raw_output": "Badla hua item abhi nahi aaya, tracking update bata", "latency_ms": 745.753513998352, "input_tokens": 110, "output_tokens": 16}
+{"trace_id": "r00664", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 469.9656530065113, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r00665", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 472.8873729982297, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r00666", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 528.1450969996513, "input_tokens": 152, "output_tokens": 9}
+{"trace_id": "r00667", "output": "Yes, the replacement shipment is still moving.", "raw_output": "Yes, the replacement shipment is still moving.", "latency_ms": 552.2264889950748, "input_tokens": 100, "output_tokens": 10}
+{"trace_id": "r00668", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 473.6224129956099, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r00669", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 465.06006099662045, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r00670", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 477.85924600611906, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r00671", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 482.4435620030272, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r00672", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 524.1039020038443, "input_tokens": 149, "output_tokens": 9}
+{"trace_id": "r00673", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 474.5038900000509, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r00674", "output": "Badli hui delivery ka tracking status share kar sakte hain", "raw_output": "Badli hui delivery ka tracking status share kar sakte hain", "latency_ms": 754.2975730029866, "input_tokens": 105, "output_tokens": 16}
+{"trace_id": "r00675", "output": "The shipment was delayed twice due to a combination of issues with the carrier and the", "raw_output": "The shipment was delayed twice due to a combination of issues with the carrier and the", "latency_ms": 749.2677299960633, "input_tokens": 102, "output_tokens": 16}
+{"trace_id": "r00676", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 509.45404899539426, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r00677", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 577.1478260066942, "input_tokens": 147, "output_tokens": 9}
+{"trace_id": "r00678", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 482.2693590031122, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r00679", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 491.00475599698257, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r00680", "output": "The revised arrival estimate after two shipment delays is 10:00 AM", "raw_output": "The revised arrival estimate after two shipment delays is 10:00 AM", "latency_ms": 747.2957609934383, "input_tokens": 103, "output_tokens": 16}
+{"trace_id": "r01241", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 491.86531900340924, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r01242", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 295.75878500327235, "input_tokens": 100, "output_tokens": 4}
+{"trace_id": "r01243", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 488.8015690012253, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01244", "output": "cancel_order", "raw_output": "cancel_order", "latency_ms": 300.8145269996021, "input_tokens": 104, "output_tokens": 4}
+{"trace_id": "r01245", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 490.01993499405216, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r01246", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 576.3232469980721, "input_tokens": 153, "output_tokens": 9}
+{"trace_id": "r01247", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 508.4690369985765, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r01248", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 529.5386100042379, "input_tokens": 121, "output_tokens": 9}
+{"trace_id": "r01249", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 494.42965000343975, "input_tokens": 101, "output_tokens": 9}
+{"trace_id": "r01250", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 492.4415549976402, "input_tokens": 112, "output_tokens": 9}
+{"trace_id": "r01251", "output": "कृपया एक को रोक", "raw_output": "कृपया एक को रोक", "latency_ms": 785.4387179977493, "input_tokens": 139, "output_tokens": 16}
+{"trace_id": "r01252", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 496.83597999683116, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r01253", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 496.89932799810776, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r01254", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 484.98228099924745, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r01255", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 548.3262019988615, "input_tokens": 153, "output_tokens": 9}
+{"trace_id": "r01256", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 505.7391570007894, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r01257", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 509.27601200237405, "input_tokens": 101, "output_tokens": 9}
+{"trace_id": "r01258", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 500.14167399785947, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01259", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 559.8188980002305, "input_tokens": 133, "output_tokens": 9}
+{"trace_id": "r01260", "output": "PLEASE CANCEL THE DUPLICATE ORDER BEFORE", "raw_output": "PLEASE CANCEL THE DUPLICATE ORDER BEFORE", "latency_ms": 769.6603700023843, "input_tokens": 114, "output_tokens": 16}
+{"trace_id": "r01301", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 493.89327200333355, "input_tokens": 110, "output_tokens": 9}
+{"trace_id": "r01302", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 529.8691680000047, "input_tokens": 122, "output_tokens": 9}
+{"trace_id": "r01303", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 505.60190199757926, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r01304", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 496.13220800529234, "input_tokens": 101, "output_tokens": 9}
+{"trace_id": "r01305", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 495.93498800095404, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01306", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 556.5832189968205, "input_tokens": 153, "output_tokens": 9}
+{"trace_id": "r01307", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 503.69538200175157, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r01308", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 511.5730499965139, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r01309", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 511.781039997004, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r01310", "output": "Yes, you can cancel the unshipped decorations because the event is delayed.", "raw_output": "Yes, you can cancel the unshipped decorations because the event is delayed.", "latency_ms": 753.4914659991045, "input_tokens": 103, "output_tokens": 16}
+{"trace_id": "r01311", "output": "मदद करें।", "raw_output": "मदद करें।", "latency_ms": 566.5090710026561, "input_tokens": 149, "output_tokens": 10}
+{"trace_id": "r01312", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 480.0502250000136, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r01313", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 480.2434430021094, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r01314", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 486.12981799669797, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r01315", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 542.0884790000855, "input_tokens": 154, "output_tokens": 9}
+{"trace_id": "r01316", "output": "Cancel the decoration delivery while it is still unshipped.", "raw_output": "Cancel the decoration delivery while it is still unshipped.", "latency_ms": 723.8671980012441, "input_tokens": 104, "output_tokens": 14}
+{"trace_id": "r01317", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 508.6823599995114, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r01318", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 502.94594500155654, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r01319", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 508.2454420044087, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r01320", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 537.5495700063766, "input_tokens": 150, "output_tokens": 9}
+{"trace_id": "r01541", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 489.2614650016185, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r01542", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 485.5314130036277, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r01543", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 488.8584639993496, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r01544", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 534.3586779999896, "input_tokens": 146, "output_tokens": 9}
+{"trace_id": "r01545", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 491.4480680017732, "input_tokens": 111, "output_tokens": 9}
+{"trace_id": "r01546", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 480.9522399955313, "input_tokens": 101, "output_tokens": 9}
+{"trace_id": "r01547", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 492.0736210042378, "input_tokens": 112, "output_tokens": 9}
+{"trace_id": "r01548", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 529.2694870004198, "input_tokens": 152, "output_tokens": 9}
+{"trace_id": "r01549", "output": "Urgent access to confirm a payment, but sign-in is restricted.", "raw_output": "Urgent access to confirm a payment, but sign-in is restricted.", "latency_ms": 753.6114780014032, "input_tokens": 109, "output_tokens": 16}
+{"trace_id": "r01550", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 508.96640899736667, "input_tokens": 110, "output_tokens": 9}
+{"trace_id": "r01551", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 495.82048100273823, "input_tokens": 111, "output_tokens": 9}
+{"trace_id": "r01552", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 548.0489260007744, "input_tokens": 157, "output_tokens": 9}
+{"trace_id": "r01553", "output": "Yes, I can restore payment login before the pending transaction expires.", "raw_output": "Yes, I can restore payment login before the pending transaction expires.", "latency_ms": 674.8723650016473, "input_tokens": 100, "output_tokens": 14}
+{"trace_id": "r01554", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 483.357495002565, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r01555", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 474.2396090005059, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r01556", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 483.6771010013763, "input_tokens": 110, "output_tokens": 9}
+{"trace_id": "r01557", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 544.8224909996497, "input_tokens": 150, "output_tokens": 9}
+{"trace_id": "r01558", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 302.50102499849163, "input_tokens": 103, "output_tokens": 4}
+{"trace_id": "r01559", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 540.9314639982767, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r01560", "output": "Urgent account access chahiye, verification error abhi solve karo.", "raw_output": "Urgent account access chahiye, verification error abhi solve karo.", "latency_ms": 803.4789910016116, "input_tokens": 106, "output_tokens": 16}
+{"trace_id": "r01641", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 535.8033730008174, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01642", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 294.9407159976545, "input_tokens": 104, "output_tokens": 4}
+{"trace_id": "r01643", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 492.40869200002635, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01644", "output": "एक असफल है।", "raw_output": "एक असफल है।", "latency_ms": 809.6762990026036, "input_tokens": 153, "output_tokens": 16}
+{"trace_id": "r01645", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 484.16793499927735, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r01646", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 482.94642999826465, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r01647", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 488.81010000332026, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01648", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 526.8103299968061, "input_tokens": 138, "output_tokens": 9}
+{"trace_id": "r01649", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 482.29412099317415, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r01650", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 491.1728389997734, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r01651", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 481.16753000067547, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r01652", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 548.2904349992168, "input_tokens": 138, "output_tokens": 9}
+{"trace_id": "r01653", "output": "Sure, here's a working code for telecom account login:\n\n```", "raw_output": "Sure, here's a working code for telecom account login:\n\n```", "latency_ms": 754.388581000967, "input_tokens": 102, "output_tokens": 16}
+{"trace_id": "r01654", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 498.733804000949, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r01655", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 500.0790349949966, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r01656", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 514.817351999227, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01657", "output": "प्रवेश के लिए क", "raw_output": "प्रवेश के लिए क", "latency_ms": 875.9934740010067, "input_tokens": 146, "output_tokens": 16}
+{"trace_id": "r01658", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 306.3187649968313, "input_tokens": 103, "output_tokens": 4}
+{"trace_id": "r01659", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 499.82223799452186, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01660", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 487.8468890019576, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r01760", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 487.8677150045405, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r01761", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 521.5135749967885, "input_tokens": 101, "output_tokens": 9}
+{"trace_id": "r01762", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 503.1220039963955, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01763", "output": "भुगतान सत्यापन", "raw_output": "भुगतान सत्यापन", "latency_ms": 862.185447003867, "input_tokens": 153, "output_tokens": 16}
+{"trace_id": "r01764", "output": "Urgent payment ke liye rejected KYC dobara submit karna hai", "raw_output": "Urgent payment ke liye rejected KYC dobara submit karna hai", "latency_ms": 861.9906270032516, "input_tokens": 107, "output_tokens": 16}
+{"trace_id": "r01765", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 494.64321300183656, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r01766", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 480.6160290027037, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r01767", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 551.7273900040891, "input_tokens": 149, "output_tokens": 9}
+{"trace_id": "r01768", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 303.82562299928395, "input_tokens": 106, "output_tokens": 4}
+{"trace_id": "r01769", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 505.2719649975188, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01770", "output": "Urgent transaction ke beech KYC status failed aa raha hai", "raw_output": "Urgent transaction ke beech KYC status failed aa raha hai", "latency_ms": 823.7543039940647, "input_tokens": 107, "output_tokens": 16}
+{"trace_id": "r01771", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 580.0091669952963, "input_tokens": 157, "output_tokens": 9}
+{"trace_id": "r01772", "output": "Yes, I can clear the failed KYC check before the urgent payment deadline.", "raw_output": "Yes, I can clear the failed KYC check before the urgent payment deadline.", "latency_ms": 749.7347769967746, "input_tokens": 104, "output_tokens": 16}
+{"trace_id": "r01773", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 312.25715100299567, "input_tokens": 109, "output_tokens": 4}
+{"trace_id": "r01774", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 487.9262429967639, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r01775", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 498.50067400257103, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01776", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 597.5208320014644, "input_tokens": 149, "output_tokens": 9}
+{"trace_id": "r01777", "output": "Urgent KYC rejection.", "raw_output": "Urgent KYC rejection.", "latency_ms": 415.56391299673123, "input_tokens": 103, "output_tokens": 7}
+{"trace_id": "r01778", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 494.59897899942007, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r01779", "output": "Urgent KYC correction chahiye, payment account restricted dikh raha", "raw_output": "Urgent KYC correction chahiye, payment account restricted dikh raha", "latency_ms": 765.3515710044303, "input_tokens": 109, "output_tokens": 16}
+{"trace_id": "r01840", "output": "Payment KYC document mismatch dikh raha, verification fix karne me", "raw_output": "Payment KYC document mismatch dikh raha, verification fix karne me", "latency_ms": 765.3878359997179, "input_tokens": 112, "output_tokens": 16}
+{"trace_id": "r01841", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 301.6684059984982, "input_tokens": 103, "output_tokens": 4}
+{"trace_id": "r01842", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 517.0745510040433, "input_tokens": 119, "output_tokens": 9}
+{"trace_id": "r01843", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 617.7779429999646, "input_tokens": 154, "output_tokens": 9}
+{"trace_id": "r01844", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 492.11636499967426, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r01845", "output": "The mismatch error on your payment verification submission is likely due to a mismatch in the", "raw_output": "The mismatch error on your payment verification submission is likely due to a mismatch in the", "latency_ms": 752.4583729973529, "input_tokens": 102, "output_tokens": 16}
+{"trace_id": "r01846", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 535.0303839950357, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r01847", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 620.2199590043165, "input_tokens": 143, "output_tokens": 9}
+{"trace_id": "r01848", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 513.172499006032, "input_tokens": 100, "output_tokens": 9}
+{"trace_id": "r01849", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 553.678754993598, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01850", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 502.4078450005618, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r01851", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 610.8021349937189, "input_tokens": 152, "output_tokens": 9}
+{"trace_id": "r01852", "output": "Yes, you can resubmit payment KYC after correcting the profile mismatch.", "raw_output": "Yes, you can resubmit payment KYC after correcting the profile mismatch.", "latency_ms": 849.3200439988868, "input_tokens": 103, "output_tokens": 16}
+{"trace_id": "r01853", "output": "Mismatch error clear nhi hua, payment verification pending hai.", "raw_output": "Mismatch error clear nhi hua, payment verification pending hai.", "latency_ms": 814.3575920039439, "input_tokens": 106, "output_tokens": 16}
+{"trace_id": "r01854", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 507.55372799903853, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r01855", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 508.6615590043948, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r01856", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 554.265384998871, "input_tokens": 160, "output_tokens": 9}
+{"trace_id": "r01857", "output": "The correct path for showing the mismatch in payment kyc details is:", "raw_output": "The correct path for showing the mismatch in payment kyc details is:", "latency_ms": 795.9683209992363, "input_tokens": 116, "output_tokens": 16}
+{"trace_id": "r01858", "output": "Document details update: Karne ke baad payment KYC approve karwao", "raw_output": "Document details update: Karne ke baad payment KYC approve karwao", "latency_ms": 750.8055649959715, "input_tokens": 106, "output_tokens": 16}
+{"trace_id": "r01859", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 492.038919001061, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01901", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 497.045550000621, "input_tokens": 110, "output_tokens": 9}
+{"trace_id": "r01902", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 496.56780299847014, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r01903", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 504.66422099998454, "input_tokens": 116, "output_tokens": 9}
+{"trace_id": "r01904", "output": "ऑर्डर सही है,", "raw_output": "ऑर्डर सही है,", "latency_ms": 790.2932779979892, "input_tokens": 140, "output_tokens": 16}
+{"trace_id": "r01905", "output": "Wrong colour delivered hua, return ya exchange option dikhao.", "raw_output": "Wrong colour delivered hua, return ya exchange option dikhao.", "latency_ms": 754.994489994715, "input_tokens": 105, "output_tokens": 16}
+{"trace_id": "r01906", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 475.3009400010342, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r01907", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 485.65741699712817, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r01908", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 536.1547130014515, "input_tokens": 145, "output_tokens": 9}
+{"trace_id": "r01909", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 489.5938589979778, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r01910", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 482.2270959994057, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01911", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 485.7339169975603, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r01912", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 541.2280390009983, "input_tokens": 141, "output_tokens": 9}
+{"trace_id": "r01913", "output": "Yes, you can request an exchange for this colour mismatch.", "raw_output": "Yes, you can request an exchange for this colour mismatch.", "latency_ms": 631.087852998462, "input_tokens": 99, "output_tokens": 13}
+{"trace_id": "r01914", "output": "Wrong shade ke parcel ko pickup ke liye kaise schedule karo?", "raw_output": "Wrong shade ke parcel ko pickup ke liye kaise schedule karo?", "latency_ms": 760.9795669995947, "input_tokens": 106, "output_tokens": 16}
+{"trace_id": "r01915", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 529.3003740007407, "input_tokens": 141, "output_tokens": 9}
+{"trace_id": "r01916", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 476.14908200193895, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r01917", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 490.7148790007341, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r01918", "output": "1. The customer receives a wrong-colour delivery.\n2. The customer", "raw_output": "1. The customer receives a wrong-colour delivery.\n2. The customer", "latency_ms": 749.1304970026249, "input_tokens": 103, "output_tokens": 16}
+{"trace_id": "r01919", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 478.5300709991134, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r01920", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 530.2698039959068, "input_tokens": 144, "output_tokens": 9}
+{"trace_id": "r01981", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 525.9070850006538, "input_tokens": 130, "output_tokens": 9}
+{"trace_id": "r01982", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 588.9725130036823, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r01983", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 528.8968609966105, "input_tokens": 115, "output_tokens": 9}
+{"trace_id": "r01984", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 803.0270119998022, "input_tokens": 152, "output_tokens": 9}
+{"trace_id": "r01985", "output": "Urgent exchange request.", "raw_output": "Urgent exchange request.", "latency_ms": 370.3440320023219, "input_tokens": 104, "output_tokens": 6}
+{"trace_id": "r01986", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 493.6958069956745, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r01987", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 494.1304099993431, "input_tokens": 110, "output_tokens": 9}
+{"trace_id": "r01988", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 553.0825359965093, "input_tokens": 149, "output_tokens": 9}
+{"trace_id": "r01989", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 490.8187979963259, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r01990", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 657.6835150044644, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r01991", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 497.83948499680264, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r01992", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 547.7344889950473, "input_tokens": 154, "output_tokens": 9}
+{"trace_id": "r01993", "output": "Yes, I can expedite replacement for this damaged child-safety item.", "raw_output": "Yes, I can expedite replacement for this damaged child-safety item.", "latency_ms": 754.813899002329, "input_tokens": 103, "output_tokens": 16}
+{"trace_id": "r01994", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 524.805531000311, "input_tokens": 123, "output_tokens": 9}
+{"trace_id": "r01995", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 536.0884309993708, "input_tokens": 146, "output_tokens": 9}
+{"trace_id": "r01996", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 481.59730400220724, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r01997", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 490.19793999468675, "input_tokens": 110, "output_tokens": 9}
+{"trace_id": "r01998", "output": "Urgent replacement ke liye damaged item ki photo submit kar di.", "raw_output": "Urgent replacement ke liye damaged item ki photo submit kar di.", "latency_ms": 720.8207840012619, "input_tokens": 105, "output_tokens": 15}
+{"trace_id": "r01999", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 560.803845000919, "input_tokens": 153, "output_tokens": 9}
+{"trace_id": "r02000", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 525.1083789989934, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r02241", "output": "WALLET SE CUT GAYA, PACK ACTIVATE NA", "raw_output": "WALLET SE CUT GAYA, PACK ACTIVATE NA", "latency_ms": 784.5086209999863, "input_tokens": 117, "output_tokens": 16}
+{"trace_id": "r02242", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 481.8098169998848, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r02243", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 487.534317006066, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r02244", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 545.7765550017939, "input_tokens": 152, "output_tokens": 9}
+{"trace_id": "r02245", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 484.7354399971664, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r02246", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 482.9846490029013, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r02247", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 503.7432329991134, "input_tokens": 108, "output_tokens": 9}
+{"trace_id": "r02248", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 558.127185999183, "input_tokens": 147, "output_tokens": 9}
+{"trace_id": "r02249", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 491.44386700209, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r02250", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 493.59783100226196, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r02251", "output": "Battery life sync nahi hue, recharge check karo.", "raw_output": "Battery life sync nahi hue, recharge check karo.", "latency_ms": 706.6726369957905, "input_tokens": 104, "output_tokens": 14}
+{"trace_id": "r02252", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 539.8911130032502, "input_tokens": 142, "output_tokens": 9}
+{"trace_id": "r02253", "output": "Yes, I can sync the paid recharge with your mobile plan.", "raw_output": "Yes, I can sync the paid recharge with your mobile plan.", "latency_ms": 682.6017150015105, "input_tokens": 100, "output_tokens": 14}
+{"trace_id": "r02254", "output": "1. Activation delay hai, amount wallet se already debit ho chuka.", "raw_output": "1. Activation delay hai, amount wallet se already debit ho chuka.", "latency_ms": 780.888537003193, "input_tokens": 105, "output_tokens": 16}
+{"trace_id": "r02255", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 490.52692799887154, "input_tokens": 101, "output_tokens": 9}
+{"trace_id": "r02256", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 499.1176559997257, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r02257", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 557.5793249954586, "input_tokens": 144, "output_tokens": 9}
+{"trace_id": "r02258", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 486.2754169953405, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r02259", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 486.4456049981527, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r02260", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 534.5556789980037, "input_tokens": 144, "output_tokens": 9}
+{"trace_id": "r02261", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 526.2151279966929, "input_tokens": 113, "output_tokens": 9}
+{"trace_id": "r02262", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 484.38442000042414, "input_tokens": 105, "output_tokens": 9}
+{"trace_id": "r02263", "output": "Data session baar baar reconnect hota.", "raw_output": "Data session baar baar reconnect hota.", "latency_ms": 563.9798440024606, "input_tokens": 108, "output_tokens": 11}
+{"trace_id": "r02264", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 541.6910990024917, "input_tokens": 144, "output_tokens": 9}
+{"trace_id": "r02265", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 486.8791199987754, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r02266", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 483.13164000137476, "input_tokens": 101, "output_tokens": 9}
+{"trace_id": "r02267", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 474.91026000352576, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r02268", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 536.3150620032684, "input_tokens": 133, "output_tokens": 9}
+{"trace_id": "r02269", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 486.5996059961617, "input_tokens": 101, "output_tokens": 9}
+{"trace_id": "r02270", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 509.6519479993731, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r02271", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 474.71497299557086, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r02272", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 541.5007310002693, "input_tokens": 141, "output_tokens": 9}
+{"trace_id": "r02273", "output": "Yes, I can suggest a normal fix for this unstable mobile signal.", "raw_output": "Yes, I can suggest a normal fix for this unstable mobile signal.", "latency_ms": 774.8176840032102, "input_tokens": 103, "output_tokens": 15}
+{"trace_id": "r02274", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 486.30514700198546, "input_tokens": 111, "output_tokens": 9}
+{"trace_id": "r02275", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 307.4309150033514, "input_tokens": 101, "output_tokens": 4}
+{"trace_id": "r02276", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 487.4803130005603, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r02277", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 526.0364540008595, "input_tokens": 141, "output_tokens": 9}
+{"trace_id": "r02278", "output": "1. Open your web browser and go to the website where you want to check", "raw_output": "1. Open your web browser and go to the website where you want to check", "latency_ms": 747.2689119967981, "input_tokens": 100, "output_tokens": 16}
+{"trace_id": "r02279", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 491.0463609994622, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r02280", "output": "सिग्नल उतार-च", "raw_output": "सिग्नल उतार-च", "latency_ms": 816.310838003119, "input_tokens": 139, "output_tokens": 16}
+{"trace_id": "r02641", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 501.2553839987959, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r02642", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 304.8166840017075, "input_tokens": 100, "output_tokens": 4}
+{"trace_id": "r02643", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 481.6731039973092, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r02644", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 543.0275730032008, "input_tokens": 150, "output_tokens": 9}
+{"trace_id": "r02645", "output": "Urgent chargeback ke liye unknown transaction select karna hai.", "raw_output": "Urgent chargeback ke liye unknown transaction select karna hai.", "latency_ms": 742.4356249975972, "input_tokens": 105, "output_tokens": 16}
+{"trace_id": "r02646", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 483.86749700148357, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r02647", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 480.6987779957126, "input_tokens": 104, "output_tokens": 9}
+{"trace_id": "r02648", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 519.0568640027777, "input_tokens": 140, "output_tokens": 9}
+{"trace_id": "r02649", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 496.6414490045281, "input_tokens": 101, "output_tokens": 9}
+{"trace_id": "r02650", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 473.8838269986445, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r02651", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 479.74044899456203, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r02652", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 538.4832069976255, "input_tokens": 145, "output_tokens": 9}
+{"trace_id": "r02653", "output": "Urgent: Payment failed", "raw_output": "Urgent: Payment failed", "latency_ms": 375.9617280011298, "input_tokens": 102, "output_tokens": 6}
+{"trace_id": "r02654", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 490.7737889952841, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r02655", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 505.1190640006098, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r02656", "output": "Urgent account protection, please contact customer support.", "raw_output": "Urgent account protection, please contact customer support.", "latency_ms": 559.3256040010601, "input_tokens": 103, "output_tokens": 11}
+{"trace_id": "r02657", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 540.217626003141, "input_tokens": 147, "output_tokens": 9}
+{"trace_id": "r02658", "output": "payment_failed", "raw_output": "payment_failed", "latency_ms": 295.36962199927075, "input_tokens": 98, "output_tokens": 4}
+{"trace_id": "r02659", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 510.43547799781663, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r02660", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 546.4987410014146, "input_tokens": 155, "output_tokens": 9}
+{"trace_id": "r02800", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 495.3812300009304, "input_tokens": 109, "output_tokens": 9}
+{"trace_id": "r02801", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 483.4456139942631, "input_tokens": 100, "output_tokens": 9}
+{"trace_id": "r02802", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 484.62365600425983, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r02803", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 521.0367780018714, "input_tokens": 134, "output_tokens": 9}
+{"trace_id": "r02804", "output": "clean packaging and timely delivery", "raw_output": "clean packaging and timely delivery", "latency_ms": 369.4243110003299, "input_tokens": 102, "output_tokens": 6}
+{"trace_id": "r02805", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 491.7076240017195, "input_tokens": 107, "output_tokens": 9}
+{"trace_id": "r02806", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 546.9391689985059, "input_tokens": 150, "output_tokens": 9}
+{"trace_id": "r02807", "output": "WELL PACKED AND REACHED ME W/O DELAY.", "raw_output": "WELL PACKED AND REACHED ME W/O DELAY.", "latency_ms": 761.6616649975185, "input_tokens": 112, "output_tokens": 16}
+{"trace_id": "r02808", "output": "ORDER KA TRACKING USEFUL RAHA, DELIVERY SMO", "raw_output": "ORDER KA TRACKING USEFUL RAHA, DELIVERY SMO", "latency_ms": 757.9189609969035, "input_tokens": 110, "output_tokens": 16}
+{"trace_id": "r02809", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 504.83786500262795, "input_tokens": 112, "output_tokens": 9}
+{"trace_id": "r02810", "output": "प्रमुख प्रशास", "raw_output": "प्रमुख प्रशास", "latency_ms": 838.6042100028135, "input_tokens": 137, "output_tokens": 16}
+{"trace_id": "r02811", "output": "Yes, I can.", "raw_output": "Yes, I can.", "latency_ms": 372.2369949973654, "input_tokens": 103, "output_tokens": 6}
+{"trace_id": "r02812", "output": "ORDER CONDITION MEIN AAYA, ORDER EXPERIENCE POS", "raw_output": "ORDER CONDITION MEIN AAYA, ORDER EXPERIENCE POS", "latency_ms": 779.0646919966093, "input_tokens": 116, "output_tokens": 16}
+{"trace_id": "r02813", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 482.7692170001683, "input_tokens": 101, "output_tokens": 9}
+{"trace_id": "r02814", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 480.58826600026805, "input_tokens": 106, "output_tokens": 9}
+{"trace_id": "r02815", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 535.9438140003476, "input_tokens": 149, "output_tokens": 9}
+{"trace_id": "r02816", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 488.1318449988612, "input_tokens": 102, "output_tokens": 9}
+{"trace_id": "r02817", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 481.88367399416165, "input_tokens": 103, "output_tokens": 9}
+{"trace_id": "r02818", "output": "अच्छी पैकिं�", "raw_output": "अच्छी पैकिं�", "latency_ms": 791.3851839985, "input_tokens": 141, "output_tokens": 16}
+{"trace_id": "r02819", "output": "wrong_or_damaged_item", "raw_output": "wrong_or_damaged_item", "latency_ms": 483.71603000123287, "input_tokens": 102, "output_tokens": 9}

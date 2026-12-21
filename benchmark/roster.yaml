@@ -1,0 +1,1101 @@
+# Public benchmark roster for examples/hinglish-support.
+# Facts only. A skipped model is not a score.
+task: hinglish-support-intent
+dataset: Sachin-099/hinglish-support-intents-india
+heldout_split: published test
+heldout_n: 300
+system_prompt: "Classify the customer support message. Reply with exactly one of these labels and nothing else: payment_failed, refund_status, order_delay, wrong_or_damaged_item, cancel_order, login_issue, kyc_verification, network_or_recharge_issue, billing_dispute, feedback_or_other."
+user_message: ticket text only
+temperature: 0
+decoding: greedy
+max_output_tokens_new_runs: 16
+baseline_id: gemini-3.5-flash-lite
+second_task_later: examples/sentimix-hinglish
+second_task_reason: "The SentiMix baseline is unfinished, and 3,000 held-out rows exceed most free daily quotas."
+
+models:
+  - id: gemini-3.5-flash-lite
+    model_id: gemini-3.5-flash-lite
+    revision: provider model id, no weight revision
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "500 requests per day observed on this key for this model. Google does not publish the free request table."
+    needs_key: true
+    needs_browser_signin: false
+    status: scored
+    notes: "Saved baseline used max_tokens 64. New runs use 16. Hosted by Gemini API."
+
+  - id: keyword-rules
+    model_id: local-rules
+    revision: examples/hinglish-support/candidates.yaml
+    open_or_closed: open
+    parameters: 0
+    licence: local rules written for this public practice set
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: smollm-local
+    model_id: HuggingFaceTB/SmolLM2-135M-Instruct
+    revision: 12fd25f77366fa6b3b4b768ec3050bf629380bac
+    open_or_closed: open
+    parameters: 135M
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: qwen-0.5b
+    model_id: Qwen/Qwen2.5-0.5B-Instruct
+    revision: 7ae557604adf67be50417f59c2c2f167def9a775
+    open_or_closed: open
+    parameters: 0.5B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: qwen-1.5b
+    model_id: Qwen/Qwen2.5-1.5B-Instruct
+    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+    open_or_closed: open
+    parameters: 1.5B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: sarvam-1
+    model_id: sarvamai/sarvam-1
+    revision: e9607337286ddf496d4a2562b194e489dcf3feea
+    open_or_closed: open
+    parameters: "card says 2B; Hugging Face lists model size 3B"
+    licence: Sarvam AI Research License
+    commercial_use: restricted
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+    notes: "The model card says this is a text-completion model, not a chat model. The saved run still used the shared system prompt."
+
+  - id: bharat-tiny-v2
+    model_id: eulogik/Bharat-Tiny-LLM-v2
+    revision: 243c0d27028a4064c6c3e263b1a9487f8696b18a
+    open_or_closed: open
+    parameters: "card says 1.5B"
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+    notes: "Vendor card claims are not used as scores. The card itself retracts an earlier token-compression claim."
+
+  - id: bharat-tiny-v3
+    model_id: eulogik/Bharat-Tiny-LLM-v3
+    revision: 3ddd5094db76eb1926ea15804e84a079503f88e6
+    open_or_closed: open
+    parameters: "card says 1.72B"
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+    notes: "Additional Indian open model with a permissive licence. Vendor card claims are not used as scores."
+
+  - id: qwen2.5-3b
+    model_id: Qwen/Qwen2.5-3B-Instruct
+    revision: aa8e72537993ba99e69dfaafa59ed015b17504d1
+    open_or_closed: open
+    parameters: 3.1B
+    licence: Qwen RESEARCH LICENSE AGREEMENT
+    commercial_use: restricted
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+    notes: "Research licence. The run is scored, and the licence still blocks a commercial recommendation."
+
+  - id: qwen3-4b
+    model_id: Qwen/Qwen3-4B
+    revision: 1cfa9a7208912126459214e8b04321603b3df60c
+    open_or_closed: open
+    parameters: 4B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: Colab GPU
+    free: true
+    daily_quota: Colab free GPU is not guaranteed
+    needs_key: false
+    needs_browser_signin: true
+    status: scored
+    notes: "Saved Colab Tesla T4 outputs reused. The original run did not record the weight revision. The revision above is the Hugging Face sha checked on 21 December 2026."
+
+  - id: qwen3-8b-4bit
+    model_id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    open_or_closed: open
+    parameters: 8B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: Colab GPU
+    free: true
+    daily_quota: Colab free GPU is not guaranteed
+    needs_key: false
+    needs_browser_signin: true
+    status: scored
+    notes: "Loaded in 4-bit on a Colab Tesla T4. Saved outputs reused. Original run did not record the weight revision."
+
+  - id: qwen3-8b-lora
+    model_id: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    open_or_closed: open
+    parameters: 8B plus QLoRA adapter
+    licence: Apache-2.0 base model, adapter trained on the public synthetic train labels
+    commercial_use: allowed
+    sourced_how: Colab GPU
+    free: true
+    daily_quota: Colab free GPU is not guaranteed
+    needs_key: false
+    needs_browser_signin: true
+    status: scored
+    notes: "Base held-out quality 0.8425 is within 10 points of the 0.940 baseline, so the existing LoRA result may be reused. Adapter weights are not in this repository. Training used the public train labels, not held-out rows and not frontier-model outputs."
+
+  - id: gemma-4-e4b
+    model_id: google/gemma-4-E4B-it
+    revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+    open_or_closed: open
+    parameters: "4.5B effective, 8B with embeddings"
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: Colab or Kaggle GPU
+    free: true
+    daily_quota: free GPU notebooks need a browser sign-in
+    needs_key: false
+    needs_browser_signin: true
+    status: prepared_not_run
+    skip_reason: "No local GPU. Colab and Kaggle need Priyansh to sign in through a browser."
+
+  - id: gemma-4-12b
+    model_id: google/gemma-4-12B-it
+    revision: 43c9d014b231474fa7212dbb48a762566c2b255d
+    open_or_closed: open
+    parameters: 11.95B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: Colab or Kaggle GPU
+    free: true
+    daily_quota: free GPU notebooks need a browser sign-in
+    needs_key: false
+    needs_browser_signin: true
+    status: prepared_not_run
+    skip_reason: "No local GPU. A 16 GB card may fit this model only in reduced precision. Not run."
+
+  - id: qwen3.5-4b
+    model_id: Qwen/Qwen3.5-4B
+    revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+    open_or_closed: open
+    parameters: 4B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: Colab or Kaggle GPU
+    free: true
+    daily_quota: free GPU notebooks need a browser sign-in
+    needs_key: false
+    needs_browser_signin: true
+    status: prepared_not_run
+    skip_reason: "No local GPU and no browser sign-in. No other checkpoint was substituted."
+
+  - id: qwen3.5-9b
+    model_id: Qwen/Qwen3.5-9B
+    revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+    open_or_closed: open
+    parameters: 9B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: Colab or Kaggle GPU
+    free: true
+    daily_quota: free GPU notebooks need a browser sign-in
+    needs_key: false
+    needs_browser_signin: true
+    status: prepared_not_run
+    skip_reason: "No local GPU and no browser sign-in. A 9B model on a 16 GB card likely needs reduced precision. No other checkpoint was substituted."
+
+  - id: gemma-4-26b-a4b-it
+    model_id: gemma-4-26b-a4b-it
+    revision: provider model id; open weights sha 4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+    open_or_closed: open
+    parameters: 25.2B total, 3.8B active
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "The Gemini pricing page lists Gemma 4 as free of charge on the free tier. Google does not publish the free request table. This key completed all 300 rows."
+    needs_key: true
+    needs_browser_signin: false
+    status: scored
+    notes: "Hosted open model. This is not a local run. The pricing page lists the paid tier as not available."
+
+  - id: gemma-4-31b-it
+    model_id: gemma-4-31b-it
+    revision: provider model id; open weights sha 842da3794eaa0b77d5f08bae87a17459d91ff475
+    open_or_closed: open
+    parameters: 30.7B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "The Gemini pricing page lists Gemma 4 as free of charge on the free tier. Google does not publish the free request table. This key completed all 300 rows."
+    needs_key: true
+    needs_browser_signin: false
+    status: scored
+    notes: "Hosted open model. This is not a local run. The pricing page lists the paid tier as not available."
+
+  - id: groq-gpt-oss-20b
+    model_id: openai/gpt-oss-20b
+    revision: provider model id
+    open_or_closed: open
+    parameters: 20B
+    licence: check the model card before a paid or hosted run
+    commercial_use: unknown until the card is checked
+    sourced_how: Groq
+    free: true
+    daily_quota: "Groq rate-limit page lists 100 requests per day and 200,000 tokens per day."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "No GROQ_API_KEY is present, and 100 requests per day cannot score all 300 held-out rows."
+
+  - id: groq-gpt-oss-120b
+    model_id: openai/gpt-oss-120b
+    revision: provider model id
+    open_or_closed: open
+    parameters: 120B
+    licence: check the model card before a paid or hosted run
+    commercial_use: unknown until the card is checked
+    sourced_how: Groq
+    free: true
+    daily_quota: "Groq rate-limit page lists 100 requests per day and 200,000 tokens per day."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "No GROQ_API_KEY is present, and 100 requests per day cannot score all 300 held-out rows."
+
+  - id: groq-qwen3.8-27b
+    model_id: qwen/qwen3.8-27b
+    revision: provider model id
+    open_or_closed: open
+    parameters: 27B
+    licence: check the model card before a paid or hosted run
+    commercial_use: unknown until the card is checked
+    sourced_how: Groq
+    free: true
+    daily_quota: "Groq rate-limit page lists 100 requests per day and 200,000 tokens per day."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "No GROQ_API_KEY is present, and 100 requests per day cannot score all 300 held-out rows."
+
+  - id: openrouter-free
+    model_id: OpenRouter ids ending in :free
+    revision: provider model id
+    open_or_closed: depends on the chosen free model
+    parameters: depends on the chosen free model
+    licence: depends on the chosen free model
+    commercial_use: unknown until a specific model is chosen
+    sourced_how: OpenRouter
+    free: true
+    daily_quota: "OpenRouter docs: 50 free-model requests per day if fewer than 10 credits have been purchased, 1,000 per day after at least 10 credits."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "No OPENROUTER_API_KEY is present, and the unpaid free quota of 50 requests per day cannot score all 300 held-out rows."
+
+  - id: gemini-helium
+    model_id: gemini-helium
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "Live check on this key returned limit 20 requests per day."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "Free quota is 20 requests per day, so it cannot score all 300 held-out rows. It is not added as a second frontier baseline."
+
+  - id: gemini-3.8-flash
+    model_id: gemini-3.8-flash
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "Live check on this key returned limit 20 requests per day."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "Free quota is 20 requests per day, so it cannot score all 300 held-out rows."
+
+  - id: smollm-360m
+    model_id: HuggingFaceTB/SmolLM2-360M-Instruct
+    revision: a10cc1512eabd3dde888204e902eca88bddb4951
+    open_or_closed: open
+    parameters: 360M
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: qwen3-0.6b
+    model_id: Qwen/Qwen3-0.6B
+    revision: c1899de289a04d12100db370d81485cdf75e47ca
+    open_or_closed: open
+    parameters: 0.6B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: tinyllama-1.1b
+    model_id: TinyLlama/TinyLlama-1.1B-Chat-v1.0
+    revision: fe8a4ea1ffedaf415f4da2f062534de366a451e6
+    open_or_closed: open
+    parameters: 1.1B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: qwen3.5-0.8b
+    model_id: Qwen/Qwen3.5-0.8B
+    revision: 2fc06364715b967f1860aea9cf38778875588b17
+    open_or_closed: open
+    parameters: 0.8B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: smollm-1.7b
+    model_id: HuggingFaceTB/SmolLM2-1.7B-Instruct
+    revision: 31b70e2e869a7173562077fd711b654946d38674
+    open_or_closed: open
+    parameters: 1.7B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: qwen3-1.7b
+    model_id: Qwen/Qwen3-1.7B
+    revision: 70d244cc86ccca08cf5af4e1e306ecf908b1ad5e
+    open_or_closed: open
+    parameters: 1.7B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: granite-3.3-2b
+    model_id: ibm-granite/granite-3.3-2b-instruct
+    revision: 707f574c62054322f6b5b04b6d075f0a8f05e0f0
+    open_or_closed: open
+    parameters: 2B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: qwen3.5-2b
+    model_id: Qwen/Qwen3.5-2B
+    revision: 15852e8c16360a2fea060d615a32b45270f8a8fc
+    open_or_closed: open
+    parameters: 2B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: phi-3.5-mini
+    model_id: microsoft/Phi-3.5-mini-instruct
+    revision: 2fe192450127e6a83f7441aef6e3ca586c338b77
+    open_or_closed: open
+    parameters: 3.8B
+    licence: MIT
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+    notes: "The repository remote code failed on transformers 5.27.1 with DynamicCache.from_legacy_cache. The scored run used the native Transformers implementation."
+
+  - id: granite-4.0-h-350m
+    model_id: ibm-granite/granite-4.0-h-350m
+    revision: 3b17b717b8f2f5d305b0a92c1491e239aeda19c8
+    open_or_closed: open
+    parameters: 350M
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: minicpm5-1b
+    model_id: openbmb/MiniCPM5-1B
+    revision: ac83f813ba7da263c51a9f3ec37c2072597e54af
+    open_or_closed: open
+    parameters: 1B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: granite-4.0-h-1b
+    model_id: ibm-granite/granite-4.0-h-1b
+    revision: d18cca4c121edb87d022116d281ce212c9136f57
+    open_or_closed: open
+    parameters: 1B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: granite-4.0-1b
+    model_id: ibm-granite/granite-4.0-1b
+    revision: 6a7381ba1f54d684ff508d991aeb7dc580157103
+    open_or_closed: open
+    parameters: 1B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: qwen2.5-coder-1.5b
+    model_id: Qwen/Qwen2.5-Coder-1.5B-Instruct
+    revision: 2e1fd397ee46e1388853d2af2c993145b0f1098a
+    open_or_closed: open
+    parameters: 1.5B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: falcon3-1b
+    model_id: tiiuae/Falcon3-1B-Instruct
+    revision: 28ba2251970a01dd1edc7ba7dad2eb71216ccfdf
+    open_or_closed: open
+    parameters: 1B
+    licence: TII Falcon-LLM License 2.0
+    commercial_use: unknown
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+    notes: "The model card names the TII Falcon-LLM License 2.0. That licence is not Apache-2.0 or MIT."
+
+  - id: navarasa-2b
+    model_id: Telugu-LLM-Labs/Indic-gemma-2b-finetuned-sft-Navarasa-2.0
+    revision: 6e53b24f9368eaf0b1f9aee0c7c59f2068d05a27
+    open_or_closed: open
+    parameters: 2B
+    licence: not stated on the model card
+    commercial_use: unknown
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+    notes: "Indian open checkpoint. The card does not include a licence file. The base model is google/gemma-2b."
+
+  - id: sarvam-2b-v0.5
+    model_id: sarvamai/sarvam-2b-v0.5
+    revision: 72d6af25388ac29ae41475001d89bd4d9138ec40
+    open_or_closed: open
+    parameters: 2B
+    licence: Sarvam AI Research License
+    commercial_use: restricted
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+    notes: "Early base checkpoint. The model card says it has not undergone post-training."
+
+  - id: bharat-tiny-v1-fused
+    model_id: eulogik/Bharat-Tiny-LLM-fused
+    revision: e59782e106b373fe1e1d607a01de1ef4ecbc9837
+    open_or_closed: open
+    parameters: "card says 1.5B"
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+    notes: "Publisher fp16 fused variant of Bharat-Tiny-LLM. The MLX 4-bit repo eulogik/Bharat-Tiny-LLM did not load in Transformers."
+
+  - id: smollm3-3b
+    model_id: HuggingFaceTB/SmolLM3-3B
+    revision: fcdab600285a1a9288ed2b08a38e2499bb9cca79
+    open_or_closed: open
+    parameters: 3B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: granite-4.0-micro
+    model_id: ibm-granite/granite-4.0-micro
+    revision: 56111ae135df9c53a78c99028e7bc24035a9e979
+    open_or_closed: open
+    parameters: micro
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: granite-4.0-h-micro
+    model_id: ibm-granite/granite-4.0-h-micro
+    revision: d5f01a3ea75f088947be3aae039f4ad52837dfde
+    open_or_closed: open
+    parameters: micro
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: granite-4.2-3b
+    model_id: ibm-granite/granite-4.2-3b
+    revision: 4e9c275e232f10211ec88644d106a1f6a1b60e06
+    open_or_closed: open
+    parameters: 3B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: falcon3-3b
+    model_id: tiiuae/Falcon3-3B-Instruct
+    revision: 411bb94318f94f7a5735b77109f456b1e74b42a1
+    open_or_closed: open
+    parameters: 3B
+    licence: TII Falcon-LLM License 2.0
+    commercial_use: unknown
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: phi-4-mini
+    model_id: microsoft/Phi-4-mini-instruct
+    revision: cfbefacb99257ffa30c83adab238a50856ac3083
+    open_or_closed: open
+    parameters: 3.8B
+    licence: MIT
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: phi-3-mini
+    model_id: microsoft/Phi-3-mini-4k-instruct
+    revision: f39ac1d28e925b323eae81227eaba4464caced4e
+    open_or_closed: open
+    parameters: 3.8B
+    licence: MIT
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+
+  - id: gemma-4-e2b
+    model_id: google/gemma-4-E2B-it
+    revision: 4adf15748de9e1a0097b6274cee9c15836c41c37
+    open_or_closed: open
+    parameters: "2.3B effective, 5.1B with embeddings"
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+    notes: "Loaded in bfloat16 on local CPU."
+
+  - id: ministral-3-3b
+    model_id: mistralai/Ministral-3-3B-Instruct-2512
+    revision: d07744a1b69c36ce86636d90ac03c7ca710d40d4
+    open_or_closed: open
+    parameters: "3.4B language model plus 0.4B vision encoder"
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: scored
+    notes: "FP8 checkpoint dequantised to bfloat16 because this machine has no GPU. Loaded as an image-text model and run on text only."
+
+  - id: gemini-3.1-flash-lite
+    model_id: gemini-3.1-flash-lite
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "This key completed all 300 rows. The later preview run then received limit 500 for quota model gemini-3.1-flash-lite."
+    needs_key: true
+    needs_browser_signin: false
+    status: scored
+    notes: "Hosted by Gemini API. Paid list price used for cost: 0.25 USD input and 1.50 USD output per million tokens."
+
+  - id: bharat-tiny-v1
+    model_id: eulogik/Bharat-Tiny-LLM
+    revision: 85154feb016a9681a944fc5a68026c11a5b9ba95
+    open_or_closed: open
+    parameters: "card says 1.5B"
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "The published repo is an MLX 4-bit checkpoint. Transformers 5.27.1 refused it with mismatched weight shapes. The publisher fp16 fused repo was scored separately as bharat-tiny-v1-fused."
+
+  - id: minicpm4-0.5b
+    model_id: openbmb/MiniCPM4-0.5B
+    revision: 5253c7fcc5e29e1cf3eacb59a58adf1ba4df8630
+    open_or_closed: open
+    parameters: 0.5B
+    licence: Apache-2.0
+    commercial_use: allowed
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "The remote code imports transformers.utils.import_utils.is_torch_fx_available, which is missing in transformers 5.27.1. The checkpoint cannot load without that remote code."
+
+  - id: gemini-3-flash-preview
+    model_id: gemini-3-flash-preview
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "Live check stopped at 16 rows. The 429 body named quota model gemini-3-flash and limit 20 requests per day."
+    needs_key: true
+    needs_browser_signin: false
+    status: incomplete_not_scored
+    skip_reason: "Free quota is 20 requests per day. A partial sample is not scored."
+
+  - id: gemini-3.6-flash
+    model_id: gemini-3.6-flash
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "Live 429 named quota model gemini-3.6-flash and limit 20 requests per day."
+    needs_key: true
+    needs_browser_signin: false
+    status: incomplete_not_scored
+    skip_reason: "Free quota is 20 requests per day. A partial sample is not scored."
+
+  - id: gemini-3.5-flash
+    model_id: gemini-3.5-flash
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "A live call answered once. The 300-row run then returned limit 20 for quota model gemini-3.6-flash."
+    needs_key: true
+    needs_browser_signin: false
+    status: incomplete_not_scored
+    skip_reason: "This id shares the gemini-3.6-flash free quota of 20 requests per day. A partial sample is not scored."
+
+  - id: gemini-3.7-flash
+    model_id: gemini-3.7-flash
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "The run returned limit 20 for quota model gemini-3.8-flash before any row was saved."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "This id shares the gemini-3.8-flash free quota of 20 requests per day."
+
+  - id: gemini-2.5-flash
+    model_id: gemini-2.5-flash
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "A classification probe answered. The 300-row run then returned limit 500 for quota model gemini-3.5-flash-lite, which this key had already exhausted."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "This id shares the exhausted gemini-3.5-flash-lite free quota of 500 requests per day."
+
+  - id: gemini-3.1-flash-lite-preview
+    model_id: gemini-3.1-flash-lite-preview
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "The run reached 169 rows, then returned limit 500 for quota model gemini-3.1-flash-lite."
+    needs_key: true
+    needs_browser_signin: false
+    status: incomplete_not_scored
+    skip_reason: "The preview shares the gemini-3.1-flash-lite quota. That quota was already used by the completed 300-row gemini-3.1-flash-lite run. A partial sample is not scored."
+
+  - id: gemini-4-helium
+    model_id: gemini-4-helium
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "Live 429 named quota model gemini-helium and limit 20 requests per day."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "This id shares the gemini-helium free quota of 20 requests per day."
+
+  - id: gemini-4-hydrogen
+    model_id: gemini-4-hydrogen
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "Two live calls returned HTTP 503 high demand. No completed 300-row run."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "The model returned HTTP 503 high demand on this key. It was not confirmed free for all 300 held-out rows."
+
+  - id: gemini-flash-latest
+    model_id: gemini-flash-latest
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: true
+    daily_quota: "Classification calls timed out at 90 and 120 seconds. reasoning_effort minimal is not supported."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "Calls timed out before a 300-row run could be confirmed. gemini-flash-lite-latest separately aliases the exhausted gemini-3.5-flash-lite quota."
+
+  - id: gemini-2.5-flash-lite
+    model_id: gemini-2.5-flash-lite
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms; free tier is unpaid quota
+    sourced_how: Gemini API
+    free: false
+    daily_quota: none
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "Live HTTP 404: no longer available to new users. Google says to use gemini-3.5-flash-lite."
+
+  - id: gemini-2.5-pro
+    model_id: gemini-2.5-pro
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms
+    sourced_how: Gemini API
+    free: false
+    daily_quota: none
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "Live HTTP 404: no longer available to new users."
+
+  - id: gemini-4-carbon
+    model_id: gemini-4-carbon
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier only
+    sourced_how: Gemini API
+    free: false
+    daily_quota: "The pricing page says Gemini Carbon is not available on the free tier."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "Not available on the free tier. A live call returned a quota error before a 300-row run."
+
+  - id: gemini-4-neon
+    model_id: gemini-4-neon
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier only
+    sourced_how: Gemini API
+    free: false
+    daily_quota: "The pricing page says Gemini Neon is not available on the free tier."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "Not available on the free tier."
+
+  - id: gemini-4-argon
+    model_id: gemini-4-argon
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: unknown
+    sourced_how: Gemini API
+    free: false
+    daily_quota: none
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "Live HTTP 404: no longer available to new users. Google says to use gemini-4-carbon."
+
+  - id: gemini-omni-1.2-flash
+    model_id: gemini-omni-1.2-flash
+    revision: provider model id
+    open_or_closed: closed
+    parameters: not published
+    licence: Gemini API terms
+    commercial_use: paid tier terms
+    sourced_how: Gemini API
+    free: false
+    daily_quota: "The Gemini rate-limit page lists free tier as not supported. A live 429 named limit 0."
+    needs_key: true
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "Free tier is not supported."
+
+  - id: gemma-3-1b
+    model_id: google/gemma-3-1b-it
+    revision: dcc83ea841ab6100d6b47a070329e1ba4cf78752
+    open_or_closed: open
+    parameters: 1B
+    licence: Gemma terms of use
+    commercial_use: restricted until the licence is accepted
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "Gated download. Hugging Face returned GatedRepoError 401. No HF_TOKEN is present."
+
+  - id: llama-3.2-1b
+    model_id: meta-llama/Llama-3.2-1B-Instruct
+    revision: 9213176726f574b556790deb65791e0c5aa438b6
+    open_or_closed: open
+    parameters: 1B
+    licence: Llama 3.2 Community License
+    commercial_use: restricted until the licence is accepted
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "Gated download. Hugging Face returned GatedRepoError 401. No HF_TOKEN is present."
+
+  - id: gemma-3n-e2b
+    model_id: google/gemma-3n-E2B-it
+    revision: 5e092ebca197cdcd8d8b195040accf22693501bc
+    open_or_closed: open
+    parameters: 2B effective
+    licence: Gemma terms of use
+    commercial_use: restricted until the licence is accepted
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "Gated download. Hugging Face returned GatedRepoError 401. No HF_TOKEN is present."
+
+  - id: airavata
+    model_id: ai4bharat/Airavata
+    revision: 3af92e691e461d80d080823f48996df10aa8ec19
+    open_or_closed: open
+    parameters: about 7B
+    licence: Llama 2 Community License
+    commercial_use: restricted
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "About 7B parameters, above the local CPU target, and the download is gated."
+
+  - id: lfm2.5-1.2b
+    model_id: LiquidAI/LFM2.5-1.2B-Instruct
+    revision: b9d816ab510f9a28dca37cb182e9da8b0226e13c
+    open_or_closed: open
+    parameters: 1.2B
+    licence: LFM Open License v1.0
+    commercial_use: restricted
+    sourced_how: local CPU
+    free: true
+    daily_quota: none
+    needs_key: false
+    needs_browser_signin: false
+    status: skipped
+    skip_reason: "The licence file is LFM Open License v1.0, which is not a permissive licence."

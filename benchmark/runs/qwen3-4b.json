@@ -1,0 +1,16 @@
+{
+  "where": "Colab Tesla T4",
+  "hardware": "Tesla T4",
+  "provider": "Colab GPU notebook",
+  "model_revision": "not recorded by the original run; current Hugging Face sha 1cfa9a720891",
+  "precision": "not 4-bit, as recorded in the saved manifest",
+  "date": "2026-12-20",
+  "local_or_hosted": "Colab GPU, not local and not a hosted inference API",
+  "max_output_tokens": 16,
+  "cost_basis": "default GPU table",
+  "raw_output_note": "Saved GPU JSONL includes raw_output.",
+  "libraries": "not recorded in the saved GPU files",
+  "id": "qwen3-4b",
+  "source": "examples/hinglish-support/results/gpu/qwen3-4b.jsonl",
+  "n": 300
+}
