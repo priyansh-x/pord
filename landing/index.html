@@ -19,6 +19,7 @@
     <a href="#problem">Problem</a>
     <a href="#story">How it works</a>
     <a href="#proof">Proof</a>
+    <a href="#cases">Case studies</a>
     <a href="#start">Get started</a>
   </nav>
   <a class="btn btn-light" href="#start">Run it on your logs</a>
@@ -168,7 +169,7 @@
   <div class="wrap proof-grid">
     <div class="head">
       <h2>Sometimes the answer is "do not switch". pord says so.</h2>
-      <p>This is pord's own report from a run on 300 held-out support tickets in English, Hindi and Hinglish, from a public synthetic dataset. No cheaper candidate came close, and the report says that plainly instead of hiding it in an average.</p>
+      <p>This is pord's own report from a run on 300 held-out support tickets in English, Hindi and Hinglish, from a public synthetic dataset. No cheaper candidate passed, and the report says that plainly instead of hiding it in an average.</p>
     </div>
     <div class="report">
       <div class="report-top">
@@ -185,6 +186,22 @@
       </div>
       <div id="report-rows"></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section class="cases" id="cases">
+  <div class="wrap">
+    <div class="head">
+      <h2>Case studies. Most of them say "do not switch".</h2>
+      <p>Each study asks one question: can a cheaper model do this task as well as the one in use today? pord answers yes only if the cheaper model is within 2 points of today's model overall and in every language, and costs less. A public practice set is not a decision about a real startup's traffic.</p>
+    </div>
+    <div class="c-tabs" role="tablist" aria-label="Case studies">
+      <button role="tab" data-case="support" aria-selected="true"><b>Support tickets</b><span>English, Hindi, Hinglish · 42 models</span></button>
+      <button role="tab" data-case="massive" aria-selected="false"><b>Voice assistant</b><span>English, Hindi · 5,948 requests</span></button>
+      <div class="c-soon"><b>Hinglish tweets</b><span>Coming: baseline not run yet</span></div>
+    </div>
+    <div class="c-panel" role="tabpanel" aria-live="polite"></div>
   </div>
 </section>
 
@@ -252,5 +269,6 @@
 <script src="dots.js"></script>
 <script src="scenes.js"></script>
 <script src="main.js"></script>
+<script src="cases.js"></script>
 </body>
 </html>
