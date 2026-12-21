@@ -13,7 +13,7 @@ Copy this file to `case-studies/<task>.md` and fill in every section. Keep the o
 
 ## Structure note
 
-Interlock (https://getinterlock.ai/) publishes case studies in this order: a headline result, the task, where that work shows up, a real example, what was built, the methodology, and a full table of every system with quality, cost and speed. This template keeps that readability and adds what Pord's pass rule needs: per-language results, intervals, must-pass rate, cost basis, and where each model ran. (The Interlock pages could not be fetched from this session on 21 December 2026, so this structure follows the description in the brief, not a fresh reading. See `competitor-research.md`.)
+Interlock publishes two case studies (https://getinterlock.ai/case-studies/structured-extraction.html and https://getinterlock.ai/case-studies/prior-authorization.html, read 21 December 2026). Both use the same order: a one-line headline result, a TL;DR with three numbers, a chart of the top systems, "Where this work shows up" with the teams that do it, a real example (structured extraction only), "What Interlock built", a four-part methodology, and a full table of every system with quality, cost and speed. This template keeps that order and readability. It adds what Pord's pass rule needs: per-language results, intervals, must-pass rate, the cost basis, where each model ran, and a verdict that can be "do not switch".
 
 ---
 
