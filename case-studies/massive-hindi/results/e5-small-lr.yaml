@@ -1,0 +1,8 @@
+id: e5-small-lr
+type: existing_model
+provider: imported
+model: intfloat/multilingual-e5-small embeddings + logistic regression, one model for both languages
+price_model: local-rules
+serving_hardware: 4-core CPU, this cloud session (no GPU)
+licence: MIT (embedding model), classifier trained on MASSIVE 1.1 train split, CC BY 4.0
+cost_basis: table

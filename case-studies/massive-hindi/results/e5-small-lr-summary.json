@@ -1,0 +1,21 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "machine": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "threads": 4,
+  "n_train": 22557,
+  "n_dev": 4012,
+  "n_test": 5948,
+  "dev_accuracy_by_C": {
+    "3": 0.8362412761714856,
+    "10": 0.8477068793619142,
+    "30": 0.8479561316051845,
+    "100": 0.8384845463609173
+  },
+  "chosen_C": 30,
+  "embed_train_seconds": 54.5,
+  "batched_requests_per_second": 409.5,
+  "batch_size": 128,
+  "latency_rows": 600,
+  "test_accuracy_raw": 0.8477
+}
