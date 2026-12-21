@@ -1,0 +1,27 @@
+{
+  "decision": "do_not_switch",
+  "candidate_id": null,
+  "summary": "Do not switch. No cheaper candidate passed the held-out comparison.",
+  "candidates": [
+    {
+      "candidate_id": "cpu-floor",
+      "passed": false,
+      "reasons": [
+        "must-pass rate is worse than the baseline beyond tolerance",
+        "overall quality is worse than the baseline beyond tolerance",
+        "en quality is worse than the baseline beyond tolerance",
+        "hi quality is worse than the baseline beyond tolerance"
+      ]
+    },
+    {
+      "candidate_id": "e5-small-lr",
+      "passed": false,
+      "reasons": [
+        "must-pass rate is worse than the baseline beyond tolerance",
+        "overall quality is worse than the baseline beyond tolerance",
+        "en quality is worse than the baseline beyond tolerance",
+        "hi quality is worse than the baseline beyond tolerance"
+      ]
+    }
+  ]
+}

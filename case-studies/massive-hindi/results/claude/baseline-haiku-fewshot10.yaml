@@ -1,0 +1,8 @@
+id: baseline
+type: baseline
+provider: imported
+model: claude-haiku-5-5 + 10 retrieved training examples (multilingual-e5-small), K chosen on dev
+price_model: claude-haiku-5-5
+serving_hardware: Anthropic API via headless Claude Code (user's Claude plan)
+licence: commercial API
+cost_basis: table
