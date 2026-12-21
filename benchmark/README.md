@@ -123,3 +123,4 @@ Gemma 4 is free of charge on the Gemini free tier, and the pricing page lists th
 - `benchmark/runs/`: run metadata
 - `benchmark/results.csv` and `benchmark/results.md`: scored tables
 - `benchmark/when-local-wins.md`: reading of these results only
+- `benchmark/benchmark-report.md`: combined unpublished report

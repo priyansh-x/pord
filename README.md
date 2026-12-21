@@ -28,7 +28,7 @@ python3 examples/hinglish-support/fetch.py
 
 See `examples/hinglish-support/ATTRIBUTION.md`.
 
-The unpublished public benchmark draft for that set is in `benchmark/`. It scores complete 300-row held-out runs only. A public practice set is not a decision about a real startup's traffic. See `benchmark/README.md`.
+The unpublished public benchmark draft for that set is in `benchmark/`. It scores complete 300-row held-out runs only. A public practice set is not a decision about a real startup's traffic. See `benchmark/README.md` and the combined report in `benchmark/benchmark-report.md`.
 
 A second public set uses the real Hinglish tweets from SemEval-2020 Task 9. The published test split is the held-out set. Download it before importing:
 
