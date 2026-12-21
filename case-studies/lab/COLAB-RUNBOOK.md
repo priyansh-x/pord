@@ -49,7 +49,18 @@ rows = load("en-US") + load("hi-IN")
 split = {p: [r for r in rows if r["partition"] == p] for p in ("train", "dev", "test")}
 INTENTS = sorted({r["intent"] for r in rows})
 assert len(INTENTS) == 60
+
+# Leak filter (required). Download the list of 525 train/dev rows that near-duplicate a later split:
+# https://raw.githubusercontent.com/priyansh-x/pord/claude/practical-dirac-6bo2q7/case-studies/massive-hindi/dropped.json
+# (or copy case-studies/massive-hindi/dropped.json from the repo into Colab).
+DROP = {d["id"] for d in json.load(open("dropped.json"))}
+assert len(DROP) == 525
+split["train"] = [r for r in split["train"] if r["trace_id"] not in DROP]
+split["dev"] = [r for r in split["dev"] if r["trace_id"] not in DROP]
+assert len(split["train"]) == 22557 and len(split["dev"]) == 4012 and len(split["test"]) == 5948
 ```
+
+The test split is never filtered. Train and dev lose the rows that would leak test or dev text into training.
 
 ## 3. Prompt (fixed for every run)
 
@@ -123,7 +134,7 @@ With left padding, every row in a batch shares `prompt_len = enc["input_ids"].sh
 
 ### 4.3 Training (LoRA and QLoRA)
 
-- Data: `split["train"]`, both locales (23,028 rows). The target is the gold intent label as the assistant reply, using the same prompt as section 3. Loss on the reply tokens only.
+- Data: `split["train"]` after the leak filter, both locales (22,557 rows). The target is the gold intent label as the assistant reply, using the same prompt as section 3. Loss on the reply tokens only.
 - LoRA: r=16, alpha=32, dropout 0.05, target modules `q_proj,k_proj,v_proj,o_proj`. 1 epoch, learning rate 2e-4, cosine schedule, warm-up 3%, effective batch 32, max length 256, fp16, seed 7.
 - QLoRA for 8B: same settings, base loaded in 4-bit nf4, gradient checkpointing on.
 - Check the adapter on 500 dev rows per locale before the test run. Record that dev accuracy.
@@ -133,7 +144,7 @@ With left padding, every row in a batch shares `prompt_len = enc["input_ids"].sh
 
 ### 4.4 Dev check (before each test run)
 
-Score 500 dev rows per locale (first 500 by `id` order). Record dev accuracy per locale in the config. Do not change the prompt based on it. The dev check exists to catch broken runs, not to tune.
+Score 500 dev rows per locale (the first 500 remaining after the leak filter, in file order). Record dev accuracy per locale in the config. Do not change the prompt based on it. The dev check exists to catch broken runs, not to tune.
 
 ### 4.5 Test run
 
@@ -167,7 +178,7 @@ licence: Apache-2.0 base model, LoRA adapter trained on MASSIVE 1.1 train split 
 loaded_in_4bit: false
 decoding: free            # or constrained
 adapter: LoRA r=16 alpha=32 dropout=0.05 q,k,v,o
-training: {rows: 23028, epochs: 1, lr: 2e-4, effective_batch: 32, max_len: 256, seed: 7, wall_clock_s: null, steps: null, final_loss: null}
+training: {rows: 22557, epochs: 1, lr: 2e-4, effective_batch: 32, max_len: 256, seed: 7, wall_clock_s: null, steps: null, final_loss: null}
 dev_accuracy: {en-US: null, hi-IN: null}
 batched_requests_per_second: null
 batch_size: 32

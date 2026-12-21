@@ -1,0 +1,56 @@
+{
+  "task": "MASSIVE 1.1 intent, 60 intents",
+  "system": "char 1-5gram tfidf + logistic regression",
+  "machine": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+  "cpu_count": 4,
+  "locales": {
+    "en-US": {
+      "n_test": 2974,
+      "accuracy": 0.8356,
+      "ci95": [
+        0.8218,
+        0.8487
+      ],
+      "dev_accuracy_by_C": {
+        "1": 0.8143920595533499,
+        "3": 0.8416873449131513,
+        "10": 0.854590570719603,
+        "30": 0.8491315136476427
+      },
+      "chosen_C": 10,
+      "train_seconds": 26.06,
+      "latency_ms_p50_single": 0.488,
+      "latency_ms_p95_single": 0.588,
+      "batch_requests_per_second": 19565.4,
+      "n_train": 11383
+    },
+    "hi-IN": {
+      "n_test": 2974,
+      "accuracy": 0.8194,
+      "ci95": [
+        0.805,
+        0.8329
+      ],
+      "dev_accuracy_by_C": {
+        "1": 0.7906860290435653,
+        "3": 0.828743114672008,
+        "10": 0.828242363545318,
+        "30": 0.8262393590385578
+      },
+      "chosen_C": 3,
+      "train_seconds": 30.47,
+      "latency_ms_p50_single": 0.61,
+      "latency_ms_p95_single": 0.75,
+      "batch_requests_per_second": 14585.7,
+      "n_train": 11174
+    }
+  },
+  "paired_hi_minus_en": {
+    "n": 2974,
+    "diff": -0.0161,
+    "ci95": [
+      -0.0286,
+      -0.0037
+    ]
+  }
+}

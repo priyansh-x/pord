@@ -2,7 +2,8 @@
 
 Character n-gram TF-IDF plus logistic regression, one model per locale.
 C is chosen on the dev split; the test split is scored once.
-Usage: python3 massive_floor.py <massive-1.1-data-dir> <out-dir>
+Usage: python3 massive_floor.py <massive-1.1-data-dir> <out-dir> <dropped.json>
+Train and dev rows listed in dropped.json (near-duplicates of a later split) are excluded.
 Data: MASSIVE 1.1, CC BY 4.0, Amazon. Not stored in git.
 """
 import json, platform, sys, time
@@ -12,6 +13,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 
 DATA, OUT = Path(sys.argv[1]), Path(sys.argv[2])
+DROP = {d["id"] for d in json.load(open(sys.argv[3]))}
 OUT.mkdir(parents=True, exist_ok=True)
 rng = np.random.default_rng(7)
 Cs = [1, 3, 10, 30]
@@ -25,6 +27,7 @@ def boot(correct, n=2000):
 
 for loc in ["en-US", "hi-IN"]:
     rows = [json.loads(x) for x in open(DATA / f"{loc}.jsonl", encoding="utf-8")]
+    rows = [r for r in rows if f"{loc}-{r['id']}" not in DROP]
     part = {p: [r for r in rows if r["partition"] == p] for p in ("train", "dev", "test")}
     vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(1, 5), sublinear_tf=True, min_df=2)
     Xtr = vec.fit_transform([r["utt"] for r in part["train"]]); ytr = [r["intent"] for r in part["train"]]
@@ -46,12 +49,12 @@ for loc in ["en-US", "hi-IN"]:
     lo, hi = boot(correct)
     with open(OUT / f"floor-{loc}.jsonl", "w", encoding="utf-8") as f:
         for r, p in zip(test, pred):
-            f.write(json.dumps({"id": r["id"], "gold": r["intent"], "output": p}, ensure_ascii=False) + "\n")
+            f.write(json.dumps({"trace_id": f"{loc}-{r['id']}", "id": r["id"], "gold": r["intent"], "output": p}, ensure_ascii=False) + "\n")
     summary["locales"][loc] = {"n_test": len(test), "accuracy": round(float(correct.mean()), 4),
         "ci95": [round(lo, 4), round(hi, 4)], "dev_accuracy_by_C": dev, "chosen_C": best,
         "train_seconds": round(train_s, 2), "latency_ms_p50_single": round(float(np.percentile(lat, 50)), 3),
         "latency_ms_p95_single": round(float(np.percentile(lat, 95)), 3),
-        "batch_requests_per_second": round(len(test) / batch_s, 1)}
+        "batch_requests_per_second": round(len(test) / batch_s, 1), "n_train": len(part["train"])}
     print(loc, summary["locales"][loc])
 # paired en vs hi on the same parallel ids
 en = {json.loads(l)["id"]: json.loads(l) for l in open(OUT / "floor-en-US.jsonl")}

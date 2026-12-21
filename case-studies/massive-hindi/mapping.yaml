@@ -1,0 +1,15 @@
+fields:
+  id: id
+  input: text
+  output: intent
+  language: language
+defaults:
+  output_source: human_label
+  currency: USD
+  language_method: massive-locale
+  language_confidence: 1
+  language_reason: locale of the MASSIVE file the row came from
+tags:
+  route: route
+  split: published_split
+  scenario: scenario

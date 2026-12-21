@@ -1,0 +1,8 @@
+id: cpu-floor
+type: existing_model
+provider: imported
+model: char 1-5gram tfidf + logistic regression (scikit-learn), one model per language
+price_model: local-rules
+serving_hardware: 4-core CPU, this cloud session (no GPU)
+licence: own code (case-studies/lab/massive_floor.py), trained on MASSIVE 1.1 train split, CC BY 4.0
+cost_basis: table
