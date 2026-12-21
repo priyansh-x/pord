@@ -1,0 +1,19 @@
+{
+  "id": "bharat-tiny-v1-fused",
+  "where": "local CPU",
+  "hardware": "Linux-6.12.120+-x86_64-with-glibc2.39",
+  "provider": "local_hf",
+  "model_revision": "e59782e106b373fe1e1d607a01de1ef4ecbc9837",
+  "precision": "float32",
+  "date": "2026-12-21",
+  "local_or_hosted": "local",
+  "max_output_tokens": 16,
+  "cost_basis": "default GPU table",
+  "raw_output_note": "raw_output is the decoded model text before label parsing. This is the publisher fp16 fused repo. The MLX 4-bit repo eulogik/Bharat-Tiny-LLM did not load in Transformers.",
+  "libraries": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1"
+  },
+  "source": "benchmark/run_local.py",
+  "n": 300
+}

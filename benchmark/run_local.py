@@ -50,15 +50,26 @@ def main() -> int:
     parser.add_argument("--revision", required=True)
     parser.add_argument("--max-new-tokens", type=int, default=16)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--dtype", default="float32")
+    parser.add_argument("--trust-remote-code", action="store_true")
+    parser.add_argument("--loader", choices=["causal", "image-text"], default="causal")
     args = parser.parse_args()
 
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, revision=args.revision)
+    tokenizer = AutoTokenizer.from_pretrained(
+        args.model, revision=args.revision, trust_remote_code=args.trust_remote_code
+    )
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
-    model = AutoModelForCausalLM.from_pretrained(args.model, revision=args.revision, dtype=torch.float32)
+    model_cls = AutoModelForImageTextToText if args.loader == "image-text" else AutoModelForCausalLM
+    model = model_cls.from_pretrained(
+        args.model,
+        revision=args.revision,
+        dtype=getattr(torch, args.dtype),
+        trust_remote_code=args.trust_remote_code,
+    )
     model.eval()
 
     out_path = ROOT / "benchmark" / "outputs" / f"{args.id}.jsonl"

@@ -14,7 +14,7 @@ Pord's existing pass rule is unchanged. A candidate must stay within 2 percentag
 
 ## Where each run happened
 
-- Local CPU: rules and the small open models scored on this machine.
+- Local CPU: rules and the open models under about 4B that finished all 300 rows on this machine.
 - Colab Tesla T4: saved Qwen3-4B, Qwen3-8B 4-bit, and Qwen3-8B LoRA outputs. Those files were reused. They were not regenerated here.
 - Hosted by a provider: Gemini API runs. A hosted open model is not a local run.
 
@@ -51,14 +51,17 @@ python3 benchmark/score.py
 
 `benchmark/check_outputs.py` checks that every scored result file has all 300 held-out ids once, with `output` and `raw_output`, and no train or validation ids. A roster row marked `incomplete_not_scored` is skipped until it has 300 rows.
 
+The wider free roster is in `benchmark/roster.yaml`. A skipped row records the blocker: missing key, quota below 300, no GPU, gated download, licence, or a load failure. Partial quota files are not scored.
+
 ## Rerun a local CPU model
 
 ```bash
 python3 -m pip install -r benchmark/requirements-cpu.txt
 python3 benchmark/run_local.py --id bharat-tiny-v3 --model eulogik/Bharat-Tiny-LLM-v3 --revision 3ddd5094db76eb1926ea15804e84a079503f88e6
+python3 benchmark/run_local.py --id ministral-3-3b --model mistralai/Ministral-3-3B-Instruct-2512 --revision d07744a1b69c36ce86636d90ac03c7ca710d40d4 --dtype bfloat16 --loader image-text
 ```
 
-Use the model id and revision from `benchmark/roster.yaml`. The local CPU versions used here were Python 3.12.3, torch 2.16.0+cpu, and transformers 5.27.1.
+Use the model id and revision from `benchmark/roster.yaml`. The local CPU versions used here were Python 3.12.3, torch 2.16.0+cpu, and transformers 5.27.1. Models at about 2B and above were loaded in bfloat16. Phi-3.5-mini was loaded with the native Transformers implementation because its remote code failed on this Transformers version.
 
 Saved CPU and baseline runs stored the parsed output only. In those JSONL files, `raw_output` repeats the saved output. New local runs save the decoded text before parsing.
 
@@ -67,7 +70,8 @@ Saved CPU and baseline runs stored the parsed output only. In those JSONL files,
 ```bash
 export GEMINI_API_KEY=...
 python3 benchmark/run_hosted.py --id gemma-4-26b-a4b-it --model gemma-4-26b-a4b-it --reasoning-effort minimal
-python3 benchmark/run_hosted.py --id gemma-4-31b-it --model gemma-4-31b-it --reasoning-effort minimal
+python3 benchmark/run_hosted.py --id gemma-4-31b-it --model gemma-4-31b-it --reasoning-effort minimal --timeout-s 180
+python3 benchmark/run_hosted.py --id gemini-3.1-flash-lite --model gemini-3.1-flash-lite --max-tokens 16
 python3 benchmark/run_hosted.py --id gemini-3.5-flash-lite --model gemini-3.5-flash-lite --max-tokens 64
 ```
 
@@ -109,6 +113,8 @@ Hosted models use paid list prices even if the run was free. The flash-lite base
 Self-hosted models use the default GPU table unless a measured serving cost or a real GPU quote exists. This draft uses the default table: INR 80 per hour. At utilisation 0.2, 0.5, and 0.8 the table cost is INR 88.8889, 35.5556, and 22.2222 per 1,000 requests. No measured serving cost and no real GPU quote were recorded.
 
 Gemma 4 is free of charge on the Gemini free tier, and the pricing page lists the paid tier as not available. No Gemma cost was invented, so cost cannot be compared.
+
+`gemini-3.1-flash-lite` uses the paid list price on the same pricing page: 0.25 USD input and 1.50 USD output per million tokens.
 
 ## Files
 

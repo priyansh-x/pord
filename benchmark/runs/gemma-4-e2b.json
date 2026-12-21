@@ -1,0 +1,19 @@
+{
+  "id": "gemma-4-e2b",
+  "where": "local CPU",
+  "hardware": "Linux-6.12.120+-x86_64-with-glibc2.39",
+  "provider": "local_hf",
+  "model_revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+  "precision": "bfloat16",
+  "date": "2026-12-21",
+  "local_or_hosted": "local",
+  "max_output_tokens": 16,
+  "cost_basis": "default GPU table",
+  "raw_output_note": "raw_output is the decoded model text before label parsing.",
+  "libraries": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1"
+  },
+  "source": "benchmark/run_local.py",
+  "n": 300
+}

@@ -1,0 +1,16 @@
+{
+  "id": "gemini-3.1-flash-lite",
+  "where": "hosted by Gemini API",
+  "hardware": "Gemini API, called from this CPU machine",
+  "provider": "Gemini API",
+  "model_revision": "provider model id gemini-3.1-flash-lite",
+  "precision": "provider default",
+  "date": "2026-12-21",
+  "local_or_hosted": "hosted",
+  "max_output_tokens": 16,
+  "cost_basis": "paid list price",
+  "raw_output_note": "raw_output is the provider reply before label parsing.",
+  "libraries": "benchmark/run_hosted.py using the Gemini OpenAI-compatible endpoint",
+  "source": "benchmark/run_hosted.py",
+  "n": 300
+}

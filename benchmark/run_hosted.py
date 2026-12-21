@@ -54,6 +54,7 @@ def main() -> int:
     parser.add_argument("--max-tokens", type=int, default=16)
     parser.add_argument("--min-interval-s", type=float, default=2.1)
     parser.add_argument("--reasoning-effort", default="")
+    parser.add_argument("--timeout-s", type=float, default=90)
     parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
 
@@ -81,7 +82,7 @@ def main() -> int:
         "allowed_values": ALLOWED,
         "min_interval_s": args.min_interval_s,
         "retries": 12,
-        "timeout_s": 90,
+        "timeout_s": args.timeout_s,
     }
     if args.reasoning_effort:
         candidate["reasoning_effort"] = args.reasoning_effort
@@ -99,10 +100,20 @@ def main() -> int:
                 {"role": "user", "content": row["text"]},
             ]
             started = time.perf_counter()
-            try:
-                generated = _openai_compatible(candidate, messages)
-            except ProviderError as exc:
-                print(str(exc))
+            generated = None
+            last_error = ""
+            for attempt in range(4):
+                try:
+                    generated = _openai_compatible(candidate, messages)
+                    break
+                except (ProviderError, TimeoutError) as exc:
+                    last_error = str(exc)
+                    if "per day" in last_error.lower() or attempt == 3:
+                        print(last_error)
+                        return 3
+                    time.sleep(min(30, 2 ** attempt))
+            if generated is None:
+                print(last_error or "Hosted call failed")
                 return 3
             latency_ms = (time.perf_counter() - started) * 1000
             if args.min_interval_s > 0:

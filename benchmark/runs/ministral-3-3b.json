@@ -1,0 +1,19 @@
+{
+  "id": "ministral-3-3b",
+  "where": "local CPU",
+  "hardware": "Linux-6.12.120+-x86_64-with-glibc2.39",
+  "provider": "local_hf",
+  "model_revision": "d07744a1b69c36ce86636d90ac03c7ca710d40d4",
+  "precision": "bfloat16, dequantised from FP8 because this machine has no GPU",
+  "date": "2026-12-21",
+  "local_or_hosted": "local",
+  "max_output_tokens": 16,
+  "cost_basis": "default GPU table",
+  "raw_output_note": "raw_output is the decoded model text before label parsing. Loaded with AutoModelForImageTextToText because the checkpoint is Mistral3ForConditionalGeneration.",
+  "libraries": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1"
+  },
+  "source": "benchmark/run_local.py",
+  "n": 300
+}

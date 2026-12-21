@@ -1,0 +1,19 @@
+{
+  "id": "sarvam-2b-v0.5",
+  "where": "local CPU",
+  "hardware": "Linux-6.12.120+-x86_64-with-glibc2.39",
+  "provider": "local_hf",
+  "model_revision": "72d6af25388ac29ae41475001d89bd4d9138ec40",
+  "precision": "float32",
+  "date": "2026-12-21",
+  "local_or_hosted": "local",
+  "max_output_tokens": 16,
+  "cost_basis": "default GPU table",
+  "raw_output_note": "raw_output is the decoded model text before label parsing. This checkpoint is a base model with no chat template.",
+  "libraries": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1"
+  },
+  "source": "benchmark/run_local.py",
+  "n": 300
+}

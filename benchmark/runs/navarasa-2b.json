@@ -1,0 +1,19 @@
+{
+  "id": "navarasa-2b",
+  "where": "local CPU",
+  "hardware": "Linux-6.12.120+-x86_64-with-glibc2.39",
+  "provider": "local_hf",
+  "model_revision": "6e53b24f9368eaf0b1f9aee0c7c59f2068d05a27",
+  "precision": "float32",
+  "date": "2026-12-21",
+  "local_or_hosted": "local",
+  "max_output_tokens": 16,
+  "cost_basis": "default GPU table",
+  "raw_output_note": "raw_output is the decoded model text before label parsing. The model card does not name a licence file.",
+  "libraries": {
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1"
+  },
+  "source": "benchmark/run_local.py",
+  "n": 300
+}
