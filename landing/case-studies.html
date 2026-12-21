@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pord case studies</title>
+  <meta name="claude:search" content="pord case studies: public practice tests of whether a cheaper AI model can replace the one in use. Tabs per study, accuracy bars per language with the baseline marked, tap a model to see why it passed or failed, a real example, and a link to the full write-up.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav solid" id="nav">
+  <div class="nav-in">
+  <a class="logo" href="index.html" aria-label="pord home">pord<i></i></a>
+  <nav aria-label="Primary">
+    <a href="index.html#problem">Problem</a>
+    <a href="index.html#story">How it works</a>
+    <a href="index.html#proof">Proof</a>
+    <a href="case-studies.html" aria-current="page">Case studies</a>
+    <a href="index.html#start">Get started</a>
+  </nav>
+  <a class="btn btn-light" href="index.html#start">Run it on your logs</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ CASE STUDIES ============ -->
+<section class="cases cases-page" id="cases">
+  <div class="wrap">
+    <div class="head">
+      <h1>Case studies. Most of them say "do not switch".</h1>
+      <p>Each study asks one question: can a cheaper model do this task as well as the one in use today? pord answers yes only if the cheaper model is within 2 points of today's model overall and in every language, and costs less. A public practice set is not a decision about a real startup's traffic.</p>
+    </div>
+    <div class="c-tabs" role="tablist" aria-label="Case studies">
+      <button role="tab" data-case="support" aria-selected="true"><b>Support tickets</b><span>English, Hindi, Hinglish · 42 models</span></button>
+      <button role="tab" data-case="massive" aria-selected="false"><b>Voice assistant</b><span>English, Hindi · 5,948 requests</span></button>
+      <div class="c-soon"><b>Hinglish tweets</b><span>Coming: baseline not run yet</span></div>
+    </div>
+    <div class="c-panel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="logo" href="index.html">pord<i></i></a>
+    <span>Local-first. Built in India.</span>
+    <a href="https://github.com/priyansh-x/pord">GitHub</a>
+  </div>
+</footer>
+
+<script src="cases.js"></script>
+</body>
+</html>
