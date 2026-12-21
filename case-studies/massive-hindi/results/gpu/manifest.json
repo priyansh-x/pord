@@ -1,0 +1,31 @@
+{
+ "gpu": "Tesla T4",
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.6",
+  "peft": "0.22.0",
+  "bitsandbytes": "0.51.0",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+ },
+ "dataset_md5": "1d84200c8322aa30a2c5d2125869085d",
+ "runs": {
+  "qwen3-4b": {
+   "rows": 5948,
+   "complete": true,
+   "md5": "c82529bedfa0871d492d3c4a574c7ef8",
+   "peak_gpu_mem_gb": 12.76
+  },
+  "qwen3-4b-constrained": {
+   "rows": 5948,
+   "complete": true,
+   "md5": "30f10f9ea49aee2c58189356d66048ec",
+   "peak_gpu_mem_gb": 12.76
+  },
+  "qwen3-8b-4bit": {
+   "rows": 5948,
+   "complete": true,
+   "md5": "d2ee0acd3ba43c16a130af4f1baa2f8e",
+   "peak_gpu_mem_gb": 12.76
+  }
+ }
+}

@@ -1,20 +1,25 @@
-# Voice-assistant intent in English and Hindi (MASSIVE): do not switch, GPU runs pending
+# Voice-assistant intent in English and Hindi (MASSIVE): do not switch
 
 **Scope:** Amazon's public MASSIVE dataset. This is a practice set, not a decision about any real startup's traffic. A startup's own export, prices and serving quote could give a different answer.
 
-**Status:** draft. The CPU candidates and the Claude baselines are complete and scored. Eight GPU runs (Qwen3 4B and 8B, untrained and fine-tuned, with and without constrained output) are running on Google Colab and are not in this page yet. A pending run is not a score.
+**Status:** draft. 3 of the 8 planned Colab GPU runs are complete and scored: Qwen3-4B, Qwen3-4B with constrained output, and Qwen3-8B in 4-bit. The run stopped when job 4 ran out of GPU memory, so the four fine-tuned runs have not started (`results/gpu/PARTIAL-RUN.md`). A missing run is not a score.
 
 ## 1. Verdict
 
-**Do not switch** to either CPU candidate. **[Fact]** (`massive-hindi/results/reports/report.md`: "Do not switch. No cheaper candidate passed the held-out comparison."; `results/reports/recommendation.json`)
+**Do not switch.** None of the 5 candidates passed. **[Fact]** (`massive-hindi/results/reports/report.md`: "Do not switch. No cheaper candidate passed the held-out comparison."; `results/reports/recommendation.json`)
 
 | System | Quality | English | Hindi | Failed on |
 | --- | --- | --- | --- | --- |
 | Baseline: Claude Haiku 5.5 + 10 retrieved examples | 0.879 | 0.885 | 0.873 | n/a |
 | e5-small + logistic regression (CPU) | 0.848 | 0.858 | 0.838 | overall, must-pass, English, Hindi |
 | Character n-gram + logistic regression (CPU) | 0.828 | 0.836 | 0.819 | overall, must-pass, English, Hindi |
+| Qwen3-8B, 4-bit (Colab T4) | 0.693 | 0.733 | 0.654 | overall, must-pass, English, Hindi, cost |
+| Qwen3-4B, constrained output (Colab T4) | 0.615 | 0.667 | 0.563 | overall, must-pass, English, Hindi, cost |
+| Qwen3-4B (Colab T4) | 0.611 | 0.663 | 0.559 | overall, must-pass, English, Hindi, cost |
 
-Both CPU candidates are cheaper and much faster, and both are worse than the baseline by more than 2 points overall and in each language. Under Pord's rule that is a do-not-switch. (`report.md`)
+Both CPU candidates are cheaper and much faster, and both are worse than the baseline by more than 2 points overall and in each language. The untrained Qwen3 models on a GPU did worse than the CPU classifiers, worst in Hindi, and cost more on Pord's default GPU table. Under Pord's rule that is a do-not-switch. (`report.md`)
+
+**[Opinion]** On a 60-label task, a small classifier trained on the 22,557 labelled examples beat 4B and 8B general models that saw no examples by 13 to 24 points. Whether fine-tuning closes that gap is the open question the remaining Colab runs answer.
 
 **The baseline trap. [Fact]** Against the same Haiku model with no examples in its prompt (0.724), Pord said **"Switch to cpu-floor."** (`results/reports/report-untuned-haiku-baseline.md`). Ten retrieved examples raised Haiku by 15.5 points and reversed the verdict. **[Opinion]** A switch decision made against an untuned frontier prompt can be wrong in the direction that costs a startup quality. Tune the baseline first.
 
@@ -58,7 +63,8 @@ Picked because only the tuned baseline got it right. It shows one case, not the 
 | Character n-gram + LR | CPU, 4 cores, inside this research session's cloud container (Linux 6.18) | Claude Code research session | `results/floor-summary.json` |
 | e5-small + LR | Same CPU container | Claude Code research session | `results/e5-small-lr-summary.json` |
 | Claude Haiku 5.5, with and without examples | Hosted by Anthropic, called through headless Claude Code (`claude -p`) on the user's Claude plan. Not the raw API. | Claude Code research session | `results/claude/*.frozen.json` |
-| Qwen3 4B and 8B, 8 runs | Google Colab GPU, pending | User's Colab helper | `lab/COLAB-RUNBOOK.md` |
+| Qwen3-4B, Qwen3-4B constrained, Qwen3-8B 4-bit | Google Colab, Tesla T4 GPU (torch 2.14.1, transformers 4.57.6). Not a local machine and not a hosted API. | User's Colab helper, running `lab/massive_gpu.ipynb` | `results/gpu/manifest.json`, `PARTIAL-RUN.md` |
+| 4 fine-tuned Qwen3 runs, Qwen3-8B constrained | Not run yet | | `results/gpu/PARTIAL-RUN.md` |
 
 ## 6. Method
 
@@ -79,9 +85,16 @@ All on 5,948 held-out rows, scored by Pord.
 | e5-small + LR | CPU | 0.848 (0.837 to 0.857) | 0.858 | 0.838 | 0.0 | 12.3 ms | 0 | No | `report.md` |
 | Character n-gram + LR | CPU | 0.828 (0.818 to 0.838) | 0.836 | 0.819 | 0.0 | 0.49 to 0.61 ms, measured outside Pord | 0 | No | `report.md`, `floor-summary.json` |
 | Haiku 5.5, no examples (archived baseline) | Hosted, Anthropic | 0.724 (0.712 to 0.736) | 0.704 | 0.744 | 17.9842 | 830 ms | 135 | not a candidate | `report-untuned-haiku-baseline.md` |
-| Qwen3 GPU runs (8) | Colab | pending | | | | | | | |
+| Qwen3-8B, 4-bit | Colab T4 | 0.693 (0.681 to 0.704) | 0.733 | 0.654 | 35.5556 | 618 ms | 56 | No | `report.md` |
+| Qwen3-4B, constrained | Colab T4 | 0.615 (0.603 to 0.627) | 0.667 | 0.563 | 35.5556 | 319 ms | 0 | No | `report.md` |
+| Qwen3-4B | Colab T4 | 0.611 (0.599 to 0.622) | 0.663 | 0.559 | 35.5556 | 316 ms | 154 | No | `report.md` |
+| 4 fine-tuned Qwen3 runs, Qwen3-8B constrained | Colab | not run | | | | | | | `PARTIAL-RUN.md` |
 
-Paired quality difference against the baseline: e5-small + LR -0.031 (-0.041 to -0.022), character n-gram -0.051 (-0.061 to -0.042). Neither interval reaches zero. (`report.md`)
+Paired quality difference against the baseline: e5-small + LR -0.031 (-0.041 to -0.022), character n-gram -0.051 (-0.061 to -0.042), Qwen3-8B 4-bit -0.186 (-0.196 to -0.174), Qwen3-4B constrained -0.264 (-0.276 to -0.253), Qwen3-4B -0.268 (-0.280 to -0.256). No interval reaches zero. (`report.md`)
+
+GPU latency is batch size 1 on 600 rows (300 per language). Qwen3 dev accuracy on 500 dev rows per language was higher than test: Qwen3-8B 0.832 English and 0.752 Hindi on dev (`results/gpu/qwen3-8b-4bit.yaml`). **[Fact]**
+
+Constrained decoding removed every invalid output (154 to 0) but raised accuracy by only 0.4 points, so Qwen3-4B's errors are mostly wrong labels, not malformed ones. **[Fact]**, from the jsonl files and `report.md`.
 
 Invalid outputs are replies that were not one of the 60 labels, counted from the jsonl files.
 
@@ -99,7 +112,8 @@ Invalid outputs are replies that were not one of the 60 labels, counted from the
 - The Claude calls went through Claude Code on a personal plan, not the raw API, so latency and token counts include Claude Code's overhead.
 - Haiku is the baseline. Stronger frontier models were not run.
 - The retrieval examples come from the training set. A startup needs its own labelled history to do the same.
-- GPU runs are not in yet. They are the candidates most likely to come close.
+- 5 of 8 GPU runs are missing, including all four fine-tuned runs, which are the candidates most likely to come close.
+- GPU cost is Pord's default table (INR 35.5556 per 1,000), not a measured serving cost. The T4 measured 3.4 to 5.9 batched requests a second (`results/gpu/*.yaml`).
 
 ## 10. What Cursor's support-intent benchmark adds
 
@@ -109,8 +123,9 @@ Cursor scored 42 systems on a different public task: 10-way support-ticket inten
 | --- | --- | --- |
 | Verdict | Do not switch | Do not switch |
 | Best untrained cheap model | Gemma 4 E2B on CPU, 0.8975 vs 0.940 | e5-small + LR on CPU, 0.848 vs 0.879 |
-| Does fine-tuning close the gap? | Yes: Qwen3-8B + LoRA 0.9625, then failed on cost | Pending Colab runs |
-| Does Hindi fall furthest? | Yes, for most local models | Slightly: Hindi below English for every CPU model |
+| Untrained Qwen3-8B 4-bit on a T4 | 0.8425 on 10 labels | 0.693 on 60 labels |
+| Does fine-tuning close the gap? | Yes: Qwen3-8B + LoRA 0.9625, then failed on cost | Not run yet |
+| Does Hindi fall furthest? | Yes, for most local models | Yes: Hindi below English for every candidate, by 1.7 to 10.4 points |
 | What decided the verdict | Quality for most models; cost for LoRA; licence and missing price for the hosted near-misses | Quality |
 | Indian open models | sarvam-1 0.44, Bharat-Tiny 0.05 or less, Navarasa 0.06 | Not run here |
 
@@ -120,6 +135,7 @@ Cursor scored 42 systems on a different public task: 10-way support-ticket inten
 
 - `massive-hindi/results/reports/report.md`, `recommendation.json`, `report-untuned-haiku-baseline.md`
 - `massive-hindi/results/floor-summary.json`, `e5-small-lr-summary.json`, `cpu-floor.jsonl`, `e5-small-lr.jsonl`
+- `massive-hindi/results/gpu/manifest.json`, `PARTIAL-RUN.md`, `*.yaml`, `*.jsonl`
 - `massive-hindi/results/claude/*.jsonl`, `*.frozen.json`, `baseline-haiku*.yaml`
 - `massive-hindi/prepare.py`, `eval.yaml`, `lab/massive_floor.py`, `lab/massive_embed.py`, `lab/claude_fewshot.py`, `lab/COLAB-RUNBOOK.md`
 - `support-intent.md`, `sources/cursor-support-intent-benchmark-2026-12-21.md`
