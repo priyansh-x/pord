@@ -17,11 +17,13 @@ A ready-to-run notebook implementing this runbook is `case-studies/lab/massive_g
 
 ## 1. Setup
 
+Transformers is pinned below version 5: version 5 rejects `warmup_ratio`, which the frozen training schedule uses. Do not remove the pin.
+
 Runtime: GPU, Tesla T4 (free tier is fine). Record what you actually got.
 
 ```python
 !nvidia-smi
-!pip install -q "transformers>=4.51" accelerate bitsandbytes peft datasets
+!pip install -q "transformers>=4.51,<5" accelerate bitsandbytes peft datasets
 import torch, transformers, peft, platform, json, time, hashlib, os
 print(torch.__version__, transformers.__version__, peft.__version__, platform.platform())
 ```
