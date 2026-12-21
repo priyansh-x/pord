@@ -13,6 +13,8 @@ Goal: score open models on MASSIVE 1.1 intent classification (60 intents) in Eng
 5. **No paid APIs.** Open models only, run on the Colab GPU.
 6. **Do not train on dev or test rows.** Training uses the `train` partition only.
 
+A ready-to-run notebook implementing this runbook is `case-studies/lab/massive_gpu.ipynb`. Use it rather than assembling the code below by hand.
+
 ## 1. Setup
 
 Runtime: GPU, Tesla T4 (free tier is fine). Record what you actually got.
@@ -135,7 +137,7 @@ With left padding, every row in a batch shares `prompt_len = enc["input_ids"].sh
 ### 4.3 Training (LoRA and QLoRA)
 
 - Data: `split["train"]` after the leak filter, both locales (22,557 rows). The target is the gold intent label as the assistant reply, using the same prompt as section 3. Loss on the reply tokens only.
-- LoRA: r=16, alpha=32, dropout 0.05, target modules `q_proj,k_proj,v_proj,o_proj`. 1 epoch, learning rate 2e-4, cosine schedule, warm-up 3%, effective batch 32, max length 256, fp16, seed 7.
+- LoRA: r=16, alpha=32, dropout 0.05, target modules `q_proj,k_proj,v_proj,o_proj`. 1 epoch, learning rate 2e-4, cosine schedule, warm-up 3%, effective batch 32, max length 512 (prompts are 276 to 439 tokens with the Qwen3 tokenizer; 256 would cut off every gold label), fp16, seed 7.
 - QLoRA for 8B: same settings, base loaded in 4-bit nf4, gradient checkpointing on.
 - Check the adapter on 500 dev rows per locale before the test run. Record that dev accuracy.
 - **If one epoch will take more than 3 hours on the T4**, train on a fixed random sample of 6,000 rows per locale (seed 7) instead, and write that in the config. Do not change any other setting.
@@ -144,12 +146,12 @@ With left padding, every row in a batch shares `prompt_len = enc["input_ids"].sh
 
 ### 4.4 Dev check (before each test run)
 
-Score 500 dev rows per locale (the first 500 remaining after the leak filter, in file order). Record dev accuracy per locale in the config. Do not change the prompt based on it. The dev check exists to catch broken runs, not to tune.
+Score 500 dev rows per locale: the first 500 remaining after the leak filter, sorted by `int(id)` (numeric, not text order). Record dev accuracy per locale in the config. Do not change the prompt based on it. The dev check exists to catch broken runs, not to tune.
 
 ### 4.5 Test run
 
 1. **Batched pass for outputs:** all 5,948 test rows, batch size 32. Record total wall-clock seconds and rows per second as `batched_requests_per_second`, with the batch size.
-2. **Latency pass:** the first 300 test rows by `id` for each locale, batch size 1, one request at a time. Time each `generate` call with `torch.cuda.synchronize()` before and after. Write `latency_ms` on those 600 rows only. Other rows get no `latency_ms` field.
+2. **Latency pass:** the first 300 test rows for each locale, sorted by `int(id)` (numeric, not text order), batch size 1, one request at a time. Time each `generate` call with `torch.cuda.synchronize()` before and after. Write `latency_ms` on those 600 rows only. Other rows get no `latency_ms` field.
 
 ## 5. Output files per run
 
@@ -178,7 +180,7 @@ licence: Apache-2.0 base model, LoRA adapter trained on MASSIVE 1.1 train split 
 loaded_in_4bit: false
 decoding: free            # or constrained
 adapter: LoRA r=16 alpha=32 dropout=0.05 q,k,v,o
-training: {rows: 22557, epochs: 1, lr: 2e-4, effective_batch: 32, max_len: 256, seed: 7, wall_clock_s: null, steps: null, final_loss: null}
+training: {rows: 22557, epochs: 1, lr: 2e-4, effective_batch: 32, max_len: 512, seed: 7, wall_clock_s: null, steps: null, final_loss: null}
 dev_accuracy: {en-US: null, hi-IN: null}
 batched_requests_per_second: null
 batch_size: 32
