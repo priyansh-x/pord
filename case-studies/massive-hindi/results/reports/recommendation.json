@@ -46,6 +46,17 @@
       ]
     },
     {
+      "candidate_id": "qwen3-8b-4bit-constrained",
+      "passed": false,
+      "reasons": [
+        "must-pass rate is worse than the baseline beyond tolerance",
+        "overall quality is worse than the baseline beyond tolerance",
+        "en quality is worse than the baseline beyond tolerance",
+        "hi quality is worse than the baseline beyond tolerance",
+        "cost per 1,000 requests is not lower than the baseline"
+      ]
+    },
+    {
       "candidate_id": "qwen3-8b-4bit",
       "passed": false,
       "reasons": [

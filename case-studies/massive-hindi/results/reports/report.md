@@ -357,6 +357,79 @@ Price table date: 2026-12-20. USD/INR: 92.23.
     - (invalid): precision 0.000, recall 0.000, support 0
     - en confusion: alarm_query->alarm_set 1, alarm_query->calendar_query 1, alarm_remove->alarm_set 1, alarm_set->alarm_remove 1, alarm_set->datetime_query 1, audio_volume_down->audio_volume_other 2, audio_volume_mute->alarm_set 2, audio_volume_mute->audio_volume_other 1
     - hi confusion: alarm_query->alarm_set 6, alarm_remove->alarm_set 1, alarm_set->calendar_set 1, alarm_set->datetime_query 1, audio_volume_down->audio_volume_other 1, audio_volume_down->general_quirky 1, audio_volume_mute->alarm_remove 1, audio_volume_mute->alarm_set 2
+- qwen3-8b-4bit-constrained: quality 0.696 (95% interval 0.684 to 0.707), n=5948, must-pass 0.696, cost INR 35.5556/1k, latency p50 654.99 ms
+  - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
+  - sequential latency on Tesla T4 implies INR 29.1107/1k at the stated utilisation. The decision cost above still uses the default GPU table.
+  - break-even hourly price at this measured latency: 0.2: INR 20.26/hour, 0.5: INR 50.65/hour, 0.8: INR 81.05/hour
+  - en: 0.735 on 2974 examples (0.718 to 0.750)
+  - hi: 0.657 on 2974 examples (0.640 to 0.675)
+  - paired quality difference versus baseline: -0.183 (-0.194 to -0.172) on 5948 examples
+  - licence: allowed. Licence allows the stated use.
+  - labels where the candidate loses to the baseline: alarm_query (0.882 vs 0.926, n=68); alarm_set (0.939 vs 1.000, n=82); audio_volume_down (0.955 vs 1.000, n=22); audio_volume_mute (0.781 vs 0.922, n=64); audio_volume_other (0.750 vs 0.833, n=12); audio_volume_up (0.808 vs 0.846, n=26); calendar_query (0.627 vs 0.821, n=252); calendar_remove (0.873 vs 0.993, n=134)
+  - labels where the candidate beats the baseline: email_addcontact (0.792 vs 0.667, n=24); music_dislikeness (1.000 vs 0.875, n=8); recommendation_movies (0.900 vs 0.850, n=40); transport_query (0.804 vs 0.765, n=102)
+  - classification accuracy 0.696 on 5948 labelled examples
+    - alarm_query: precision 0.789, recall 0.882, support 68
+    - alarm_remove: precision 0.854, recall 0.976, support 42
+    - alarm_set: precision 0.456, recall 0.939, support 82
+    - audio_volume_down: precision 0.724, recall 0.955, support 22
+    - audio_volume_mute: precision 0.909, recall 0.781, support 64
+    - audio_volume_other: precision 0.281, recall 0.750, support 12
+    - audio_volume_up: precision 0.420, recall 0.808, support 26
+    - calendar_query: precision 0.603, recall 0.627, support 252
+    - calendar_remove: precision 0.914, recall 0.873, support 134
+    - calendar_set: precision 0.970, recall 0.457, support 418
+    - cooking_recipe: precision 0.696, recall 0.444, support 144
+    - datetime_convert: precision 0.706, recall 0.400, support 30
+    - datetime_query: precision 0.701, recall 0.960, support 176
+    - email_addcontact: precision 0.388, recall 0.792, support 24
+    - email_query: precision 0.827, recall 0.861, support 238
+    - email_querycontact: precision 0.500, recall 0.788, support 52
+    - email_sendemail: precision 0.906, recall 0.715, support 228
+    - general_greet: precision 0.029, recall 0.500, support 2
+    - general_joke: precision 0.837, recall 0.947, support 38
+    - general_quirky: precision 0.444, recall 0.399, support 338
+    - iot_cleaning: precision 0.537, recall 0.846, support 52
+    - iot_coffee: precision 0.953, recall 0.847, support 72
+    - iot_hue_lightchange: precision 0.836, recall 0.847, support 72
+    - iot_hue_lightdim: precision 0.756, recall 0.809, support 42
+    - iot_hue_lightoff: precision 0.917, recall 0.895, support 86
+    - iot_hue_lighton: precision 0.068, recall 0.500, support 6
+    - iot_hue_lightup: precision 0.846, recall 0.611, support 54
+    - iot_wemo_off: precision 0.829, recall 0.944, support 36
+    - iot_wemo_on: precision 0.615, recall 0.800, support 20
+    - lists_createoradd: precision 0.761, recall 0.859, support 78
+    - lists_query: precision 0.766, recall 0.833, support 102
+    - lists_remove: precision 0.955, recall 0.817, support 104
+    - music_dislikeness: precision 0.258, recall 1.000, support 8
+    - music_likeness: precision 0.667, recall 0.667, support 72
+    - music_query: precision 0.274, recall 0.843, support 70
+    - music_settings: precision 0.143, recall 0.500, support 12
+    - news_query: precision 0.901, recall 0.738, support 248
+    - play_audiobook: precision 0.976, recall 0.500, support 82
+    - play_game: precision 0.884, recall 0.871, support 70
+    - play_music: precision 0.823, recall 0.463, support 352
+    - play_podcasts: precision 0.961, recall 0.778, support 126
+    - play_radio: precision 0.918, recall 0.625, support 144
+    - qa_currency: precision 0.974, recall 0.974, support 78
+    - qa_definition: precision 0.745, recall 0.640, support 114
+    - qa_factoid: precision 0.690, recall 0.379, support 282
+    - qa_maths: precision 0.900, recall 0.900, support 50
+    - qa_stock: precision 0.806, recall 0.962, support 52
+    - recommendation_events: precision 0.537, recall 0.419, support 86
+    - recommendation_locations: precision 0.589, recall 0.532, support 62
+    - recommendation_movies: precision 0.632, recall 0.900, support 40
+    - social_post: precision 0.947, recall 0.765, support 162
+    - social_query: precision 0.881, recall 0.740, support 50
+    - takeaway_order: precision 0.791, recall 0.773, support 44
+    - takeaway_query: precision 0.863, recall 0.629, support 70
+    - transport_query: precision 0.558, recall 0.804, support 102
+    - transport_taxi: precision 0.880, recall 0.957, support 46
+    - transport_ticket: precision 0.853, recall 0.914, support 70
+    - transport_traffic: precision 0.771, recall 0.900, support 30
+    - weather_query: precision 0.685, recall 0.897, support 312
+    - (invalid): precision 0.000, recall 0.000, support 0
+    - en confusion: alarm_query->audio_volume_other 1, alarm_set->alarm_remove 1, alarm_set->datetime_query 1, audio_volume_mute->alarm_set 1, audio_volume_mute->audio_volume_other 2, audio_volume_mute->general_quirky 1, audio_volume_other->audio_volume_up 2, audio_volume_up->transport_query 1
+    - hi confusion: alarm_query->alarm_set 6, alarm_query->lists_createoradd 1, alarm_remove->alarm_set 1, alarm_set->alarm_remove 2, alarm_set->datetime_query 1, audio_volume_down->general_quirky 1, audio_volume_mute->alarm_set 2, audio_volume_mute->audio_volume_down 2
 - qwen3-8b-4bit: quality 0.693 (95% interval 0.681 to 0.704), n=5948, must-pass 0.693, cost INR 35.5556/1k, latency p50 617.89 ms
   - self-hosted cost by utilisation: 0.2: INR 88.8889, 0.5: INR 35.5556, 0.8: INR 22.2222
   - sequential latency on Tesla T4 implies INR 27.4618/1k at the stated utilisation. The decision cost above still uses the default GPU table.
@@ -441,6 +514,7 @@ Rows: real. Labels: human. Licence: CC-BY-4.0.
 - e5-small-lr: fall back when the candidate predicts alarm_query, alarm_remove, alarm_set, audio_volume_down, audio_volume_mute, audio_volume_up, calendar_query, calendar_remove, and 32 more. Fallback rate 0.8136, quality 0.8729, cost INR 14.9954/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
 - qwen3-4b-constrained: fall back when the candidate predicts alarm_query, alarm_remove, alarm_set, audio_volume_down, audio_volume_mute, audio_volume_other, audio_volume_up, calendar_query, and 41 more. Fallback rate 0.8405, quality 0.8544, cost INR 21.1641/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
 - qwen3-4b: fall back when the candidate predicts alarm_query, alarm_remove, alarm_set, audio_volume_down, audio_volume_mute, audio_volume_other, audio_volume_up, calendar_query, and 41 more. Fallback rate 0.8167, quality 0.8325, cost INR 21.5701/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
+- qwen3-8b-4bit-constrained: fall back when the candidate predicts alarm_query, alarm_remove, alarm_set, audio_volume_down, audio_volume_mute, audio_volume_other, audio_volume_up, calendar_query, and 40 more. Fallback rate 0.7856, quality 0.8573, cost INR 22.1027/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
 - qwen3-8b-4bit: fall back when the candidate predicts alarm_query, alarm_remove, alarm_set, audio_volume_down, audio_volume_mute, audio_volume_other, audio_volume_up, calendar_query, and 40 more. Fallback rate 0.7777, quality 0.8512, cost INR 22.238/1k. Weak labels were chosen on this held-out set. Re-check the cascade on new traces before rollout.
 
 ## Why
@@ -449,6 +523,7 @@ Rows: real. Labels: human. Licence: CC-BY-4.0.
 - e5-small-lr did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance
 - qwen3-4b-constrained did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - qwen3-4b did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
+- qwen3-8b-4bit-constrained did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 - qwen3-8b-4bit did not pass: must-pass rate is worse than the baseline beyond tolerance; overall quality is worse than the baseline beyond tolerance; en quality is worse than the baseline beyond tolerance; hi quality is worse than the baseline beyond tolerance; cost per 1,000 requests is not lower than the baseline
 
 ## Warnings

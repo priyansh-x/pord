@@ -26,6 +26,12 @@
    "complete": true,
    "md5": "d2ee0acd3ba43c16a130af4f1baa2f8e",
    "peak_gpu_mem_gb": 12.76
+  },
+  "qwen3-8b-4bit-constrained": {
+   "rows": 5948,
+   "complete": true,
+   "md5": "89b108150d3139d4c6d0efab464d5367",
+   "peak_gpu_mem_gb": 7.74
   }
  }
 }
