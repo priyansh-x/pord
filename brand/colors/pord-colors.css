@@ -1,0 +1,9 @@
+:root {
+  --pord-ink: #0A0A0A;    /* background, body text on bone */
+  --pord-bone: #F5F1EA;   /* light background, text on ink */
+  --pord-hazard: #FF5A1F; /* the one accent: the dot, the key number, the verdict */
+  --pord-ink-2: #141414;  /* raised panel on ink */
+  --pord-bone-2: #EDE7DC; /* raised panel on bone */
+  --pord-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --pord-font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+}

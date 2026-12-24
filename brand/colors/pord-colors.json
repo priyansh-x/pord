@@ -1,0 +1,7 @@
+{
+  "ink":    { "hex": "#0A0A0A", "rgb": [10, 10, 10],    "use": "background, text on bone" },
+  "bone":   { "hex": "#F5F1EA", "rgb": [245, 241, 234], "use": "light background, text on ink" },
+  "hazard": { "hex": "#FF5A1F", "rgb": [255, 90, 31],   "use": "the only accent" },
+  "ink-2":  { "hex": "#141414", "rgb": [20, 20, 20],    "use": "raised panel on ink" },
+  "bone-2": { "hex": "#EDE7DC", "rgb": [237, 231, 220], "use": "raised panel on bone" }
+}
